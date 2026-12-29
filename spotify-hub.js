@@ -119,8 +119,15 @@ async function expandTracklist(page) {
 // Les titres seulement affichés dans une liste ne sont pas ajoutés.
 // Fichier persistant (volume /config) : artiste → titre → { id, vu, coche, grab, fichier, pub }
 // ================================================================
-const CATALOG_FILE =
-  process.env.CATALOG_FILE || path.join(process.env.HOME || "/config", ".config", "spotify-hub", "catalog.json");
+const CATALOG_DIR = process.env.RECORD_DIR || path.join(process.env.HOME || "/config", "recordings");
+const CATALOG_FILE = process.env.CATALOG_FILE || path.join(CATALOG_DIR, "catalog.json");
+// Ancien emplacement (avant le passage dans recordings/) : migré automatiquement une fois
+const OLD_CATALOG_FILE = path.join(process.env.HOME || "/config", ".config", "spotify-hub", "catalog.json");
+if (!fs.existsSync(CATALOG_FILE) && fs.existsSync(OLD_CATALOG_FILE)) {
+  fs.mkdirSync(path.dirname(CATALOG_FILE), { recursive: true });
+  fs.copyFileSync(OLD_CATALOG_FILE, CATALOG_FILE);
+  console.log(`[catalogue] migré : ${OLD_CATALOG_FILE} → ${CATALOG_FILE}`);
+}
 let catalog = {};
 try {
   catalog = JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8"));
