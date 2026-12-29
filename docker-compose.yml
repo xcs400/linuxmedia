@@ -12,12 +12,14 @@ services:
       CUSTOM_USER: ${CUSTOM_USER:-admin}
       PASSWORD: ${PASSWORD:?Définis PASSWORD dans le fichier .env}
       TITLE: Linux Development Desktop
+      PI_WEB_PASSWORD: ${PI_WEB_PASSWORD:-}
 
     ports:
       - "3000:3000"
       - "3001:3001"
       - "8504:8504"
       - "8090:8090"
+      - "30141:30141"
 
     volumes:
       - linux_config:/config

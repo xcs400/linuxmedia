@@ -19,3 +19,10 @@ Après le déploiement, lance dans le bureau :
     bash ~/linuxmedia/stream-audio.sh
 
 Écoute depuis un autre appareil : `http://IP_DU_SERVEUR:8090/stream.mp3` (VLC : Média > Ouvrir un flux réseau). Une connexion à la fois.
+
+## pi-agent et pi-web
+
+- `pi` : agent en ligne de commande, lance `pi` dans un terminal du bureau. Se connecter ensuite avec `/login` ou une clé API.
+- `pi-web` : interface web sur le port `30141`, démarrée à l'ouverture du bureau. Accès : `http://IP_DU_SERVEUR:30141` (login `pi`, mot de passe = `PI_WEB_PASSWORD`).
+
+Attention : pi-web peut exécuter des outils sur la machine. Ne l'expose qu'avec un mot de passe fort, sur un réseau de confiance (pas sur Internet en HTTP).

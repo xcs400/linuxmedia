@@ -67,3 +67,62 @@ if [ -n "$WV_FILE" ]; then
 else
   log "Widevine introuvable : ouvrir Chrome puis chrome://components pour le télécharger"
 fi
+
+# ---------------------------------------------------------------
+# pi-agent (CLI) et pi-web (interface web), installés pour l'utilisateur
+# dans /config (volume persistant). Idempotent.
+# ---------------------------------------------------------------
+as_owner() {
+  if [ "$(id -u)" -eq "$OWNER_UID" ]; then
+    env HOME="$USER_HOME" "$@"
+  else
+    setpriv --reuid="$OWNER_UID" --regid="$OWNER_GID" --init-groups env HOME="$USER_HOME" "$@"
+  fi
+}
+
+# pi-agent : installation officielle, exécutée sans terminal donc avec les réponses par défaut
+if [ -x "$USER_HOME/.pi/agent/bin/pi" ]; then
+  log "pi-agent déjà installé"
+else
+  log "Installation de pi-agent (peut prendre une minute)"
+  if as_owner sh -c 'curl -fsSL https://pi.dev/install.sh | sh' </dev/null >/tmp/pi-install.log 2>&1; then
+    log "pi-agent installé (commande : pi)"
+  else
+    log "Installation de pi-agent échouée, voir /tmp/pi-install.log"
+  fi
+fi
+
+# pi-web : lancé automatiquement à l'ouverture du bureau
+if command -v pi-web >/dev/null 2>&1; then
+  BIN_DIR="$USER_HOME/.local/bin"
+  AUTOSTART_DIR="$USER_HOME/.config/autostart"
+  START="$BIN_DIR/pi-web-start.sh"
+  mkdir -p "$BIN_DIR" "$AUTOSTART_DIR"
+
+  # Mot de passe (variable PI_WEB_PASSWORD du .env) : indispensable pour écouter sur le réseau
+  if [ -n "${PI_WEB_PASSWORD:-}" ]; then
+    (umask 077; printf "PI_WEB_PASSWORD='%s'\n" "$PI_WEB_PASSWORD" > "$USER_HOME/.config/pi-web.env")
+  else
+    rm -f "$USER_HOME/.config/pi-web.env"
+  fi
+
+  cat > "$START" <<'START_EOF'
+#!/bin/sh
+[ -f "$HOME/.config/pi-web.env" ] && . "$HOME/.config/pi-web.env"
+if [ -n "${PI_WEB_PASSWORD:-}" ]; then HOST=0.0.0.0; else HOST=127.0.0.1; fi
+exec pi-web --hostname "$HOST" --port 30141 --no-open
+START_EOF
+  chmod 755 "$START"
+
+  cat > "$AUTOSTART_DIR/pi-web.desktop" <<DESK_EOF
+[Desktop Entry]
+Type=Application
+Name=pi-web
+Exec=$START
+X-GNOME-Autostart-enabled=true
+DESK_EOF
+
+  chown -R "$OWNER_UID:$OWNER_GID" "$BIN_DIR" "$AUTOSTART_DIR" 2>/dev/null
+  [ -f "$USER_HOME/.config/pi-web.env" ] && chown "$OWNER_UID:$OWNER_GID" "$USER_HOME/.config/pi-web.env"
+  log "pi-web configuré (port 30141, démarre avec le bureau)"
+fi
