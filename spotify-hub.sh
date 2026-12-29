@@ -78,4 +78,27 @@ fi
 # 4. Page de contrôle + lecture du titre (premier plan)
 export DEBUG_PORT ICECAST_PORT HUB_PORT
 log "Page de contrôle : http://IP_DU_SERVEUR:$HUB_PORT/   Flux (multi-clients) : http://IP_DU_SERVEUR:$ICECAST_PORT/stream.mp3"
-node "$DIR/spotify-hub.js"
+
+# Un ancien serveur du hub peut encore occuper le port (instance précédente) :
+# on l'arrête pour éviter un crash EADDRINUSE au démarrage.
+free_hub_port() {
+  if port_listening "$HUB_PORT"; then
+    PID=$(ss -tlnp 2>/dev/null | grep ":$HUB_PORT " | grep -oP 'pid=\K[0-9]+' | head -1)
+    if [ -n "${PID:-}" ] && tr '\0' ' ' < "/proc/$PID/cmdline" 2>/dev/null | grep -q "spotify-hub"; then
+      log "Port $HUB_PORT occupé par un ancien serveur (pid $PID) → arrêt"
+      kill "$PID" 2>/dev/null
+      sleep 1
+    elif [ -n "${PID:-}" ]; then
+      log "ATTENTION : le port $HUB_PORT est occupé par un autre processus (pid $PID)"
+    fi
+  fi
+}
+
+# Le serveur est relancé automatiquement s'il meurt (crash, OOM…) :
+# la page ouverte récupère toute seule en quelques secondes.
+while true; do
+  free_hub_port
+  node "$DIR/spotify-hub.js"
+  log "Serveur arrêté (code $?), relance dans 2 s — Ctrl+C pour tout arrêter"
+  sleep 2
+done

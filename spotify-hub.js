@@ -495,6 +495,11 @@ function send(res, code, type, body) {
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
+  if (req.method === "GET" && url.pathname === "/favicon.ico") {
+    const svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><text y="13" font-size="13">\u{1F3BC}</text></svg>';
+    return send(res, 200, "image/svg+xml", svg);
+  }
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
     return send(res, 200, "text/html; charset=utf-8", HTML);
   }

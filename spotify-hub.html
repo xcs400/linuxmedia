@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spotify Hub — Recherche</title>
+<link rel="icon" href="/favicon.ico">
 <style>
 :root { color-scheme: dark; --bg:#121212; --panel:#1c1c1c; --fg:#fff; --muted:#a7a7a7; --accent:#1db954; }
 * { box-sizing: border-box; }
@@ -125,28 +126,25 @@ tryPlay();
 player.addEventListener("error", () => {
   setTimeout(() => { player.load(); tryPlay(); }, 2000);
 });
+// Watchdog : si le flux ne progresse plus pendant ~8 s (icecast relancé,
+// réseau coupé…), on recharge le flux. Vérification toutes les 2 s.
 let lastT = -1;
-let stalls = 0;
+let lastProgress = Date.now();
 setInterval(() => {
+  const t = player.currentTime;
+  if (t > lastT) lastProgress = Date.now();
+  lastT = t;
   if (player.paused) {
     tryPlay();
-    lastT = player.currentTime;
-    stalls = 0;
+    lastProgress = Date.now();
     return;
   }
-  if (player.currentTime > lastT) {
-    lastT = player.currentTime;
-    stalls = 0;
-    return;
-  }
-  if (++stalls >= 3) {
-    // ~15 s sans progression → on se reconnecte
+  if (Date.now() - lastProgress > 8000) {
     player.load();
     tryPlay();
-    stalls = 0;
+    lastProgress = Date.now();
   }
-  lastT = player.currentTime;
-}, 5000);
+}, 2000);
 
 async function act(path) {
   try {
@@ -308,7 +306,7 @@ function render() {
   $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
   $("artist").textContent = state.artist || "";
   $("playpause").textContent = state.playing ? "⏸" : "▶";
-  if (state.error) showError(state.error);
+  showError(state.error || ""); // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
 }
 
