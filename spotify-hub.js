@@ -82,6 +82,7 @@ function readTracklist(page) {
       .map((row, i) => ({
         i,
         title: row.querySelector('a[href*="/track/"]')?.textContent?.trim() || "",
+        href: row.querySelector('a[href*="/track/"]')?.href || null,
         artist: Array.from(row.querySelectorAll('a[href*="/artist/"]'))
           .map((a) => a.textContent.trim())
           .join(", "),
@@ -137,20 +138,29 @@ function isAdvertisement(title, artist) {
   return /^(advertisement|publicité)$/i.test(title || "") || /^(advertisement|publicité)$/i.test(artist || "");
 }
 
-function observeNowPlaying(np) {
-  if (!np.title || !np.artist || np.playing !== true || isAdvertisement(np.title, np.artist)) return;
-  const byArtist = Object.hasOwn(catalog, np.artist) ? catalog[np.artist] : (catalog[np.artist] = {});
-  const entry = Object.hasOwn(byArtist, np.title) ? byArtist[np.title] : null;
-  if (entry) {
-    if (!entry.id && np.href) {
-      entry.id = np.href;
-      saveCatalog();
+function addToCatalog(artist, title, href) {
+  if (!artist || !title || isAdvertisement(title, artist)) return false;
+  const byArtist = Object.hasOwn(catalog, artist) ? catalog[artist] : (catalog[artist] = {});
+  if (Object.hasOwn(byArtist, title)) {
+    if (!byArtist[title].id && href) {
+      byArtist[title].id = href;
+      return true;
     }
-    return;
+    return false;
   }
-  byArtist[np.title] = { id: np.href || null, vu: new Date().toISOString(), coche: false, grab: false, fichier: null, pub: false };
-  saveCatalog();
-  console.log(`[catalogue] nouveau : ${np.artist} - ${np.title}`);
+  byArtist[title] = { id: href || null, vu: new Date().toISOString(), coche: false, grab: false, fichier: null, pub: false };
+  console.log(`[catalogue] nouveau : ${artist} - ${title}`);
+  return true;
+}
+
+// Enregistre le titre en cours ET tous les titres affichés dans la liste ouverte.
+function observeCatalog(np, tracks) {
+  let changed = false;
+  if (np.title && np.artist) changed = addToCatalog(np.artist, np.title, np.href) || changed;
+  for (const t of tracks || []) {
+    changed = addToCatalog(t.artist || np.artist || "Inconnu", t.title, t.href) || changed;
+  }
+  if (changed) saveCatalog();
 }
 
 function catalogEntry(artist, title) {
@@ -164,14 +174,14 @@ async function refresh() {
   try {
     const page = await getSpotifyPage();
     const np = await readNowPlaying(page);
-    try {
-      observeNowPlaying(np);
-    } catch (e) {
-      console.error("[catalogue]", e.message);
-    }
     // « Show more » / « See more » → affiche plus de titres dans la liste
     await expandTracklist(page);
     const tracks = await readTracklist(page);
+    try {
+      observeCatalog(np, tracks);
+    } catch (e) {
+      console.error("[catalogue]", e.message);
+    }
     state = { ...np, tracks, error: null, updated: new Date().toISOString() };
   } catch (e) {
     state = { ...state, error: e.message };
@@ -759,6 +769,9 @@ refresh();
 refreshLibrary().catch((e) =>
   console.error("[spotify-hub] Bibliothèque :", e.message)
 );
+
+saveCatalog();
+console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
 server.listen(HUB_PORT, "0.0.0.0", () => {
   console.log(`[spotify-hub] Page de contrôle prête sur le port ${HUB_PORT}`);
