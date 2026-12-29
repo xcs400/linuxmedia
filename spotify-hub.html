@@ -82,6 +82,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button id="grabbtn">● Grab</button>
         <span id="grabinfo" class="muted"></span>
         <audio id="recplayer" controls hidden></audio>
+        <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
       </div>
       <div id="libstatus"></div>
       <ul id="liblist"></ul>
@@ -137,7 +138,8 @@ function showError(msg) { $("error").textContent = msg || ""; }
 // 5 s. Si le flux coupe (Icecast relancé côté serveur), on se reconnecte.
 // ================================================================
 player.src = STREAM;
-const tryPlay = () => player.play().catch(() => {});
+let directOn = true; // false pendant la lecture d'un enregistrement
+const tryPlay = () => { if (directOn) player.play().catch(() => {}); };
 tryPlay();
 ["click", "keydown", "touchstart"].forEach((ev) =>
   document.addEventListener(ev, tryPlay, { once: true, passive: true })
@@ -350,12 +352,28 @@ function renderGrabBar() {
 }
 
 function playRecording(file) {
-  player.pause(); // coupe le direct pendant la lecture de l'enregistrement
+  directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
+  player.pause();
   const rp = $("recplayer");
   rp.hidden = false;
+  $("recclose").hidden = false;
   rp.src = `/recordings/${encodeURIComponent(file)}`;
   rp.play().catch((e) => showError("Lecture impossible : " + e.message));
 }
+
+function closeRecording() {
+  const rp = $("recplayer");
+  rp.pause();
+  rp.removeAttribute("src");
+  rp.load();
+  rp.hidden = true;
+  $("recclose").hidden = true;
+  directOn = true; // reprise du direct, au plus près du direct
+  player.src = STREAM;
+  player.load();
+  tryPlay();
+}
+$("recclose").onclick = closeRecording;
 
 $("grabbtn").onclick = async () => {
   await fetch(`/api/grab/${grabStatus.running ? "stop" : "start"}`, { method: "POST" });
