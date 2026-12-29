@@ -42,6 +42,11 @@ Connecte-toi à Spotify dans la fenêtre au premier lancement : le profil est co
 
 Lance Chromium (Spotify), le flux MP3 Icecast (port 8090, multi-clients) et la page de contrôle (port 8091) : `http://IP_DU_SERVEUR:8091/`. Ctrl+C arrête la page et le flux, Chromium reste ouvert.
 
+Pour tout arrêter depuis un autre terminal (y compris les boucles de relance) :
+
+    bash ~/linuxmedia/stop-hub.sh             # hub + flux audio ; Chromium reste ouvert
+    bash ~/linuxmedia/stop-hub.sh --chromium  # ferme aussi Chromium (Spotify)
+
 La page de contrôle propose :
 
 - une colonne gauche « Bibliothèque » avec deux onglets (Artistes / Playlists) : les artistes suivis et les playlists sont lus depuis le panneau « Your Library » de Spotify (photos incluses) et mémorisés dans `spotify-library-cache.json` — le cache sert l'UI même si le panneau Spotify est fermé. Le bouton ↻ relit la bibliothèque ; un clic sur un élément ouvre l'artiste/la playlist dans Spotify (les titres s'affichent alors dans la liste principale) ;
