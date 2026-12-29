@@ -5,7 +5,7 @@ ARG NODE_VERSION=22.20.0
 
 # Paquets système, Google Chrome, ffmpeg, Node.js (requis par pi-agent et pi-web).
 RUN apt-get update \
- && apt-get install -y --no-install-recommends wget curl ca-certificates git xz-utils pulseaudio-utils ffmpeg \
+ && apt-get install -y --no-install-recommends wget curl ca-certificates git xz-utils pulseaudio-utils ffmpeg python3 \
  && wget -q -O /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb \
  && apt-get install -y --no-install-recommends /tmp/chrome.deb \
  && rm -f /tmp/chrome.deb \
