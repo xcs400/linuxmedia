@@ -40,6 +40,24 @@ Connecte-toi à Spotify dans la fenêtre au premier lancement : le profil est co
 
 Lance Chromium (Spotify), le flux MP3 (port 8090) et la page de contrôle (port 8091) : `http://IP_DU_SERVEUR:8091/`. Ctrl+C arrête la page et le flux, Chromium reste ouvert.
 
-La liste des titres correspond à la playlist, l'album ou la liste affichée dans la fenêtre Chromium. Un double-clic sur un titre le lance.
+La page de contrôle propose :
+
+- une colonne gauche « Bibliothèque » avec deux onglets (Artistes / Playlists) : les artistes suivis et les playlists sont lus depuis le panneau « Your Library » de Spotify (photos incluses) et mémorisés dans `spotify-library-cache.json` — le cache sert l'UI même si le panneau Spotify est fermé. Le bouton ↻ relit la bibliothèque ; un clic sur un élément ouvre l'artiste/la playlist dans Spotify (les titres s'affichent alors dans la liste principale) ;
+- une box de recherche « What do you want to play? » : la recherche est faite par Spotify lui-même, un clic sur un résultat lance le titre ;
+- lecture/pause, précédent/suivant, liste des titres de la page ouverte (les boutons « Show more » sont cliqués automatiquement pour afficher plus de titres), écoute locale du flux.
 
 La page n'a pas de mot de passe : ne l'expose que sur ton réseau local.
+
+## Tests
+
+    bash ~/linuxmedia/test/test-hub-search.sh   # page, box de recherche, API (rapide)
+    node  ~/linuxmedia/test/test-hub-play.js    # recherche + lecture + vérification du bon titre joué
+    node  ~/linuxmedia/test/test-library.js     # bibliothèque (artistes/playlists, cache, photos, goto)
+
+`test/test-inspect-track-page.js` est un outil de diagnostic du DOM (boutons Play d'une page de titre).
+
+## Organisation du dépôt
+
+- Racine : fichiers de production (`spotify-hub*`, `spotify-debug.sh`, `stream-audio*`, `login-spotify.js`, `setup-spotify.sh`, `spotify-now-playing.js`)
+- `test/` : scripts de test de l'API et de l'interface
+- `scripts/` : scripts temporaires de développement (exploration du DOM, clics manuels)

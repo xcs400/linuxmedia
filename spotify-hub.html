@@ -3,48 +3,104 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spotify Hub</title>
+<title>Spotify Hub — Recherche</title>
 <style>
 :root { color-scheme: dark; --bg:#121212; --panel:#1c1c1c; --fg:#fff; --muted:#a7a7a7; --accent:#1db954; }
 * { box-sizing: border-box; }
-body { margin: 0 auto; max-width: 720px; padding: 16px; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; }
+body { margin: 0 auto; max-width: 1100px; padding: 16px; background: var(--bg); color: var(--fg); font-family: system-ui, sans-serif; }
+#layout { display: grid; grid-template-columns: 290px 1fr; gap: 12px; align-items: start; }
+@media (max-width: 800px) { #layout { grid-template-columns: 1fr; } }
 .card { background: var(--panel); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
 #title { font-size: 1.3rem; font-weight: 600; overflow-wrap: anywhere; }
 #artist, .muted { color: var(--muted); }
 #artist { margin-top: 4px; }
 .controls { display: flex; gap: 12px; justify-content: center; margin: 16px 0; }
-button { background: #2a2a2a; color: var(--fg); border: 0; border-radius: 999px; padding: 10px 18px; font-size: 1.1rem; cursor: pointer; }
+button { background: #2a2a2a; color: var(--fg); border: 0; border-radius: 999px; padding: 8px 16px; font-size: 1rem; cursor: pointer; }
 button:hover { filter: brightness(1.2); }
-button.main { background: var(--accent); color: #000; min-width: 72px; }
+button.main { background: var(--accent); color: #000; min-width: 72px; font-size: 1.1rem; }
 #listen { width: 100%; }
 audio { width: 100%; margin-top: 10px; }
 input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #101010; color: var(--fg); font-size: 1rem; }
+#searchrow { display: flex; gap: 8px; }
+#searchrow input { flex: 1; }
+#searchrow button { font-size: 1rem; white-space: nowrap; }
+#searchstatus { color: var(--muted); font-size: .9rem; margin-top: 8px; min-height: 1.2em; }
+ul.results { list-style: none; margin: 8px 0 0; padding: 0; max-height: 45vh; overflow: auto; }
+ul.results li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+ul.results li:hover { background: #2a2a2a; }
+ul.results li .name { overflow-wrap: anywhere; }
 #list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 50vh; overflow: auto; }
 #list li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 10px; border-radius: 6px; cursor: pointer; }
 #list li:hover { background: #2a2a2a; }
 #list li.current { color: var(--accent); }
 #error { color: #ff6b6b; margin-top: 8px; min-height: 1em; }
+h2 { font-size: 1rem; margin: 0 0 10px; }
+
+/* Colonne gauche : bibliothèque */
+#libtabs { display: flex; gap: 6px; margin-bottom: 10px; }
+#libtabs button { flex: 1; font-size: .95rem; padding: 8px 6px; }
+#libtabs button.active { background: var(--accent); color: #000; font-weight: 600; }
+#libhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+#libstatus { color: var(--muted); font-size: .8rem; }
+#refreshlib { padding: 4px 10px; font-size: .95rem; }
+#liblist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
+#liblist li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+#liblist li:hover { background: #2a2a2a; }
+#liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
+#liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
+#liblist .meta { min-width: 0; }
+#liblist .meta .name { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#liblist .meta .sub { display: block; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 </style>
 </head>
 <body>
-<div class="card">
-  <div id="title">Chargement…</div>
-  <div id="artist"></div>
-  <div class="controls">
-    <button id="prev" title="Précédent">⏮</button>
-    <button id="playpause" class="main" title="Lecture / pause">▶</button>
-    <button id="next" title="Suivant">⏭</button>
-  </div>
-  <button id="listen">🔊 Écouter ici</button>
-  <audio id="player" controls></audio>
-  <div class="muted" style="font-size:.85rem;margin-top:6px">Le son arrive avec un léger décalage (quelques secondes).</div>
-  <div id="error"></div>
-</div>
+<div id="layout">
+  <aside>
+    <div class="card">
+      <div id="libhead">
+        <h2>📚 Bibliothèque</h2>
+        <button id="refreshlib" title="Rafraîchir depuis Spotify">↻</button>
+      </div>
+      <div id="libtabs">
+        <button id="tab-artists" class="active">Artistes</button>
+        <button id="tab-playlists">Playlists</button>
+      </div>
+      <div id="libstatus"></div>
+      <ul id="liblist"></ul>
+    </div>
+  </aside>
 
-<div class="card">
-  <input id="filter" placeholder="Filtrer la liste…">
-  <div class="muted" id="listinfo" style="margin-top:8px"></div>
-  <ul id="list"></ul>
+  <section>
+    <div class="card">
+      <div id="title">Chargement…</div>
+      <div id="artist"></div>
+      <div class="controls">
+        <button id="prev" title="Précédent">⏮</button>
+        <button id="playpause" class="main" title="Lecture / pause">▶</button>
+        <button id="next" title="Suivant">⏭</button>
+      </div>
+      <button id="listen">🔊 Écouter ici</button>
+      <audio id="player" controls></audio>
+      <div class="muted" style="font-size:.85rem;margin-top:6px">Le son arrive avec un léger décalage (quelques secondes).</div>
+      <div id="error"></div>
+    </div>
+
+    <div class="card">
+      <h2>🔍 Rechercher sur Spotify</h2>
+      <div id="searchrow">
+        <input id="searchbox" placeholder="What do you want to play?" autocomplete="off">
+        <button id="searchbtn" title="Rechercher">Rechercher</button>
+      </div>
+      <div id="searchstatus"></div>
+      <ul id="results" class="results"></ul>
+    </div>
+
+    <div class="card">
+      <input id="filter" placeholder="Filtrer la liste…">
+      <div class="muted" id="listinfo" style="margin-top:8px"></div>
+      <ul id="list"></ul>
+    </div>
+  </section>
 </div>
 
 <script>
@@ -54,6 +110,7 @@ const player = $("player");
 let state = { tracks: [] };
 let listening = false;
 let lastKey = "";
+let libTab = "artists";
 
 function showError(msg) { $("error").textContent = msg || ""; }
 
@@ -87,6 +144,146 @@ $("next").onclick = () => act("next");
 $("playpause").onclick = () => act("playpause");
 const playIndex = (i) => act(`play?i=${i}`);
 
+// ================================================================
+// RECHERCHE SPOTIFY
+// ================================================================
+let searching = false;
+
+async function doSearch() {
+  const q = $("searchbox").value.trim();
+  if (!q || searching) return;
+  searching = true;
+  $("searchstatus").textContent = "Recherche en cours…";
+  $("results").replaceChildren();
+  try {
+    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const j = await r.json();
+    if (!j.ok) {
+      $("searchstatus").textContent = "Erreur : " + (j.error || "inconnue");
+    } else {
+      $("searchstatus").textContent =
+        j.results.length ? `${j.results.length} résultat(s) pour « ${j.query} »` : `Aucun résultat pour « ${j.query} »`;
+      renderResults(j.results);
+    }
+  } catch (e) {
+    $("searchstatus").textContent = "Serveur injoignable";
+  } finally {
+    searching = false;
+  }
+}
+
+function renderResults(results) {
+  const ul = $("results");
+  ul.replaceChildren();
+  results.forEach((t) => {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = t.title;
+    const artist = document.createElement("span");
+    artist.className = "muted";
+    artist.textContent = t.artist;
+    li.append(name, artist);
+    li.onclick = () => act(`play-href?href=${encodeURIComponent(t.href)}&title=${encodeURIComponent(t.title)}`);
+    ul.append(li);
+  });
+}
+
+$("searchbtn").onclick = doSearch;
+$("searchbox").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") doSearch();
+});
+
+// ================================================================
+// BIBLIOTHÈQUE (colonne gauche : artistes / playlists)
+// ================================================================
+let library = { artists: [], playlists: [] };
+
+function renderLibrary() {
+  const ul = $("liblist");
+  ul.replaceChildren();
+  const items = libTab === "artists" ? library.artists : library.playlists;
+  items.forEach((it) => {
+    const li = document.createElement("li");
+    if (it.img) {
+      const img = document.createElement("img");
+      img.src = it.img;
+      img.loading = "lazy";
+      img.alt = "";
+      li.append(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "ph";
+      ph.textContent = libTab === "artists" ? "🎤" : "🎵";
+      li.append(ph);
+    }
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = it.name;
+    meta.append(name);
+    if (it.subtitle) {
+      const sub = document.createElement("span");
+      sub.className = "sub";
+      sub.textContent = it.subtitle;
+      meta.append(sub);
+    }
+    li.append(meta);
+    li.onclick = () => act(`goto?href=${encodeURIComponent(it.href)}`);
+    ul.append(li);
+  });
+  $("libstatus").textContent =
+    `${items.length} ${libTab === "artists" ? "artiste(s)" : "playlist(s)"}` +
+    (library.updated ? ` — ${new Date(library.updated).toLocaleTimeString()}` : "");
+}
+
+async function loadLibrary() {
+  try {
+    const r = await fetch("/api/library", { cache: "no-store" });
+    const j = await r.json();
+    if (j.ok !== false) {
+      library = j;
+      renderLibrary();
+    }
+  } catch (e) { /* le serveur répondra au prochain appel */ }
+}
+
+async function refreshLibrary() {
+  $("refreshlib").textContent = "⏳";
+  try {
+    const r = await fetch("/api/library/refresh", { method: "POST" });
+    const j = await r.json();
+    if (j.ok !== false) {
+      library = j;
+      renderLibrary();
+    } else {
+      $("libstatus").textContent = j.error ? "Erreur : " + j.error : "";
+    }
+  } catch (e) {
+    $("libstatus").textContent = "Serveur injoignable";
+  } finally {
+    $("refreshlib").textContent = "↻";
+  }
+}
+
+$("refreshlib").onclick = refreshLibrary;
+$("tab-artists").onclick = () => {
+  libTab = "artists";
+  $("tab-artists").classList.add("active");
+  $("tab-playlists").classList.remove("active");
+  renderLibrary();
+};
+$("tab-playlists").onclick = () => {
+  libTab = "playlists";
+  $("tab-playlists").classList.add("active");
+  $("tab-artists").classList.remove("active");
+  renderLibrary();
+};
+
+// ================================================================
+// ÉTAT DU LECTEUR
+// ================================================================
 function render() {
   $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
   $("artist").textContent = state.artist || "";
@@ -120,7 +317,7 @@ function renderList() {
 
   $("listinfo").textContent = state.tracks.length
     ? `${state.tracks.length} titres dans la page Spotify ouverte`
-    : "Aucune liste ouverte : ouvre une playlist ou un album dans Chromium.";
+    : "Aucune liste ouverte : cherche un titre ou ouvre une playlist dans Chromium.";
 }
 
 $("filter").oninput = () => { lastKey = ""; renderList(); };
@@ -137,6 +334,7 @@ async function poll() {
 
 setInterval(poll, 1500);
 poll();
+loadLibrary();
 </script>
 </body>
 </html>

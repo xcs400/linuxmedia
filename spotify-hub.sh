@@ -3,7 +3,8 @@
 #   - Chromium en mode debug, avec Spotify (connexion possible dans la fenêtre)
 #   - flux audio MP3 sur le port 8090  : http://IP_DU_SERVEUR:8090/stream.mp3
 #   - page de contrôle sur le port 8091 : http://IP_DU_SERVEUR:8091/
-#     (titre, précédent / lecture / suivant, liste des titres, écoute locale)
+#     (bibliothèque artistes/playlists, recherche « What do you want to play? »,
+#      titre, précédent / lecture / suivant, liste des titres, écoute locale)
 #
 # Usage : bash ~/linuxmedia/spotify-hub.sh
 # Ctrl+C arrête la page et le flux. Chromium reste ouvert.
@@ -57,7 +58,7 @@ else
   fi
 fi
 
-# 2. Flux audio
+# 2. Flux audio (réutilisé s'il tourne déjà, ex. via spotify-hub.sh)
 if port_listening "$STREAM_PORT"; then
   log "Flux déjà actif sur le port $STREAM_PORT"
 else

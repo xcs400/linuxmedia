@@ -1,15 +1,19 @@
 #!/usr/bin/env node
 // spotify-hub.js
+//
 // Serveur de contrôle : lit le titre en cours dans Spotify (Chromium en mode debug),
-// expose une page web (titre, précédent / lecture / suivant, liste, écoute) et une API.
+// expose une page web (bibliothèque artistes/playlists, recherche, titre,
+// précédent / lecture / suivant, liste, écoute).
 //
 // Routes :
 //   GET  /                  page de contrôle
 //   GET  /api/state         titre, artiste, lecture, liste des titres
+//   GET  /api/search?q=...  recherche Spotify, renvoie les titres trouvés
 //   POST /api/playpause     lecture / pause
 //   POST /api/next          titre suivant
 //   POST /api/prev          titre précédent
 //   POST /api/play?i=N      joue le titre N de la liste affichée
+//   POST /api/play-href?href=...  joue un titre précis (lien /track/...)
 
 const http = require("http");
 const fs = require("fs");
@@ -24,9 +28,12 @@ const HTML = fs
   .readFileSync(path.join(__dirname, "spotify-hub.html"), "utf8")
   .replace("__STREAM_PORT__", STREAM_PORT);
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
 let browser = null;
 let state = { title: null, artist: null, playing: null, tracks: [], error: null, updated: null };
 let busy = false;
+let searchLock = Promise.resolve();
 
 async function getBrowser() {
   if (browser && browser.connected) return browser;
@@ -54,10 +61,10 @@ function readNowPlaying(page) {
     const text = (sel) => document.querySelector(sel)?.textContent?.trim() || null;
     const title =
       text('[data-testid="context-item-info-title"]') ||
-      text('[data-testid="now-playing-widget"] a[href*="/track/"]');
+      text('[data-testid="now-playing-widget-v2"] a[href*="/track/"]');
     const artist =
       text('[data-testid="context-item-info-artist"]') ||
-      text('[data-testid="now-playing-widget"] a[href*="/artist/"]');
+      text('[data-testid="now-playing-widget-v2-byline"]');
     const playBtn = document.querySelector('[data-testid="control-button-playpause"]');
     const playing = playBtn ? playBtn.getAttribute("aria-label") === "Pause" : null;
     let fallback = document.title.replace(/\s*[•|-]\s*Spotify.*$/i, "").trim();
@@ -80,12 +87,36 @@ function readTracklist(page) {
   );
 }
 
+// Clique les boutons « Show more » / « See more » visibles pour afficher plus de
+// titres dans la liste (Popular d'un artiste, résultats…). Ne clique PAS les
+// liens « Show all » (discographie), qui mènent à d'autres pages.
+async function expandTracklist(page) {
+  for (let i = 0; i < 10; i++) {
+    const clicked = await page
+      .evaluate(() => {
+        const btn = Array.from(document.querySelectorAll("button"))
+          .filter((b) => b.offsetParent !== null)
+          .find((b) =>
+            /^(show more|see more|voir plus|afficher plus)$/i.test(b.textContent.trim())
+          );
+        if (!btn) return false;
+        btn.click();
+        return true;
+      })
+      .catch(() => false);
+    if (!clicked) return;
+    await sleep(700);
+  }
+}
+
 async function refresh() {
   if (busy) return;
   busy = true;
   try {
     const page = await getSpotifyPage();
     const np = await readNowPlaying(page);
+    // « Show more » / « See more » → affiche plus de titres dans la liste
+    await expandTracklist(page);
     const tracks = await readTracklist(page);
     state = { ...np, tracks, error: null, updated: new Date().toISOString() };
   } catch (e) {
@@ -94,6 +125,200 @@ async function refresh() {
     busy = false;
   }
 }
+
+// ================================================================
+// RECHERCHE SPOTIFY
+// Utilise la recherche de Spotify elle-même : la page ouverte dans Chromium
+// navigue vers /search/<requête>/tracks, puis on lit les résultats.
+// ================================================================
+async function searchInner(query) {
+  busy = true; // suspend le rafraîchissement pendant la navigation
+  try {
+    const page = await getSpotifyPage();
+    const url = `${SPOTIFY}search/${encodeURIComponent(query)}/tracks`;
+    await page.goto(url, { waitUntil: "domcontentloaded" });
+
+    // Attendre que les lignes de résultats apparaissent (jusqu'à 20 s)
+    const deadline = Date.now() + 20000;
+    for (;;) {
+      const n = await page.evaluate(
+        () => document.querySelectorAll('[data-testid="tracklist-row"]').length
+      );
+      if (n > 0 || Date.now() > deadline) break;
+      await sleep(500);
+    }
+
+    // « Show more » / « See more » → plus de résultats affichés
+    await expandTracklist(page);
+
+    const results = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('[data-testid="tracklist-row"]'))
+        .slice(0, 30)
+        .map((row) => ({
+          title: row.querySelector('a[href*="/track/"]')?.textContent?.trim() || "",
+          artist: Array.from(row.querySelectorAll('a[href*="/artist/"]'))
+            .map((a) => a.textContent.trim())
+            .join(", "),
+          href: row.querySelector('a[href*="/track/"]')?.href || null,
+        }))
+        .filter((t) => t.title && t.href)
+    );
+    return results;
+  } finally {
+    busy = false;
+  }
+}
+
+// Recherches sérialisées (une seule à la fois)
+function doSearch(query) {
+  const run = searchLock.then(() => searchInner(query));
+  searchLock = run.catch(() => {});
+  return run;
+}
+
+// ================================================================
+// BIBLIOTHÈQUE (artistes + playlists) — lecture Spotify + cache JSON
+// Le panneau « Your Library » n'est pas toujours ouvert : on mémorise
+// donc tout dans spotify-library-cache.json (fusion, jamais de perte).
+// ================================================================
+const LIBRARY_CACHE_FILE = path.join(__dirname, "spotify-library-cache.json");
+let library = { updated: null, artists: [], playlists: [] };
+let libraryBusy = false;
+
+function loadLibraryCache() {
+  try {
+    const d = JSON.parse(fs.readFileSync(LIBRARY_CACHE_FILE, "utf8"));
+    if (d && Array.isArray(d.artists)) library = d;
+  } catch {}
+}
+function saveLibraryCache() {
+  try {
+    fs.writeFileSync(LIBRARY_CACHE_FILE, JSON.stringify(library, null, 2));
+  } catch (e) {
+    console.error("[spotify-hub] Écriture cache bibliothèque :", e.message);
+  }
+}
+loadLibraryCache();
+
+async function refreshLibrary() {
+  if (libraryBusy) return library;
+  libraryBusy = true;
+  try {
+    const page = await getSpotifyPage();
+
+    // Le panneau « Your Library » est-il déjà ouvert ?
+    const wasOpen = await page.evaluate(() =>
+      !!Array.from(document.querySelectorAll('button')).find(
+        (b) => b.getAttribute("aria-label") === "Minimize Your Library"
+      )
+    );
+
+    // Ouvrir le panneau si besoin
+    if (!wasOpen) {
+      await page.evaluate(() => {
+        const btn = Array.from(document.querySelectorAll("button")).find(
+          (b) => b.getAttribute("aria-label") === "Expand Your Library"
+        );
+        if (btn) btn.click();
+      });
+      await sleep(2500);
+    }
+
+    // Scroller le panneau pour charger toutes les cartes
+    for (let i = 0; i < 20; i++) {
+      await page.evaluate(() => {
+        const host = Array.from(document.querySelectorAll("div"))
+          .filter(
+            (d) =>
+              d.scrollHeight > d.clientHeight + 50 && d.clientHeight > 300
+          )
+          .sort((a, b) => b.clientHeight - a.clientHeight)[0];
+        if (host) host.scrollTop = host.scrollHeight;
+      });
+      await sleep(400);
+    }
+
+    // Collecter : cartes du panneau + éléments de la sidebar (filet de sécurité)
+    const items = await page.evaluate(() => {
+      const seen = new Map();
+      const add = (href, name, subtitle, img) => {
+        if (!href || !name || seen.has(href)) return;
+        seen.set(href, {
+          type: href.startsWith("/artist/") ? "artist" : "playlist",
+          name: name.trim(),
+          subtitle: (subtitle || "").trim(),
+          href: new URL(href, location.origin).href,
+          img: img || null,
+        });
+      };
+      // Panneau « Your Library » : cartes avec lien artist/playlist
+      Array.from(document.querySelectorAll('[data-encore-id="card"]')).forEach(
+        (c) => {
+          const a = c.querySelector(
+            'a[href*="/artist/"], a[href*="/playlist/"]'
+          );
+          if (!a) return;
+          const img = c.querySelector("img");
+          const sub = c.querySelector('[data-encore-id="cardSubtitle"]');
+          add(
+            a.getAttribute("href"),
+            a.textContent,
+            sub ? sub.textContent : "",
+            img ? img.src : null
+          );
+        }
+      );
+      // Sidebar : éléments de librairie visibles
+      Array.from(
+        document.querySelectorAll('a[href*="/artist/"], a[href*="/playlist/"]')
+      )
+        .filter((a) => a.getBoundingClientRect().left < 320)
+        .forEach((a) => {
+          const card = a.closest('[data-encore-id="card"]') || a;
+          const img = card.querySelector("img");
+          const sub = card.querySelector('[data-encore-id="cardSubtitle"]');
+          add(
+            a.getAttribute("href"),
+            a.textContent,
+            sub ? sub.textContent : "",
+            img ? img.src : null
+          );
+        });
+      return Array.from(seen.values());
+    });
+
+    // Refermer le panneau s'il était fermé au départ
+    if (!wasOpen) {
+      await page.evaluate(() => {
+        const btn = Array.from(document.querySelectorAll("button")).find(
+          (b) => b.getAttribute("aria-label") === "Minimize Your Library"
+        );
+        if (btn) btn.click();
+      });
+    }
+
+    // Fusion avec le cache existant (union par href, jamais de perte)
+    const byHref = new Map();
+    [...library.artists, ...library.playlists].forEach((i) =>
+      byHref.set(i.href, i)
+    );
+    items.forEach((i) => byHref.set(i.href, i));
+    const all = Array.from(byHref.values());
+    library = {
+      updated: new Date().toISOString(),
+      artists: all.filter((i) => i.type === "artist"),
+      playlists: all.filter((i) => i.type === "playlist"),
+    };
+    saveLibraryCache();
+    return library;
+  } finally {
+    libraryBusy = false;
+  }
+}
+
+// ================================================================
+// CONTRÔLES
+// ================================================================
 
 // Bouton de la barre de lecture du bas (évite les boutons de l'en-tête de page).
 const PLAYPAUSE = '[data-testid="now-playing-bar"] [data-testid="control-button-playpause"]';
@@ -106,11 +331,21 @@ async function isPlaying(page) {
   }, PLAYPAUSE);
 }
 
-// Clic réel (souris) sur un bouton, plus fiable qu'un clic JavaScript avec l'interface Spotify.
+// Clic sur un bouton de la barre de lecture (clic in-page : rapide et fiable).
 async function clickButton(page, selector) {
-  const handle = await page.$(selector) || await page.$(PLAYPAUSE_ANY);
-  if (!handle) throw new Error(`Bouton introuvable (${selector}) : ouvre Spotify dans Chromium`);
-  await handle.click();
+  const clicked = await page
+    .evaluate((sel) => {
+      const btn =
+        document.querySelector(sel) ||
+        document.querySelector('[data-testid="control-button-playpause"]');
+      if (!btn) return false;
+      btn.click();
+      return true;
+    }, selector)
+    .catch(() => false);
+  if (!clicked) {
+    throw new Error(`Bouton introuvable (${selector}) : ouvre Spotify dans Chromium`);
+  }
 }
 
 // Bouton Play de l'en-tête de la page (playlist, album...), hors des lignes de la liste.
@@ -124,23 +359,79 @@ async function clickHeaderPlay(page) {
   await el.click();
 }
 
-// Ouvre la page d'un titre et clique le bouton vert "Play" (aria-label="Play").
-// Remarque : la page reste sur le titre ensuite (revenir à la playlist recharge le lecteur et coupe la musique).
-async function playTrackPage(page, href) {
-  if (page.url() !== href) {
+// Lit le titre en cours de lecture + état dans la barre du bas.
+async function readPlaying(page) {
+  return page
+    .evaluate(() => {
+      const npw = document.querySelector('[data-testid="now-playing-widget-v2"]');
+      const controlBtn = document.querySelector('[data-testid="control-button-playpause"]');
+      return {
+        title: npw ? npw.textContent.trim().slice(0, 150) : null,
+        playing: controlBtn ? controlBtn.getAttribute("aria-label") === "Pause" : false,
+      };
+    })
+    .catch(() => null);
+}
+
+// Ouvre la page d'un titre et lance sa lecture.
+// Logique :
+//   1. Navigation vers la page du titre. Spotify l'autoplay souvent tout seul.
+//   2. Si le titre attendu joue déjà → rien à faire.
+//   3. Sinon clic sur le bouton vert de la barre d'action du contenu
+//      (main [data-testid="action-bar-row"]) — JAMAIS les boutons des cartes
+//      d'albums/artistes similaires qui lancent un autre titre.
+//   4. Vérification finale : le titre en lecture doit contenir le titre attendu.
+async function playTrackPage(page, href, expectedTitle) {
+  const clean = (u) => u.split("?")[0];
+  if (clean(page.url()) !== clean(href)) {
     await page.goto(href, { waitUntil: "domcontentloaded" });
-    await new Promise((r) => setTimeout(r, 3000));
   }
-  const clicked = await page.evaluate(() => {
-    const candidates = Array.from(document.querySelectorAll('button[data-testid="play-button"]'))
-      .filter((b) => b.getAttribute("aria-label") === "Play" && b.offsetParent !== null);
-    const green = candidates.find((b) => /button-primary/.test(b.className)) || candidates[0];
-    if (!green) return false;
-    green.click();
-    return true;
-  });
-  if (!clicked) throw new Error("Bouton vert Play introuvable sur la page du titre");
-  await new Promise((r) => setTimeout(r, 2500));
+
+  const match = (t) =>
+    !expectedTitle || (t && t.toLowerCase().includes(expectedTitle.toLowerCase()));
+
+  const deadline = Date.now() + 20000;
+  while (Date.now() < deadline) {
+    // Le titre attendu joue-t-il déjà (autoplay) ?
+    const np = await readPlaying(page);
+    if (np && np.playing && match(np.title)) {
+      return { how: "autoplay" }; // déjà en lecture, ne surtout pas re-cliquer (sinon pause !)
+    }
+
+    const r = await page
+      .evaluate(() => {
+        const btn = document.querySelector(
+          'main [data-testid="action-bar-row"] button[data-testid="play-button"]'
+        );
+        if (!btn || btn.offsetParent === null) return "wait";
+        const label = btn.getAttribute("aria-label") || "";
+        if (/^pause/i.test(label)) return "page-playing"; // cette page est déjà en lecture
+        btn.click();
+        return "clicked";
+      })
+      .catch(() => "wait"); // frame en cours de navigation → on réessaie
+
+    if (r === "page-playing") {
+      // La page affiche Pause : le titre de la page joue déjà… ou le widget
+      // est encore en cours de rendu. On re-vérifie ; si ça ne matche pas
+      // encore, on CONTINUE la boucle (pas d'échec prématuré) sans cliquer
+      // (cliquer « Pause » couperait la lecture en cours).
+      const np2 = await readPlaying(page);
+      if (np2 && np2.playing && match(np2.title)) return { how: "already-playing" };
+      await sleep(800);
+      continue;
+    }
+    if (r === "clicked") {
+      await sleep(2500);
+      const np2 = await readPlaying(page);
+      if (match(np2 ? np2.title : null)) return { how: "clicked" };
+      throw new Error(
+        `Mauvais titre lancé : « ${np2 ? np2.title : "?"} » au lieu de « ${expectedTitle} »`
+      );
+    }
+    await sleep(600);
+  }
+  throw new Error("Impossible de lancer le titre (délai dépassé)");
 }
 
 async function action(name, params) {
@@ -156,15 +447,39 @@ async function action(name, params) {
       const i = Number(params.get("i"));
       const rows = await page.$$('[data-testid="tracklist-row"]');
       if (!Number.isInteger(i) || i < 0 || i >= rows.length) throw new Error("Titre introuvable dans la liste");
-      const href = await rows[i].evaluate((row) => row.querySelector('a[href*="/track/"]')?.href || null);
-      if (href) {
-        // Méthode fiable : ouvrir la page du titre, puis cliquer le gros bouton vert Play.
-        await playTrackPage(page, href);
+      const rowInfo = await rows[i].evaluate((row) => ({
+        href: row.querySelector('a[href*="/track/"]')?.href || null,
+        title: row.querySelector('a[href*="/track/"]')?.textContent?.trim() || null,
+      }));
+      if (rowInfo.href) {
+        await playTrackPage(page, rowInfo.href, rowInfo.title);
       } else {
         await rows[i].click({ clickCount: 2 });
-        await new Promise((r) => setTimeout(r, 1500));
+        await sleep(1500);
         if (!(await isPlaying(page))) await clickHeaderPlay(page);
       }
+      return;
+    }
+    case "play-href": {
+      const href = params.get("href");
+      if (!href || !/^https:\/\/open\.spotify\.com\/track\//.test(href)) {
+        throw new Error("Lien de titre invalide");
+      }
+      const title = params.get("title") || null;
+      await playTrackPage(page, href, title);
+      return;
+    }
+    case "goto": {
+      // Ouvre un artiste ou une playlist dans la fenêtre Spotify
+      const href = params.get("href");
+      if (
+        !href ||
+        !/^https:\/\/open\.spotify\.com\/(artist|playlist)\//.test(href)
+      ) {
+        throw new Error("Lien invalide (artiste ou playlist uniquement)");
+      }
+      await page.goto(href, { waitUntil: "domcontentloaded" });
+      await sleep(2000);
       return;
     }
     default:
@@ -186,10 +501,40 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/api/state") {
     return send(res, 200, "application/json", JSON.stringify(state));
   }
+  if (req.method === "GET" && url.pathname === "/api/library") {
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, ...library }));
+  }
+  if ((req.method === "GET" || req.method === "POST") && url.pathname === "/api/library/refresh") {
+    try {
+      const lib = await refreshLibrary();
+      return send(res, 200, "application/json", JSON.stringify({ ok: true, ...lib }));
+    } catch (e) {
+      // Le panneau peut être absent → on sert le cache
+      return send(
+        res,
+        200,
+        "application/json",
+        JSON.stringify({ ok: false, error: e.message, ...library })
+      );
+    }
+  }
+  if ((req.method === "GET" || req.method === "POST") && url.pathname === "/api/search") {
+    const q = (url.searchParams.get("q") || "").trim();
+    if (!q) {
+      return send(res, 400, "application/json", JSON.stringify({ ok: false, error: "Requête vide" }));
+    }
+    try {
+      const results = await doSearch(q);
+      await refresh();
+      return send(res, 200, "application/json", JSON.stringify({ ok: true, query: q, results }));
+    } catch (e) {
+      return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
+    }
+  }
   if (req.method === "POST" && url.pathname.startsWith("/api/")) {
     try {
       await action(url.pathname.slice(5), url.searchParams);
-      await new Promise((r) => setTimeout(r, 700)); // laisse Spotify se mettre à jour
+      await sleep(700); // laisse Spotify se mettre à jour
       await refresh();
       return send(res, 200, "application/json", JSON.stringify({ ok: true }));
     } catch (e) {
@@ -201,6 +546,11 @@ const server = http.createServer(async (req, res) => {
 
 setInterval(refresh, 2000);
 refresh();
+
+// Bibliothèque : rafraîchissement en arrière-plan au démarrage (le cache sert l'UI immédiatement)
+refreshLibrary().catch((e) =>
+  console.error("[spotify-hub] Bibliothèque :", e.message)
+);
 
 server.listen(HUB_PORT, "0.0.0.0", () => {
   console.log(`[spotify-hub] Page de contrôle prête sur le port ${HUB_PORT}`);
