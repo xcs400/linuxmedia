@@ -19,6 +19,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
+const { spawn } = require("child_process");
 
 const DEBUG_PORT = process.env.DEBUG_PORT || "9222";
 const HUB_PORT = Number(process.env.HUB_PORT || 8091);
@@ -166,6 +167,199 @@ function observeCatalog(np, tracks) {
 function catalogEntry(artist, title) {
   if (!Object.hasOwn(catalog, artist) || !Object.hasOwn(catalog[artist], title)) return null;
   return catalog[artist][title];
+}
+
+
+// ================================================================
+// GRAB : enregistrement des titres cochés dans le catalogue.
+// Copie du flux Icecast (sans ré-encodage) vers RECORD_DIR.
+// Séquentiel : un titre après l'autre, s'arrête quand plus aucun titre n'est coché et non enregistré.
+// Tout contrôle de lecture (suivant, précédent, liste…) interrompt le grab (fichier marqué incomplet).
+// ================================================================
+const RECORD_DIR = process.env.RECORD_DIR || path.join(process.env.HOME || "/config", "recordings");
+// Décalage entre Spotify et Icecast, en ms (à calibrer une fois : le flux arrive en retard)
+const GRAB_OFFSET_MS = Number(process.env.GRAB_OFFSET_MS || 0);
+const CONTROL_ACTIONS = new Set(["playpause", "next", "prev", "play", "play-href", "goto"]);
+
+const grabState = { running: false, stop: false, current: null, error: null };
+let grabPromise = null;
+
+function safeName(str) {
+  return String(str).replace(/[\/\\:*?"<>|]/g, "_").trim().slice(0, 120);
+}
+
+function parseTime(t) {
+  if (!t) return null;
+  const parts = t.split(":").map(Number);
+  if (parts.some((n) => Number.isNaN(n))) return null;
+  return parts.reduce((acc, v) => acc * 60 + v, 0);
+}
+
+function readPosition(page) {
+  return page
+    .evaluate(() => {
+      const t = (sel) => document.querySelector(sel)?.textContent?.trim() || "";
+      return { position: t('[data-testid="playback-position"]'), duration: t('[data-testid="playback-duration"]') };
+    })
+    .catch(() => ({ position: "", duration: "" }));
+}
+
+function startRecording(file) {
+  const proc = spawn(
+    "ffmpeg",
+    ["-hide_banner", "-loglevel", "error", "-y", "-i", `http://127.0.0.1:${ICECAST_PORT}/stream.mp3`, "-c", "copy", "-f", "mp3", file],
+    { stdio: ["ignore", "ignore", "pipe"] }
+  );
+  proc.errText = "";
+  proc.stderr.on("data", (d) => (proc.errText += d));
+  return proc;
+}
+
+function stopRecording(proc) {
+  return new Promise((resolve) => {
+    if (!proc || proc.exitCode !== null) return resolve();
+    proc.once("exit", () => resolve());
+    proc.kill("SIGINT"); // SIGINT : ffmpeg finalise correctement le fichier MP3
+    setTimeout(() => proc.exitCode === null && proc.kill("SIGKILL"), 5000);
+  });
+}
+
+function renameIfExists(from, to) {
+  if (fs.existsSync(from)) fs.renameSync(from, to);
+  return to;
+}
+
+function nextToGrab() {
+  for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr"))) {
+    for (const title of Object.keys(catalog[artist]).sort((a, b) => a.localeCompare(b, "fr"))) {
+      const entry = catalog[artist][title];
+      if (entry.coche && !entry.grab) return { artist, title, entry };
+    }
+  }
+  return null;
+}
+
+// Enregistre un titre. Retourne "ok", "incomplet" ou lève une erreur.
+async function grabOne(artist, title, entry) {
+  if (!entry.id) throw new Error("lien du titre inconnu (affiche-le d'abord dans une playlist ou un album)");
+  const page = await getSpotifyPage();
+  fs.mkdirSync(RECORD_DIR, { recursive: true });
+  const base = `${safeName(artist)} - ${safeName(title)}`;
+  const tmpFile = path.join(RECORD_DIR, `${base}.mp3`);
+
+  grabState.current = { artist, title, pub: false };
+  saveCatalog();
+  await playTrackPage(page, entry.id, title);
+
+  // Décalage Icecast : on commence la copie quand le début du titre arrive sur le flux
+  await sleep(GRAB_OFFSET_MS);
+  const proc = startRecording(tmpFile);
+
+  let seen = false;
+  let pub = false;
+  let ended = false;
+  let lastNotPlaying = 0;
+  const started = Date.now();
+  try {
+    while (!grabState.stop) {
+      let delay = 1500;
+      const np = await readNowPlaying(page);
+      const pos = await readPosition(page);
+      const dur = parseTime(pos.duration);
+      const cur = parseTime(pos.position);
+      const remaining = dur != null && cur != null ? dur - cur : null;
+      if (remaining != null && remaining < 3) delay = 500; // fin de titre : polling rapide
+
+      if (np && np.title && isAdvertisement(np.title, np.artist)) {
+        if (!pub) {
+          pub = true;
+          grabState.current.pub = true;
+        }
+      } else if (np && np.title && title && np.title.toLowerCase().includes(title.toLowerCase())) {
+        seen = true;
+        if (np.playing === false && Date.now() - lastNotPlaying > 5000) {
+          // Lecture mise en pause pendant l'enregistrement : on relance
+          lastNotPlaying = Date.now();
+          await clickButton(page, PLAYPAUSE).catch(() => {});
+        }
+      } else if (seen && np && np.title && !isAdvertisement(np.title, np.artist)) {
+        ended = true; // le titre suivant a commencé : fin du morceau
+        break;
+      }
+
+      if (seen && dur != null && cur != null && dur > 0 && cur >= dur - 0.5) {
+        ended = true; // dernier titre de la liste : Spotify s'arrête à la fin
+        break;
+      }
+      if (!seen && Date.now() - started > 60000) {
+        throw new Error("le titre n'a pas démarré");
+      }
+      await sleep(delay);
+    }
+    if (ended) await sleep(GRAB_OFFSET_MS); // laisse arriver la fin du titre sur le flux
+  } finally {
+    await stopRecording(proc);
+  }
+
+  if (proc.errText && !fs.existsSync(tmpFile)) throw new Error(`ffmpeg : ${proc.errText.trim()}`);
+
+  if (!ended) {
+    // Interrompu par un contrôle : fichier marqué incomplet, titre non enregistré
+    renameIfExists(tmpFile, path.join(RECORD_DIR, `${base} (incomplet).mp3`));
+    return "incomplet";
+  }
+  const finalName = pub ? `${base} (pub).mp3` : `${base}.mp3`;
+  const finalPath = renameIfExists(tmpFile, path.join(RECORD_DIR, finalName));
+  entry.grab = true;
+  entry.fichier = path.basename(finalPath);
+  entry.pub = pub;
+  saveCatalog();
+  return "ok";
+}
+
+async function grabLoop() {
+  while (!grabState.stop) {
+    const next = nextToGrab();
+    if (!next) break;
+    try {
+      const result = await grabOne(next.artist, next.title, next.entry);
+      if (result === "incomplet") break;
+    } catch (e) {
+      grabState.error = `${next.artist} - ${next.title} : ${e.message}`;
+      next.entry.coche = false; // on ne retente pas en boucle
+      saveCatalog();
+    }
+  }
+  grabState.running = false;
+  grabState.stop = false;
+  grabState.current = null;
+}
+
+function startGrab() {
+  if (grabState.running) return;
+  grabState.running = true;
+  grabState.stop = false;
+  grabState.error = null;
+  grabPromise = grabLoop();
+}
+
+async function stopGrab() {
+  if (!grabState.running) return;
+  grabState.stop = true;
+  await grabPromise;
+}
+
+function grabStatus() {
+  let remaining = 0;
+  for (const artist of Object.keys(catalog))
+    for (const title of Object.keys(catalog[artist]))
+      if (catalog[artist][title].coche && !catalog[artist][title].grab) remaining++;
+  return {
+    running: grabState.running,
+    current: grabState.current,
+    remaining,
+    error: grabState.error,
+  };
 }
 
 async function refresh() {
@@ -730,7 +924,15 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
-    return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog }));
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus() }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/grab/start") {
+    startGrab();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, grab: grabStatus() }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/grab/stop") {
+    await stopGrab();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, grab: grabStatus() }));
   }
   if (req.method === "POST" && url.pathname === "/api/catalog/check") {
     const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
@@ -751,7 +953,9 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "POST" && url.pathname.startsWith("/api/")) {
     try {
-      await action(url.pathname.slice(5), url.searchParams);
+      const name = url.pathname.slice(5);
+      if (CONTROL_ACTIONS.has(name) && grabState.running) await stopGrab();
+      await action(name, url.searchParams);
       await sleep(700); // laisse Spotify se mettre à jour
       await refresh();
       return send(res, 200, "application/json", JSON.stringify({ ok: true }));
