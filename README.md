@@ -26,3 +26,10 @@ Après le déploiement, lance dans le bureau :
 - `pi-web` : interface web sur le port `30141`, démarrée à l'ouverture du bureau. Accès : `http://IP_DU_SERVEUR:30141` (login `pi`, mot de passe = `PI_WEB_PASSWORD`).
 
 Attention : pi-web peut exécuter des outils sur la machine. Ne l'expose qu'avec un mot de passe fort, sur un réseau de confiance (pas sur Internet en HTTP).
+
+## Lecteur Spotify en mode debug
+
+    bash ~/linuxmedia/spotify-debug.sh          # ouvre Chromium (profil dédié) et affiche le titre en cours
+    bash ~/linuxmedia/spotify-debug.sh --once   # affiche le titre une seule fois
+
+Connecte-toi à Spotify dans la fenêtre au premier lancement : le profil est conservé dans `~/.config/chromium-debug`. Le titre est aussi écrit dans `~/.config/spotify-now-playing.json`.
