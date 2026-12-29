@@ -1,0 +1,36 @@
+services:
+  linux-desktop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: linux-desktop
+    hostname: linux-dev
+
+    environment:
+      PUID: 1000
+      PGID: 1000
+      TZ: Europe/Paris
+      CUSTOM_USER: admin
+      PASSWORD: expresso
+      TITLE: Linux Development Desktop
+
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+      - "8504:8504"
+
+    volumes:
+      - linux_config:/config
+      - linux_workspace:/workspace
+      
+
+    devices:
+      - /dev/snd:/dev/snd
+
+    group_add:
+      - audio
+
+    shm_size: "2gb"
+    restart: unless-stopped
+
+volumes:
+  linux_config:
+  linux_workspace:
