@@ -95,30 +95,41 @@ async function refresh() {
   }
 }
 
-async function clickSelector(page, selector) {
-  const ok = await page.evaluate((s) => {
-    const el = document.querySelector(s);
-    if (!el) return false;
-    el.click();
-    return true;
-  }, selector);
-  if (!ok) throw new Error(`Bouton introuvable (${selector}) : ouvre Spotify dans Chromium`);
+// Bouton de la barre de lecture du bas (évite les boutons de l'en-tête de page).
+const PLAYPAUSE = '[data-testid="now-playing-bar"] [data-testid="control-button-playpause"]';
+const PLAYPAUSE_ANY = '[data-testid="control-button-playpause"]';
+
+async function isPlaying(page) {
+  return page.evaluate((sel) => {
+    const btn = document.querySelector(sel) || document.querySelector('[data-testid="control-button-playpause"]');
+    return btn ? btn.getAttribute("aria-label") === "Pause" : false;
+  }, PLAYPAUSE);
+}
+
+// Clic réel (souris) sur un bouton, plus fiable qu'un clic JavaScript avec l'interface Spotify.
+async function clickButton(page, selector) {
+  const handle = await page.$(selector) || await page.$(PLAYPAUSE_ANY);
+  if (!handle) throw new Error(`Bouton introuvable (${selector}) : ouvre Spotify dans Chromium`);
+  await handle.click();
 }
 
 async function action(name, params) {
   const page = await getSpotifyPage();
   switch (name) {
     case "playpause":
-      return clickSelector(page, '[data-testid="control-button-playpause"]');
+      return clickButton(page, PLAYPAUSE);
     case "next":
-      return clickSelector(page, '[data-testid="control-button-skip-forward"]');
+      return clickButton(page, '[data-testid="control-button-skip-forward"]');
     case "prev":
-      return clickSelector(page, '[data-testid="control-button-skip-back"]');
+      return clickButton(page, '[data-testid="control-button-skip-back"]');
     case "play": {
       const i = Number(params.get("i"));
       const rows = await page.$$('[data-testid="tracklist-row"]');
       if (!Number.isInteger(i) || i < 0 || i >= rows.length) throw new Error("Titre introuvable dans la liste");
-      await rows[i].click({ clickCount: 2 }); // double-clic : Spotify lance le titre
+      await rows[i].click({ clickCount: 2 }); // double-clic : Spotify sélectionne et lance le titre
+      // Si Spotify a seulement sélectionné le titre sans le lancer, on appuie sur lecture.
+      await new Promise((r) => setTimeout(r, 1500));
+      if (!(await isPlaying(page))) await clickButton(page, PLAYPAUSE);
       return;
     }
     default:
