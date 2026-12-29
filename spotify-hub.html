@@ -56,6 +56,8 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #grabbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
+#recplayer { width: 100%; }
+.cat-row .t.rec { cursor: pointer; color: var(--accent); }
 #liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
 #liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
 #liblist .meta { min-width: 0; }
@@ -79,6 +81,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
       <div id="grabbar" hidden>
         <button id="grabbtn">● Grab</button>
         <span id="grabinfo" class="muted"></span>
+        <audio id="recplayer" controls hidden></audio>
       </div>
       <div id="libstatus"></div>
       <ul id="liblist"></ul>
@@ -346,6 +349,14 @@ function renderGrabBar() {
   }
 }
 
+function playRecording(file) {
+  if (listening) $("listen").click(); // coupe l'écoute du direct
+  const rp = $("recplayer");
+  rp.hidden = false;
+  rp.src = `/recordings/${encodeURIComponent(file)}`;
+  rp.play().catch((e) => showError("Lecture impossible : " + e.message));
+}
+
 $("grabbtn").onclick = async () => {
   await fetch(`/api/grab/${grabStatus.running ? "stop" : "start"}`, { method: "POST" });
   await loadCatalog();
@@ -400,6 +411,11 @@ function renderCatalog() {
       const t = document.createElement("span");
       t.className = "t";
       t.textContent = name;
+      if (e.fichier) {
+        t.classList.add("rec");
+        t.title = "Écouter l'enregistrement";
+        t.onclick = () => playRecording(e.fichier);
+      }
       const st = document.createElement("span");
       st.className = "st";
       st.textContent = catalogIcon(e, artist, name);

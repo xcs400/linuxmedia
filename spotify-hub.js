@@ -139,7 +139,43 @@ function isAdvertisement(title, artist) {
   return /^(advertisement|publicité)$/i.test(title || "") || /^(advertisement|publicité)$/i.test(artist || "");
 }
 
+// Nettoie un titre : « Highway to Hell • AC/DC » → « Highway to Hell » (même titre, même artiste)
+function escapeRe(str) {
+  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function cleanTitle(title, artist) {
+  if (!title) return title;
+  let t = title.trim();
+  if (artist) t = t.replace(new RegExp(`\\s*[•·]\\s*${escapeRe(artist)}\\s*$`, "i"), "");
+  return t.trim();
+}
+function mergeEntry(into, from) {
+  into.coche = !!(into.coche || from.coche);
+  into.grab = !!(into.grab || from.grab);
+  into.pub = !!(into.pub || from.pub);
+  into.fichier = into.fichier || from.fichier;
+  into.id = into.id || from.id;
+  return into;
+}
+// Fusionne les doublons existants dans le catalogue (titres avec suffixe d'artiste)
+function normalizeCatalog() {
+  let changed = false;
+  for (const artist of Object.keys(catalog)) {
+    const titles = catalog[artist];
+    for (const title of Object.keys(titles)) {
+      const clean = cleanTitle(title, artist);
+      if (!clean || clean === title) continue;
+      changed = true;
+      if (Object.hasOwn(titles, clean)) mergeEntry(titles[clean], titles[title]);
+      else titles[clean] = titles[title];
+      delete titles[title];
+    }
+  }
+  return changed;
+}
+
 function addToCatalog(artist, title, href) {
+  title = cleanTitle(title, artist);
   if (!artist || !title || isAdvertisement(title, artist)) return false;
   const byArtist = Object.hasOwn(catalog, artist) ? catalog[artist] : (catalog[artist] = {});
   if (Object.hasOwn(byArtist, title)) {
@@ -926,6 +962,17 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname === "/api/catalog") {
     return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus() }));
   }
+  if (req.method === "GET" && url.pathname.startsWith("/recordings/")) {
+    const name = path.basename(decodeURIComponent(url.pathname.slice("/recordings/".length)));
+    const file = path.join(RECORD_DIR, name);
+    if (!name.endsWith(".mp3") || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
+    res.writeHead(200, {
+      "Content-Type": "audio/mpeg",
+      "Content-Length": fs.statSync(file).size,
+      "Cache-Control": "no-store",
+    });
+    return fs.createReadStream(file).pipe(res);
+  }
   if (req.method === "POST" && url.pathname === "/api/grab/start") {
     startGrab();
     return send(res, 200, "application/json", JSON.stringify({ ok: true, grab: grabStatus() }));
@@ -974,6 +1021,7 @@ refreshLibrary().catch((e) =>
   console.error("[spotify-hub] Bibliothèque :", e.message)
 );
 
+if (normalizeCatalog()) saveCatalog();
 saveCatalog();
 console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
