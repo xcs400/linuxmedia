@@ -113,6 +113,17 @@ async function clickButton(page, selector) {
   await handle.click();
 }
 
+// Bouton Play de l'en-tête de la page (playlist, album...), hors des lignes de la liste.
+async function clickHeaderPlay(page) {
+  const handle = await page.evaluateHandle(() => {
+    return Array.from(document.querySelectorAll('[data-testid="play-button"]'))
+      .find((el) => !el.closest('[data-testid="tracklist-row"]')) || null;
+  });
+  const el = handle.asElement();
+  if (!el) throw new Error("Bouton Play de la page introuvable");
+  await el.click();
+}
+
 async function action(name, params) {
   const page = await getSpotifyPage();
   switch (name) {
@@ -126,10 +137,14 @@ async function action(name, params) {
       const i = Number(params.get("i"));
       const rows = await page.$$('[data-testid="tracklist-row"]');
       if (!Number.isInteger(i) || i < 0 || i >= rows.length) throw new Error("Titre introuvable dans la liste");
-      await rows[i].click({ clickCount: 2 }); // double-clic : Spotify sélectionne et lance le titre
-      // Si Spotify a seulement sélectionné le titre sans le lancer, on appuie sur lecture.
+      await rows[i].click({ clickCount: 2 }); // double-clic : Spotify sélectionne le titre
       await new Promise((r) => setTimeout(r, 1500));
-      if (!(await isPlaying(page))) await clickButton(page, PLAYPAUSE);
+      if (!(await isPlaying(page))) {
+        // Spotify n'a pas encore lancé le titre : on utilise le gros bouton Play de l'en-tête
+        // (data-testid="play-button", aria-label "Play <nom de la playlist>").
+        await clickHeaderPlay(page);
+        await new Promise((r) => setTimeout(r, 1000));
+      }
       return;
     }
     default:
