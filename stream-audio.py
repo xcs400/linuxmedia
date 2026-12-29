@@ -39,10 +39,11 @@ def ffmpeg_command():
     if TEST:
         source_args = ["-f", "lavfi", "-i", "sine=frequency=440:sample_rate=48000"]
     else:
-        source_args = ["-f", "pulse", "-use_wallclock_as_timestamps", "1",
-                       "-thread_queue_size", "512", "-i", SOURCE]
-    return ["ffmpeg", "-hide_banner", "-loglevel", "warning", *source_args,
-            "-ac", "2", "-c:a", "libmp3lame", "-b:a", BITRATE,
+        source_args = ["-f", "pulse", "-thread_queue_size", "512", "-i", SOURCE]
+    # aresample=async=1 recale les horodatages sur l'horloge du flux : évite les
+    # avertissements "non monotonically increasing dts" du muxer MP3.
+    return ["ffmpeg", "-hide_banner", "-loglevel", "error", *source_args,
+            "-af", "aresample=async=1", "-ac", "2", "-c:a", "libmp3lame", "-b:a", BITRATE,
             "-f", "mp3", "pipe:1"]
 
 
