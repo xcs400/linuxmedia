@@ -36,25 +36,24 @@ if [ "${STREAM_TEST:-0}" != "1" ] && ! pactl list short sources 2>/dev/null | aw
   exit 1
 fi
 
-# 1. Icecast (une seule instance pour tous les clients)
-if port_listening "$PORT"; then
-  log "Icecast déjà actif sur le port $PORT"
-else
+# Icecast : démarré si besoin, RELANCÉ automatiquement s'il plante.
+ensure_icecast() {
+  if port_listening "$PORT"; then return 0; fi
   mkdir -p "$LOGDIR"
   log "Démarrage d'Icecast (port $PORT, log : $ICE_LOG)"
   icecast2 -c "$CONF" >"$ICE_LOG" 2>&1 &
-  for _ in $(seq 1 20); do port_listening "$PORT" && break; sleep 0.5; done
-  if ! port_listening "$PORT"; then
-    log "Icecast ne démarre pas : voir $ICE_LOG"
-    exit 1
-  fi
-fi
+  for _ in $(seq 1 20); do port_listening "$PORT" && return 0; sleep 0.5; done
+  return 1
+}
+
+ensure_icecast || { log "Icecast ne démarre pas : voir $ICE_LOG"; exit 1; }
 
 IP=$(hostname -I 2>/dev/null | awk '{print $1}')
 log "Diffusion : http://${IP:-IP_DU_SERVEUR}:${PORT}/stream.mp3 (multi-clients)"
 
-# 2. ffmpeg : capture PulseAudio → MP3 → Icecast (relance tant que le script tourne)
+# ffmpeg : capture PulseAudio → MP3 → Icecast (boucle : relance ffmpeg ET icecast en cas de panne)
 while true; do
+  ensure_icecast || log "Icecast ne redémarre pas, nouvelle tentative dans 2 s"
   if [ "${STREAM_TEST:-0}" = "1" ]; then
     SRC=(-f lavfi -i "sine=frequency=440:sample_rate=48000")
   else

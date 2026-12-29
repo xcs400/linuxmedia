@@ -18,8 +18,6 @@ body { margin: 0 auto; max-width: 1100px; padding: 16px; background: var(--bg); 
 button { background: #2a2a2a; color: var(--fg); border: 0; border-radius: 999px; padding: 8px 16px; font-size: 1rem; cursor: pointer; }
 button:hover { filter: brightness(1.2); }
 button.main { background: var(--accent); color: #000; min-width: 72px; font-size: 1.1rem; }
-#listen { width: 100%; }
-audio { width: 100%; margin-top: 10px; }
 input { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #333; background: #101010; color: var(--fg); font-size: 1rem; }
 #searchrow { display: flex; gap: 8px; }
 #searchrow input { flex: 1; }
@@ -79,9 +77,8 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button id="playpause" class="main" title="Lecture / pause">▶</button>
         <button id="next" title="Suivant">⏭</button>
       </div>
-      <button id="listen">🔊 Écouter ici</button>
-      <audio id="player" controls></audio>
-      <div class="muted" style="font-size:.85rem;margin-top:6px">Le son arrive avec un léger décalage (quelques secondes).</div>
+      <audio id="player" hidden></audio>
+      <div class="muted" style="font-size:.85rem;margin-top:6px">Flux audio permanent : le son arrive sur cet appareil avec quelques secondes de décalage. ▶ / ⏸ pilote Spotify à distance.</div>
       <div id="error"></div>
     </div>
 
@@ -108,25 +105,48 @@ const STREAM = `http://${location.hostname}:__STREAM_PORT__/stream.mp3`;
 const $ = (id) => document.getElementById(id);
 const player = $("player");
 let state = { tracks: [] };
-let listening = false;
 let lastKey = "";
 let libTab = "artists";
 
 function showError(msg) { $("error").textContent = msg || ""; }
 
-// Écoute locale du flux
-$("listen").onclick = () => {
-  listening = !listening;
-  if (listening) {
-    player.src = STREAM;
-    player.play().catch((e) => showError("Lecture impossible : " + e.message));
-  } else {
-    player.pause();
-    player.removeAttribute("src");
-    player.load();
+// ================================================================
+// FLUX AUDIO TOUJOURS OUVERT
+// Le flux démarre automatiquement. Les navigateurs bloquent l'autoplay
+// sans interaction : on réessaie au premier clic/touche, puis toutes les
+// 5 s. Si le flux coupe (Icecast relancé côté serveur), on se reconnecte.
+// ================================================================
+player.src = STREAM;
+const tryPlay = () => player.play().catch(() => {});
+tryPlay();
+["click", "keydown", "touchstart"].forEach((ev) =>
+  document.addEventListener(ev, tryPlay, { once: true, passive: true })
+);
+player.addEventListener("error", () => {
+  setTimeout(() => { player.load(); tryPlay(); }, 2000);
+});
+let lastT = -1;
+let stalls = 0;
+setInterval(() => {
+  if (player.paused) {
+    tryPlay();
+    lastT = player.currentTime;
+    stalls = 0;
+    return;
   }
-  $("listen").textContent = listening ? "⏹ Arrêter l'écoute" : "🔊 Écouter ici";
-};
+  if (player.currentTime > lastT) {
+    lastT = player.currentTime;
+    stalls = 0;
+    return;
+  }
+  if (++stalls >= 3) {
+    // ~15 s sans progression → on se reconnecte
+    player.load();
+    tryPlay();
+    stalls = 0;
+  }
+  lastT = player.currentTime;
+}, 5000);
 
 async function act(path) {
   try {

@@ -46,7 +46,10 @@ La page de contrôle propose :
 
 - une colonne gauche « Bibliothèque » avec deux onglets (Artistes / Playlists) : les artistes suivis et les playlists sont lus depuis le panneau « Your Library » de Spotify (photos incluses) et mémorisés dans `spotify-library-cache.json` — le cache sert l'UI même si le panneau Spotify est fermé. Le bouton ↻ relit la bibliothèque ; un clic sur un élément ouvre l'artiste/la playlist dans Spotify (les titres s'affichent alors dans la liste principale) ;
 - une box de recherche « What do you want to play? » : la recherche est faite par Spotify lui-même, un clic sur un résultat lance le titre ;
-- lecture/pause, précédent/suivant, liste des titres de la page ouverte (les boutons « Show more » sont cliqués automatiquement pour afficher plus de titres), écoute locale du flux.
+- lecture/pause, précédent/suivant, liste des titres de la page ouverte (les boutons « Show more » sont cliqués automatiquement pour afficher plus de titres) ;
+- flux audio **permanent** : le son arrive automatiquement sur l'appareil qui ouvre la page (pas de bouton d'écoute). Le flux se relance tout seul côté serveur (Icecast et ffmpeg) et se reconnecte côté navigateur.
+
+Note : ne laisse pas la page de contrôle ouverte dans un navigateur du bureau lui-même — le son jouerait en boucle (le flux capte aussi la lecture locale).
 
 La page n'a pas de mot de passe : ne l'expose que sur ton réseau local.
 
