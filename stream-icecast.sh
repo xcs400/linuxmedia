@@ -4,7 +4,7 @@
 #   - démarre icecast2 si besoin (config icecast.xml, logs dans ~/.cache/icecast)
 #   - ffmpeg capture la sortie PulseAudio et pousse le MP3 vers Icecast (boucle)
 #
-# Écoute : http://IP_DU_SERVEUR:8000/stream.mp3  (VLC, navigateur, autant de clients que voulu)
+# Écoute : http://IP_DU_SERVEUR:8090/stream.mp3  (VLC, navigateur, autant de clients que voulu)
 #
 # Usage : bash ~/linuxmedia/stream-icecast.sh        (Ctrl+C pour arrêter)
 # Variables facultatives : STREAM_SOURCE (output.monitor), STREAM_BITRATE (192k), STREAM_TEST=1 (bip de test)
@@ -12,7 +12,7 @@
 set -u
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PORT=8000
+PORT=8090
 SOURCE="${STREAM_SOURCE:-output.monitor}"
 BITRATE="${STREAM_BITRATE:-192k}"
 CONF="$DIR/icecast.xml"

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- icecast.xml : serveur de diffusion audio multi-clients.
      Démarré par stream-icecast.sh ; le flux est poussé par ffmpeg sur /stream.mp3.
-     Écoute : http://IP_DU_SERVEUR:8000/stream.mp3 (autant de clients que voulu). -->
+     Écoute : http://IP_DU_SERVEUR:8090/stream.mp3 (autant de clients que voulu). -->
 <icecast>
   <location>linuxmedia</location>
   <admin>admin@linuxmedia</admin>
@@ -25,7 +25,7 @@
   <hostname>localhost</hostname>
 
   <listen-socket>
-    <port>8000</port>
+    <port>8090</port>
   </listen-socket>
 
   <http-headers>

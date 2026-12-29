@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # spotify-hub.sh : lance tout en une seule commande.
 #   - Chromium en mode debug, avec Spotify (connexion possible dans la fenêtre)
-#   - flux audio MP3 via Icecast (multi-clients) sur le port 8000 :
-#       http://IP_DU_SERVEUR:8000/stream.mp3
+#   - flux audio MP3 via Icecast (multi-clients) sur le port 8090 :
+#       http://IP_DU_SERVEUR:8090/stream.mp3
 #   - page de contrôle sur le port 8091 : http://IP_DU_SERVEUR:8091/
 #     (bibliothèque artistes/playlists, recherche « What do you want to play? »,
 #      titre, précédent / lecture / suivant, liste des titres, écoute locale)
@@ -14,7 +14,7 @@ set -u
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEBUG_PORT="${DEBUG_PORT:-9222}"
-ICECAST_PORT="${ICECAST_PORT:-8000}"
+ICECAST_PORT="${ICECAST_PORT:-8090}"
 HUB_PORT="${HUB_PORT:-8091}"
 PROFILE="${DEBUG_PROFILE:-$HOME/.config/chromium-debug}"
 CACHE="$HOME/.cache"

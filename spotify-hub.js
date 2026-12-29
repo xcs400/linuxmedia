@@ -22,7 +22,7 @@ const puppeteer = require("puppeteer-core");
 
 const DEBUG_PORT = process.env.DEBUG_PORT || "9222";
 const HUB_PORT = Number(process.env.HUB_PORT || 8091);
-const ICECAST_PORT = process.env.ICECAST_PORT || "8000";
+const ICECAST_PORT = process.env.ICECAST_PORT || "8090";
 const SPOTIFY = "https://open.spotify.com/";
 const HTML = fs
   .readFileSync(path.join(__dirname, "spotify-hub.html"), "utf8")
