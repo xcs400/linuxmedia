@@ -71,3 +71,10 @@ La page n'a pas de mot de passe : ne l'expose que sur ton réseau local.
 - Racine : fichiers de production (`spotify-hub*`, `spotify-debug.sh`, `stream-icecast.sh` + `icecast.xml`, `login-spotify.js`, `setup-spotify.sh`, `spotify-now-playing.js`)
 - `test/` : scripts de test de l'API et de l'interface
 - `scripts/` : scripts temporaires de développement (exploration du DOM, clics manuels)
+
+## Vérifier les niveaux des enregistrements
+
+    bash ~/linuxmedia/analyze-recordings.sh          # analyse ~/recordings
+    bash ~/linuxmedia/analyze-recordings.sh <dossier>
+
+Affiche pour chaque MP3 le niveau moyen, le niveau max, le nombre d'échantillons à 0 dB (écrêtage) et un verdict (OK, faible, SATURÉ ?). Le détail est écrit dans `analyse.csv` du dossier.
