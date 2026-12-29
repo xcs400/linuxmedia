@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # spotify-hub.sh : lance tout en une seule commande.
 #   - Chromium en mode debug, avec Spotify (connexion possible dans la fenêtre)
-#   - flux audio MP3 sur le port 8090  : http://IP_DU_SERVEUR:8090/stream.mp3
+#   - flux audio MP3 via Icecast (multi-clients) sur le port 8000 :
+#       http://IP_DU_SERVEUR:8000/stream.mp3
 #   - page de contrôle sur le port 8091 : http://IP_DU_SERVEUR:8091/
 #     (bibliothèque artistes/playlists, recherche « What do you want to play? »,
 #      titre, précédent / lecture / suivant, liste des titres, écoute locale)
@@ -13,7 +14,7 @@ set -u
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEBUG_PORT="${DEBUG_PORT:-9222}"
-STREAM_PORT="${STREAM_PORT:-8090}"
+ICECAST_PORT="${ICECAST_PORT:-8000}"
 HUB_PORT="${HUB_PORT:-8091}"
 PROFILE="${DEBUG_PROFILE:-$HOME/.config/chromium-debug}"
 CACHE="$HOME/.cache"
@@ -25,6 +26,7 @@ debug_up() { curl -s --max-time 2 "http://127.0.0.1:$DEBUG_PORT/json/version" >/
 
 cleanup() {
   [ -n "$STREAM_PID" ] && kill "$STREAM_PID" 2>/dev/null
+  pkill -f "icecast2 -c $DIR/icecast.xml" 2>/dev/null
   log "Arrêt. Chromium reste ouvert."
 }
 trap cleanup EXIT INT TERM
@@ -58,12 +60,12 @@ else
   fi
 fi
 
-# 2. Flux audio (réutilisé s'il tourne déjà, ex. via spotify-hub.sh)
-if port_listening "$STREAM_PORT"; then
-  log "Flux déjà actif sur le port $STREAM_PORT"
+# 2. Flux audio (Icecast multi-clients, réutilisé s'il tourne déjà)
+if port_listening "$ICECAST_PORT"; then
+  log "Flux déjà actif sur le port $ICECAST_PORT"
 else
-  log "Démarrage du flux audio (port $STREAM_PORT, log : $CACHE/spotify-hub-stream.log)"
-  STREAM_PORT="$STREAM_PORT" python3 "$DIR/stream-audio.py" >"$CACHE/spotify-hub-stream.log" 2>&1 &
+  log "Démarrage du flux audio Icecast (port $ICECAST_PORT, log : $CACHE/spotify-hub-stream.log)"
+  nohup bash "$DIR/stream-icecast.sh" >"$CACHE/spotify-hub-stream.log" 2>&1 &
   STREAM_PID=$!
 fi
 
@@ -74,6 +76,6 @@ if [ ! -d "$DIR/node_modules/puppeteer-core" ]; then
 fi
 
 # 4. Page de contrôle + lecture du titre (premier plan)
-export DEBUG_PORT STREAM_PORT HUB_PORT
-log "Page de contrôle : http://IP_DU_SERVEUR:$HUB_PORT/   Flux : http://IP_DU_SERVEUR:$STREAM_PORT/stream.mp3"
+export DEBUG_PORT ICECAST_PORT HUB_PORT
+log "Page de contrôle : http://IP_DU_SERVEUR:$HUB_PORT/   Flux (multi-clients) : http://IP_DU_SERVEUR:$ICECAST_PORT/stream.mp3"
 node "$DIR/spotify-hub.js"

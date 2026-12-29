@@ -16,9 +16,11 @@ Widevine : au premier lancement de Chrome, ouvrir `chrome://components` et lance
 
 Après le déploiement, lance dans le bureau :
 
-    bash ~/linuxmedia/stream-audio.sh
+    bash ~/linuxmedia/stream-icecast.sh
 
-Écoute depuis un autre appareil : `http://IP_DU_SERVEUR:8090/stream.mp3` (VLC : Média > Ouvrir un flux réseau). Une connexion à la fois.
+Le son du bureau est capturé par ffmpeg et poussé vers **Icecast** (port 8000) : autant d'auditeurs simultanés que voulu. Écoute depuis un autre appareil : `http://IP_DU_SERVEUR:8000/stream.mp3` (VLC : Média > Ouvrir un flux réseau, ou directement dans la page de contrôle).
+
+Icecast est installé dans l'image (`icecast2`, config `icecast.xml`, logs dans `~/.cache/icecast`).
 
 ## pi-agent et pi-web
 
@@ -38,7 +40,7 @@ Connecte-toi à Spotify dans la fenêtre au premier lancement : le profil est co
 
     bash ~/linuxmedia/spotify-hub.sh
 
-Lance Chromium (Spotify), le flux MP3 (port 8090) et la page de contrôle (port 8091) : `http://IP_DU_SERVEUR:8091/`. Ctrl+C arrête la page et le flux, Chromium reste ouvert.
+Lance Chromium (Spotify), le flux MP3 Icecast (port 8000, multi-clients) et la page de contrôle (port 8091) : `http://IP_DU_SERVEUR:8091/`. Ctrl+C arrête la page et le flux, Chromium reste ouvert.
 
 La page de contrôle propose :
 
@@ -58,6 +60,6 @@ La page n'a pas de mot de passe : ne l'expose que sur ton réseau local.
 
 ## Organisation du dépôt
 
-- Racine : fichiers de production (`spotify-hub*`, `spotify-debug.sh`, `stream-audio*`, `login-spotify.js`, `setup-spotify.sh`, `spotify-now-playing.js`)
+- Racine : fichiers de production (`spotify-hub*`, `spotify-debug.sh`, `stream-icecast.sh` + `icecast.xml`, `login-spotify.js`, `setup-spotify.sh`, `spotify-now-playing.js`)
 - `test/` : scripts de test de l'API et de l'interface
 - `scripts/` : scripts temporaires de développement (exploration du DOM, clics manuels)

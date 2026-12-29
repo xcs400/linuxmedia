@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- icecast.xml : serveur de diffusion audio multi-clients.
+     Démarré par stream-icecast.sh ; le flux est poussé par ffmpeg sur /stream.mp3.
+     Écoute : http://IP_DU_SERVEUR:8000/stream.mp3 (autant de clients que voulu). -->
+<icecast>
+  <location>linuxmedia</location>
+  <admin>admin@linuxmedia</admin>
+
+  <limits>
+    <clients>50</clients>
+    <sources>2</sources>
+    <queue-size>524288</queue-size>
+    <client-timeout>30</client-timeout>
+    <header-timeout>15</header-timeout>
+    <source-timeout>10</source-timeout>
+  </limits>
+
+  <authentication>
+    <source-password>linuxmedia-source</source-password>
+    <relay-password>linuxmedia-relay</relay-password>
+    <admin-user>admin</admin-user>
+    <admin-password>linuxmedia-admin</admin-password>
+  </authentication>
+
+  <hostname>localhost</hostname>
+
+  <listen-socket>
+    <port>8000</port>
+  </listen-socket>
+
+  <http-headers>
+    <header name="Access-Control-Allow-Origin" value="*" />
+  </http-headers>
+
+  <fileserve>1</fileserve>
+
+  <paths>
+    <logdir>/config/.cache/icecast</logdir>
+    <webroot>/usr/share/icecast/web</webroot>
+    <adminroot>/usr/share/icecast/admin</adminroot>
+  </paths>
+
+  <logging>
+    <accesslog>access.log</accesslog>
+    <errorlog>error.log</errorlog>
+    <loglevel>2</loglevel>
+  </logging>
+</icecast>
