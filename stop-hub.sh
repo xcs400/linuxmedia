@@ -14,10 +14,13 @@ set -u
 log() { printf '[stop-hub] %s\n' "$*"; }
 
 # tue tous les process dont la ligne de commande contient le motif (SIGKILL),
-# renvoie les PID arrêtés
+# renvoie les PID arrêtés. S'exclut soi-même ($$) et son parent ($PPID) :
+# la ligne de commande appelante peut contenir le motif (ex : depuis un
+# terminal qui lance aussi spotify-hub.sh).
 kill_pattern() {
   local pids
   pids=$(pgrep -f "$1" 2>/dev/null || true)
+  pids=$(echo "$pids" | grep -vwE "^($$|$PPID)$" | grep -v '^$' || true)
   if [ -n "$pids" ]; then
     echo "$pids" | xargs -r kill -9 2>/dev/null
     echo "$pids"

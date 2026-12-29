@@ -434,6 +434,101 @@ async function playTrackPage(page, href, expectedTitle) {
   throw new Error("Impossible de lancer le titre (délai dépassé)");
 }
 
+// Navigation SANS couper la musique : on clique un VRAI lien rendu par Spotify
+// (le routeur SPA intercepte le clic → pas de rechargement → la lecture continue).
+// Si le lien n'est pas encore dans le DOM, on ouvre le panneau « Your Library »
+// et on scrolle pour charger tous les liens. En dernier recours : rechargement
+// complet, puis reprise automatique de la lecture si elle était active.
+async function gotoSpa(page, href) {
+  const path = new URL(href).pathname;
+  const dbg = (m) => console.error(`[spotify-hub] gotoSpa ${path} : ${m}`);
+
+  const findAndClick = () =>
+    page
+      .evaluate((p) => {
+        const a = document.querySelector(`a[href="${p}"]`);
+        if (!a) return false;
+        a.click();
+        return true;
+      }, path)
+      .catch(() => false);
+
+  // 1. lien déjà présent dans la page ?
+  if (await findAndClick()) {
+    dbg("clic SPA direct (lien déjà présent)");
+    return { how: "spa" };
+  }
+
+  // 2. ouvrir le panneau bibliothèque. La sidebar a 3 états, chacun son bouton :
+  //    rail (icônes)   → « Open Your Library »   → élargit la sidebar
+  //    sidebar élargie → « Expand Your Library » → ouvre le panneau (grille)
+  //    panneau ouvert  → « Minimize Your Library »
+  const clickLabel = (label) =>
+    page
+      .evaluate((l) => {
+        const b = Array.from(document.querySelectorAll("button")).find(
+          (x) => x.getAttribute("aria-label") === l
+        );
+        if (!b) return false;
+        b.click();
+        return true;
+      }, label)
+      .catch(() => false);
+
+  let panelOpen = await page.evaluate(() =>
+    !!Array.from(document.querySelectorAll("button")).find(
+      (b) => b.getAttribute("aria-label") === "Minimize Your Library"
+    )
+  );
+  if (!panelOpen) {
+    if (!(await clickLabel("Expand Your Library"))) {
+      // sidebar en mode rail → l'élargir d'abord, puis ouvrir le panneau
+      const rail = await clickLabel("Open Your Library");
+      dbg(rail ? "sidebar rail → élargie" : "bouton d'ouverture introuvable");
+      if (rail) {
+        await sleep(1200);
+        await clickLabel("Expand Your Library");
+      }
+    } else {
+      dbg("panneau ouvert (Expand Your Library)");
+    }
+    await sleep(2500);
+  } else {
+    dbg("panneau déjà ouvert");
+  }
+
+  // 3. la liste est virtualisée : les éléments hors écran ne sont pas dans le
+  // DOM. On scroller PROGRESSIVEMENT jusqu'à trouver le lien.
+  for (let i = 0; i < 20; i++) {
+    await page
+      .evaluate(() => {
+        const hosts = Array.from(document.querySelectorAll("div"))
+          .filter(
+            (d) => d.scrollHeight > d.clientHeight + 50 && d.clientHeight > 100
+          )
+          .sort(
+            (a, b) =>
+              a.getBoundingClientRect().left - b.getBoundingClientRect().left
+          )
+          .slice(0, 3); // sidebar, panneau, contenu
+        hosts.forEach((h) => {
+          h.scrollTop = Math.min(
+            h.scrollTop + Math.floor(h.clientHeight * 0.9),
+            h.scrollHeight
+          );
+        });
+      })
+      .catch(() => {});
+    if (await findAndClick()) {
+      dbg(`lien trouvé à l'itération ${i} → clic SPA depuis le panneau`);
+      return { how: "spa-library" };
+    }
+    await sleep(400);
+  }
+  dbg("lien introuvable après 20 itérations → fallback rechargement");
+  return null; // introuvable
+}
+
 async function action(name, params) {
   const page = await getSpotifyPage();
   switch (name) {
@@ -470,7 +565,8 @@ async function action(name, params) {
       return;
     }
     case "goto": {
-      // Ouvre un artiste ou une playlist dans la fenêtre Spotify
+      // Ouvre un artiste ou une playlist dans la fenêtre Spotify,
+      // SANS arrêter la lecture en cours si possible (navigation SPA).
       const href = params.get("href");
       if (
         !href ||
@@ -478,8 +574,41 @@ async function action(name, params) {
       ) {
         throw new Error("Lien invalide (artiste ou playlist uniquement)");
       }
+      const wasPlaying = await isPlaying(page);
+
+      const spa = await gotoSpa(page, href);
+      if (spa) {
+        await sleep(1500);
+        // refermer le panneau bibliothèque s'il est resté ouvert par-dessus
+        // la page (clic interne : la lecture continue)
+        await page
+          .evaluate(() => {
+            const b = Array.from(document.querySelectorAll("button")).find(
+              (x) => x.getAttribute("aria-label") === "Minimize Your Library"
+            );
+            if (b) b.click();
+          })
+          .catch(() => {});
+        await sleep(1000);
+        await expandTracklist(page);
+        return;
+      }
+
+      // Fallback : rechargement complet (la lecture s'arrête) puis reprise
       await page.goto(href, { waitUntil: "domcontentloaded" });
-      await sleep(2000);
+      await sleep(2500);
+      if (wasPlaying) {
+        // reprend le titre qui jouait (la file est conservée par Spotify)
+        await page
+          .evaluate(() => {
+            const btn = document.querySelector(
+              '[data-testid="control-button-playpause"]'
+            );
+            if (btn && btn.getAttribute("aria-label") === "Play") btn.click();
+          })
+          .catch(() => {});
+      }
+      await expandTracklist(page);
       return;
     }
     default:

@@ -49,7 +49,7 @@ Pour tout arrêter depuis un autre terminal (y compris les boucles de relance) :
 
 La page de contrôle propose :
 
-- une colonne gauche « Bibliothèque » avec deux onglets (Artistes / Playlists) : les artistes suivis et les playlists sont lus depuis le panneau « Your Library » de Spotify (photos incluses) et mémorisés dans `spotify-library-cache.json` — le cache sert l'UI même si le panneau Spotify est fermé. Le bouton ↻ relit la bibliothèque ; un clic sur un élément ouvre l'artiste/la playlist dans Spotify (les titres s'affichent alors dans la liste principale) ;
+- une colonne gauche « Bibliothèque » avec deux onglets (Artistes / Playlists) : les artistes suivis et les playlists sont lus depuis le panneau « Your Library » de Spotify (photos incluses) et mémorisés dans `spotify-library-cache.json` — le cache sert l'UI même si le panneau Spotify est fermé. Le bouton ↻ relit la bibliothèque ; un clic sur un élément ouvre l'artiste/la playlist dans Spotify **sans couper la lecture en cours** (navigation interne par clic SPA sur un vrai lien, avec reprise automatique en cas de repli) ;
 - une box de recherche « What do you want to play? » : la recherche est faite par Spotify lui-même, un clic sur un résultat lance le titre ;
 - lecture/pause, précédent/suivant, liste des titres de la page ouverte (les boutons « Show more » sont cliqués automatiquement pour afficher plus de titres) ;
 - flux audio **permanent** : le son arrive automatiquement sur l'appareil qui ouvre la page (pas de bouton d'écoute). Le flux se relance tout seul côté serveur (Icecast et ffmpeg) et se reconnecte côté navigateur.
