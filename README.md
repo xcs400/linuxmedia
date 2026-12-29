@@ -33,3 +33,13 @@ Attention : pi-web peut exécuter des outils sur la machine. Ne l'expose qu'avec
     bash ~/linuxmedia/spotify-debug.sh --once   # affiche le titre une seule fois
 
 Connecte-toi à Spotify dans la fenêtre au premier lancement : le profil est conservé dans `~/.config/chromium-debug`. Le titre est aussi écrit dans `~/.config/spotify-now-playing.json`.
+
+## Tout en un : spotify-hub.sh
+
+    bash ~/linuxmedia/spotify-hub.sh
+
+Lance Chromium (Spotify), le flux MP3 (port 8090) et la page de contrôle (port 8091) : `http://IP_DU_SERVEUR:8091/`. Ctrl+C arrête la page et le flux, Chromium reste ouvert.
+
+La liste des titres correspond à la playlist, l'album ou la liste affichée dans la fenêtre Chromium. Un double-clic sur un titre le lance.
+
+La page n'a pas de mot de passe : ne l'expose que sur ton réseau local.
