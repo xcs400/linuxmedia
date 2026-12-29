@@ -1,15 +1,16 @@
 services:
   linux-desktop:
-    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    build: .
+    image: linux-desktop-custom:latest
     container_name: linux-desktop
     hostname: linux-dev
 
     environment:
-      PUID: 1000
-      PGID: 1000
-      TZ: Europe/Paris
-      CUSTOM_USER: admin
-      PASSWORD: expresso
+      PUID: ${PUID:-1000}
+      PGID: ${PGID:-1000}
+      TZ: ${TZ:-Europe/Paris}
+      CUSTOM_USER: ${CUSTOM_USER:-admin}
+      PASSWORD: ${PASSWORD:?Définis PASSWORD dans le fichier .env}
       TITLE: Linux Development Desktop
 
     ports:
@@ -20,7 +21,6 @@ services:
     volumes:
       - linux_config:/config
       - linux_workspace:/workspace
-      
 
     devices:
       - /dev/snd:/dev/snd
