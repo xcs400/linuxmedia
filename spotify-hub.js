@@ -124,6 +124,25 @@ async function clickHeaderPlay(page) {
   await el.click();
 }
 
+// Ouvre la page d'un titre et clique le bouton vert "Play" (aria-label="Play").
+// Remarque : la page reste sur le titre ensuite (revenir à la playlist recharge le lecteur et coupe la musique).
+async function playTrackPage(page, href) {
+  if (page.url() !== href) {
+    await page.goto(href, { waitUntil: "domcontentloaded" });
+    await new Promise((r) => setTimeout(r, 3000));
+  }
+  const clicked = await page.evaluate(() => {
+    const candidates = Array.from(document.querySelectorAll('button[data-testid="play-button"]'))
+      .filter((b) => b.getAttribute("aria-label") === "Play" && b.offsetParent !== null);
+    const green = candidates.find((b) => /button-primary/.test(b.className)) || candidates[0];
+    if (!green) return false;
+    green.click();
+    return true;
+  });
+  if (!clicked) throw new Error("Bouton vert Play introuvable sur la page du titre");
+  await new Promise((r) => setTimeout(r, 2500));
+}
+
 async function action(name, params) {
   const page = await getSpotifyPage();
   switch (name) {
@@ -137,13 +156,14 @@ async function action(name, params) {
       const i = Number(params.get("i"));
       const rows = await page.$$('[data-testid="tracklist-row"]');
       if (!Number.isInteger(i) || i < 0 || i >= rows.length) throw new Error("Titre introuvable dans la liste");
-      await rows[i].click({ clickCount: 2 }); // double-clic : Spotify sélectionne le titre
-      await new Promise((r) => setTimeout(r, 1500));
-      if (!(await isPlaying(page))) {
-        // Spotify n'a pas encore lancé le titre : on utilise le gros bouton Play de l'en-tête
-        // (data-testid="play-button", aria-label "Play <nom de la playlist>").
-        await clickHeaderPlay(page);
-        await new Promise((r) => setTimeout(r, 1000));
+      const href = await rows[i].evaluate((row) => row.querySelector('a[href*="/track/"]')?.href || null);
+      if (href) {
+        // Méthode fiable : ouvrir la page du titre, puis cliquer le gros bouton vert Play.
+        await playTrackPage(page, href);
+      } else {
+        await rows[i].click({ clickCount: 2 });
+        await new Promise((r) => setTimeout(r, 1500));
+        if (!(await isPlaying(page))) await clickHeaderPlay(page);
       }
       return;
     }
