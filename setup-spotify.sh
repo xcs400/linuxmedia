@@ -36,3 +36,14 @@ if find "$USER_HOME/.config/google-chrome" -name libwidevinecdm.so 2>/dev/null |
 else
   log "Widevine pas encore téléchargé : ouvrir Chrome puis chrome://components > Widevine > Vérifier la mise à jour"
 fi
+
+# Mise à jour du dépôt linuxmedia à chaque démarrage (dépôt public, pas de token).
+REPO_URL="https://github.com/xcs400/linuxmedia.git"
+REPO_DIR="$USER_HOME/linuxmedia"
+if [ -d "$REPO_DIR/.git" ]; then
+  git -C "$REPO_DIR" pull --ff-only || log "pull impossible (modifications locales ?)"
+else
+  git clone "$REPO_URL" "$REPO_DIR" || log "clone impossible (réseau ?)"
+fi
+[ -d "$REPO_DIR" ] && chown -R "$OWNER_UID:$OWNER_GID" "$REPO_DIR"
+log "Dépôt : $REPO_DIR"
