@@ -47,3 +47,23 @@ else
 fi
 [ -d "$REPO_DIR" ] && chown -R "$OWNER_UID:$OWNER_GID" "$REPO_DIR"
 log "Dépôt : $REPO_DIR"
+
+# Widevine pour Chromium : copie depuis Google Chrome, refaite à chaque démarrage
+# (la copie système est perdue quand le conteneur est recréé).
+WV_FILE=$(find /opt/google/chrome "$USER_HOME/.config/google-chrome" -name libwidevinecdm.so 2>/dev/null | head -1)
+if [ -n "$WV_FILE" ]; then
+  WV_ROOT=$(dirname "$(dirname "$(dirname "$WV_FILE")")")
+  if [ -f "$WV_ROOT/manifest.json" ]; then
+    SUDO=""; [ "$(id -u)" -ne 0 ] && SUDO="sudo"
+    for dir in /usr/lib/chromium /usr/lib/chromium-browser; do
+      [ -d "$dir" ] || continue
+      $SUDO rm -rf "$dir/WidevineCdm"
+      $SUDO mkdir -p "$dir/WidevineCdm"
+      $SUDO cp -r "$WV_ROOT/." "$dir/WidevineCdm/" && log "Widevine copié dans $dir"
+    done
+  else
+    log "Widevine trouvé mais incomplet ($WV_ROOT) : copie ignorée"
+  fi
+else
+  log "Widevine introuvable : ouvrir Chrome puis chrome://components pour le télécharger"
+fi
