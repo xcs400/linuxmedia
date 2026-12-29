@@ -350,7 +350,7 @@ function renderGrabBar() {
 }
 
 function playRecording(file) {
-  if (listening) $("listen").click(); // coupe l'écoute du direct
+  player.pause(); // coupe le direct pendant la lecture de l'enregistrement
   const rp = $("recplayer");
   rp.hidden = false;
   rp.src = `/recordings/${encodeURIComponent(file)}`;

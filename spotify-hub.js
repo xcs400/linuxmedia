@@ -200,6 +200,18 @@ function observeCatalog(np, tracks) {
   if (changed) saveCatalog();
 }
 
+// Décocher un titre enregistré : on efface son enregistrement, pour pouvoir le re-cocher et le regrabber
+function clearRecording(entry) {
+  if (!entry.grab && !entry.fichier) return;
+  if (entry.fichier) {
+    const file = path.join(RECORD_DIR, path.basename(entry.fichier));
+    if (fs.existsSync(file)) fs.unlinkSync(file);
+  }
+  entry.grab = false;
+  entry.fichier = null;
+  entry.pub = false;
+}
+
 function catalogEntry(artist, title) {
   if (!Object.hasOwn(catalog, artist) || !Object.hasOwn(catalog[artist], title)) return null;
   return catalog[artist][title];
@@ -984,7 +996,9 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "POST" && url.pathname === "/api/catalog/check") {
     const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
     if (!entry) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Titre inconnu" }));
-    entry.coche = url.searchParams.get("value") === "1";
+    const value = url.searchParams.get("value") === "1";
+    if (!value) clearRecording(entry);
+    entry.coche = value;
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
@@ -994,7 +1008,10 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Artiste inconnu" }));
     }
     const value = url.searchParams.get("value") === "1";
-    for (const entry of Object.values(catalog[artist])) entry.coche = value;
+    for (const entry of Object.values(catalog[artist])) {
+      if (!value) clearRecording(entry);
+      entry.coche = value;
+    }
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
