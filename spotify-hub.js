@@ -69,7 +69,10 @@ function readNowPlaying(page) {
     const playing = playBtn ? playBtn.getAttribute("aria-label") === "Pause" : null;
     let fallback = document.title.replace(/\s*[•|-]\s*Spotify.*$/i, "").trim();
     if (/^spotify/i.test(fallback)) fallback = null;
-    return { title: title || fallback, artist: artist || null, playing };
+    const link =
+      document.querySelector('[data-testid="now-playing-widget-v2"] a[href*="/track/"]') ||
+      document.querySelector('[data-testid="context-item-info-title"]')?.closest("a");
+    return { title: title || fallback, artist: artist || null, playing, href: link?.href || null };
   });
 }
 
@@ -109,12 +112,63 @@ async function expandTracklist(page) {
   }
 }
 
+// ================================================================
+// CATALOGUE : seuls les titres réellement joués (lecture active) sont enregistrés.
+// Les titres seulement affichés dans une liste ne sont pas ajoutés.
+// Fichier persistant (volume /config) : artiste → titre → { id, vu, coche, grab, fichier, pub }
+// ================================================================
+const CATALOG_FILE =
+  process.env.CATALOG_FILE || path.join(process.env.HOME || "/config", ".config", "spotify-hub", "catalog.json");
+let catalog = {};
+try {
+  catalog = JSON.parse(fs.readFileSync(CATALOG_FILE, "utf8"));
+} catch {
+  catalog = {};
+}
+
+function saveCatalog() {
+  fs.mkdirSync(path.dirname(CATALOG_FILE), { recursive: true });
+  const tmp = CATALOG_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(catalog, null, 2));
+  fs.renameSync(tmp, CATALOG_FILE);
+}
+
+function isAdvertisement(title, artist) {
+  return /^(advertisement|publicité)$/i.test(title || "") || /^(advertisement|publicité)$/i.test(artist || "");
+}
+
+function observeNowPlaying(np) {
+  if (!np.title || !np.artist || np.playing !== true || isAdvertisement(np.title, np.artist)) return;
+  const byArtist = Object.hasOwn(catalog, np.artist) ? catalog[np.artist] : (catalog[np.artist] = {});
+  const entry = Object.hasOwn(byArtist, np.title) ? byArtist[np.title] : null;
+  if (entry) {
+    if (!entry.id && np.href) {
+      entry.id = np.href;
+      saveCatalog();
+    }
+    return;
+  }
+  byArtist[np.title] = { id: np.href || null, vu: new Date().toISOString(), coche: false, grab: false, fichier: null, pub: false };
+  saveCatalog();
+  console.log(`[catalogue] nouveau : ${np.artist} - ${np.title}`);
+}
+
+function catalogEntry(artist, title) {
+  if (!Object.hasOwn(catalog, artist) || !Object.hasOwn(catalog[artist], title)) return null;
+  return catalog[artist][title];
+}
+
 async function refresh() {
   if (busy) return;
   busy = true;
   try {
     const page = await getSpotifyPage();
     const np = await readNowPlaying(page);
+    try {
+      observeNowPlaying(np);
+    } catch (e) {
+      console.error("[catalogue]", e.message);
+    }
     // « Show more » / « See more » → affiche plus de titres dans la liste
     await expandTracklist(page);
     const tracks = await readTracklist(page);
@@ -664,6 +718,26 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     }
+  }
+  if (req.method === "GET" && url.pathname === "/api/catalog") {
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/catalog/check") {
+    const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
+    if (!entry) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Titre inconnu" }));
+    entry.coche = url.searchParams.get("value") === "1";
+    saveCatalog();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/catalog/check-artist") {
+    const artist = url.searchParams.get("artist");
+    if (!Object.hasOwn(catalog, artist)) {
+      return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Artiste inconnu" }));
+    }
+    const value = url.searchParams.get("value") === "1";
+    for (const entry of Object.values(catalog[artist])) entry.coche = value;
+    saveCatalog();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
   if (req.method === "POST" && url.pathname.startsWith("/api/")) {
     try {

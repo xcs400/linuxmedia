@@ -45,6 +45,13 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #liblist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
 #liblist li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
 #liblist li:hover { background: #2a2a2a; }
+#liblist li.cat-artist { display: block; cursor: default; padding: 6px 4px; border-bottom: 1px solid #2a2a2a; }
+#liblist li.cat-artist:hover { background: none; }
+.cat-head { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.cat-head .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 22px; font-size: .9rem; }
+.cat-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cat-row .st { width: 1.4em; text-align: center; }
 #liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
 #liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
 #liblist .meta { min-width: 0; }
@@ -63,6 +70,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
       <div id="libtabs">
         <button id="tab-artists" class="active">Artistes</button>
         <button id="tab-playlists">Playlists</button>
+        <button id="tab-catalog">Catalogue</button>
       </div>
       <div id="libstatus"></div>
       <ul id="liblist"></ul>
@@ -218,6 +226,7 @@ $("searchbox").addEventListener("keydown", (e) => {
 let library = { artists: [], playlists: [] };
 
 function renderLibrary() {
+  if (libTab === "catalog") return renderCatalog();
   const ul = $("liblist");
   ul.replaceChildren();
   const items = libTab === "artists" ? library.artists : library.playlists;
@@ -285,19 +294,100 @@ async function refreshLibrary() {
   }
 }
 
+
+// ---------- Catalogue ----------
+let catalogCache = {};
+
+async function loadCatalog() {
+  try {
+    const r = await fetch("/api/catalog", { cache: "no-store" });
+    const j = await r.json();
+    catalogCache = j.catalog || {};
+  } catch (e) {
+    $("libstatus").textContent = "Serveur injoignable";
+  }
+}
+
+function catalogIcon(e) {
+  if (e.grab && e.pub) return "⚠️";
+  if (e.grab) return "✅";
+  return "⬜";
+}
+
+async function postCatalog(path) {
+  await fetch(`/api/catalog/${path}`, { method: "POST" });
+  await loadCatalog();
+  renderCatalog();
+}
+
+function renderCatalog() {
+  const ul = $("liblist");
+  ul.replaceChildren();
+  const artists = Object.keys(catalogCache).sort((a, b) => a.localeCompare(b, "fr"));
+  const total = artists.reduce((n, a) => n + Object.keys(catalogCache[a]).length, 0);
+  $("libstatus").textContent = total
+    ? `${artists.length} artistes · ${total} titres joués`
+    : "Catalogue vide : les titres joués apparaîtront ici.";
+
+  artists.forEach((artist) => {
+    const titles = catalogCache[artist];
+    const names = Object.keys(titles).sort((a, b) => a.localeCompare(b, "fr"));
+    const li = document.createElement("li");
+    li.className = "cat-artist";
+
+    const head = document.createElement("div");
+    head.className = "cat-head";
+    const all = document.createElement("input");
+    all.type = "checkbox";
+    all.title = "Tout l'artiste";
+    all.checked = names.every((n) => titles[n].coche);
+    all.onchange = () => postCatalog(`check-artist?artist=${encodeURIComponent(artist)}&value=${all.checked ? 1 : 0}`);
+    const label = document.createElement("span");
+    label.className = "name";
+    label.textContent = artist;
+    head.append(all, label);
+    li.append(head);
+
+    names.forEach((name) => {
+      const e = titles[name];
+      const row = document.createElement("div");
+      row.className = "cat-row";
+      const box = document.createElement("input");
+      box.type = "checkbox";
+      box.checked = !!e.coche;
+      box.onchange = () =>
+        postCatalog(
+          `check?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(name)}&value=${box.checked ? 1 : 0}`
+        );
+      const t = document.createElement("span");
+      t.className = "t";
+      t.textContent = name;
+      const st = document.createElement("span");
+      st.className = "st";
+      st.textContent = catalogIcon(e);
+      row.append(box, t, st);
+      li.append(row);
+    });
+    ul.append(li);
+  });
+}
+
+setInterval(() => {
+  if (libTab === "catalog") loadCatalog().then(renderCatalog);
+}, 5000);
+
 $("refreshlib").onclick = refreshLibrary;
-$("tab-artists").onclick = () => {
-  libTab = "artists";
-  $("tab-artists").classList.add("active");
-  $("tab-playlists").classList.remove("active");
-  renderLibrary();
-};
-$("tab-playlists").onclick = () => {
-  libTab = "playlists";
-  $("tab-playlists").classList.add("active");
-  $("tab-artists").classList.remove("active");
-  renderLibrary();
-};
+function setLibTab(name) {
+  libTab = name;
+  ["artists", "playlists", "catalog"].forEach((n) =>
+    $("tab-" + n).classList.toggle("active", n === name)
+  );
+  if (name === "catalog") loadCatalog().then(renderCatalog);
+  else renderLibrary();
+}
+$("tab-artists").onclick = () => setLibTab("artists");
+$("tab-playlists").onclick = () => setLibTab("playlists");
+$("tab-catalog").onclick = () => setLibTab("catalog");
 
 // ================================================================
 // ÉTAT DU LECTEUR
