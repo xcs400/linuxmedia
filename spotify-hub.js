@@ -978,11 +978,34 @@ const server = http.createServer(async (req, res) => {
     const name = path.basename(decodeURIComponent(url.pathname.slice("/recordings/".length)));
     const file = path.join(RECORD_DIR, name);
     if (!name.endsWith(".mp3") || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
-    res.writeHead(200, {
-      "Content-Type": "audio/mpeg",
-      "Content-Length": fs.statSync(file).size,
-      "Cache-Control": "no-store",
-    });
+    // Support des requêtes « Range » : indispensable pour avancer / reculer dans le lecteur
+    const size = fs.statSync(file).size;
+    const range = req.headers.range;
+    const base = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "no-store" };
+    const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
+    if (m && (m[1] !== "" || m[2] !== "")) {
+      let start;
+      let end;
+      if (m[1] === "") {
+        // bytes=-N : les N derniers octets
+        start = Math.max(0, size - Number(m[2]));
+        end = size - 1;
+      } else {
+        start = Number(m[1]);
+        end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1);
+      }
+      if (start > end || start >= size) {
+        res.writeHead(416, { "Content-Range": `bytes */${size}` });
+        return res.end();
+      }
+      res.writeHead(206, {
+        ...base,
+        "Content-Range": `bytes ${start}-${end}/${size}`,
+        "Content-Length": end - start + 1,
+      });
+      return fs.createReadStream(file, { start, end }).pipe(res);
+    }
+    res.writeHead(200, { ...base, "Content-Length": size });
     return fs.createReadStream(file).pipe(res);
   }
   if (req.method === "POST" && url.pathname === "/api/grab/start") {
