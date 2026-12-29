@@ -25,7 +25,7 @@ printf '%-70s %10s %8s %14s  %s\n' "Fichier" "Moyen dB" "Max dB" "Échant. 0dB" 
 count=0; sat=0
 while IFS= read -r -d '' f; do
   count=$((count+1))
-  out=$(ffmpeg -hide_banner -nostats -i "$f" -af volumedetect -f null - 2>&1)
+  out=$(ffmpeg -nostdin -hide_banner -nostats -i "$f" -af volumedetect -f null - 2>&1)
   mean=$(printf '%s\n' "$out" | awk -F': ' '/mean_volume/ {print $2}' | awk '{print $1}')
   max=$(printf '%s\n' "$out" | awk -F': ' '/max_volume/ {print $2}' | awk '{print $1}')
   h0=$(printf '%s\n' "$out" | awk -F': ' '/histogram_0db/ {print $2}')
