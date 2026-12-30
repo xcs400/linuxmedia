@@ -42,7 +42,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #libhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 #libstatus { color: var(--muted); font-size: .8rem; }
 #refreshlib { padding: 4px 10px; font-size: .95rem; }
-#memobox { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin: 4px 0; cursor: pointer; }
+#memobox, #grabbox { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin: 4px 0; cursor: pointer; }
 #libfilter { flex: 1 1 auto; min-width: 0; min-height: 34px; margin-right: 6px; font-size: .95rem; }
 #liblist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
 #liblist li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
@@ -90,10 +90,9 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   #layout { display: flex; flex-direction: column; gap: 0; }
   aside { order: 2; }
   section { display: contents; }
-  section > .card:nth-child(1) { order: 1; } /* lecteur en premier */
-  section > .card:nth-child(2) { order: 3; } /* recherche */
-  section > .card:nth-child(3) { order: 4; } /* liste */
-  /* Onglet Catalogue : seulement la liste à cocher (recherche et liste masquées) */
+  section > .card:nth-child(1) { order: 1; } /* mini-lecteur en premier */
+  section > .card:nth-child(2) { order: 2; } /* liste Spotify */
+  /* Onglet Catalogue : seulement le mini-lecteur (la liste Spotify est masquée) */
   body.catalog-mode section > .card:nth-child(n+2) { display: none; }
   .card { padding: 12px; }
   button { min-height: 40px; }
@@ -143,6 +142,26 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button id="grabbtn">● Grab</button>
         <button id="analyzebtn">🔎 Analyser la qualité</button>
         <span id="grabinfo" class="muted"></span>
+      </div>
+      <div id="catfilter" hidden>
+        <button data-f="all" class="active">Tous</button>
+        <button data-f="grabbed">Grabbés</button>
+        <button data-f="free">Non grabbés</button>
+        <select id="catplaylist" title="Filtrer par playlist">
+          <option value="">Tous les artistes</option>
+        </select>
+      </div>
+      <label id="grabbox" hidden><input type="checkbox" id="grabonly"> Grabbés seulement</label>
+      <label id="memobox" hidden><input type="checkbox" id="memoonly"> Mémorisées seulement (playlists.json)</label>
+      <div id="libstatus"></div>
+      <ul id="liblist"></ul>
+    </div>
+  </aside>
+
+  <section>
+    <div class="card">
+      <div id="title">Chargement…</div>
+      <div id="artist"></div>
         <img id="reccover" alt="Pochette" hidden>
         <div id="recnav" hidden style="display:flex;gap:8px;justify-content:center;margin-top:6px;">
           <button id="recprev" title="Morceau précédent">⏮</button>
@@ -157,43 +176,9 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         </div>
         <div id="recinfo" class="muted" hidden></div>
         <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
-      </div>
-      <div id="catfilter" hidden>
-        <button data-f="all" class="active">Tous</button>
-        <button data-f="grabbed">Grabbés</button>
-        <button data-f="free">Non grabbés</button>
-        <select id="catplaylist" title="Filtrer par playlist">
-          <option value="">Tous les artistes</option>
-        </select>
-      </div>
-      <label id="memobox" hidden><input type="checkbox" id="memoonly"> Mémorisées seulement (playlists.json)</label>
-      <div id="libstatus"></div>
-      <ul id="liblist"></ul>
-    </div>
-  </aside>
-
-  <section>
-    <div class="card">
-      <div id="title">Chargement…</div>
-      <div id="artist"></div>
-      <div class="controls">
-        <button id="prev" title="Précédent">⏮</button>
-        <button id="playpause" class="main" title="Lecture / pause">▶</button>
-        <button id="next" title="Suivant">⏭</button>
-      </div>
       <audio id="player" hidden></audio>
       <div class="muted" style="font-size:.85rem;margin-top:6px">Flux audio permanent : le son arrive sur cet appareil avec quelques secondes de décalage. ▶ / ⏸ pilote Spotify à distance.</div>
       <div id="error"></div>
-    </div>
-
-    <div class="card">
-      <h2>🔍 Rechercher sur Spotify</h2>
-      <div id="searchrow">
-        <input id="searchbox" placeholder="What do you want to play?" autocomplete="off">
-        <button id="searchbtn" title="Rechercher">Rechercher</button>
-      </div>
-      <div id="searchstatus"></div>
-      <ul id="results" class="results"></ul>
     </div>
 
     <div class="card">
@@ -261,60 +246,12 @@ async function act(path) {
   poll();
 }
 
-$("prev").onclick = () => act("prev");
-$("next").onclick = () => act("next");
-$("playpause").onclick = () => act("playpause");
 const playIndex = (i) => act(`play?i=${i}`);
 
 // ================================================================
 // RECHERCHE SPOTIFY
 // ================================================================
 let searching = false;
-
-async function doSearch() {
-  const q = $("searchbox").value.trim();
-  if (!q || searching) return;
-  searching = true;
-  $("searchstatus").textContent = "Recherche en cours…";
-  $("results").replaceChildren();
-  try {
-    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
-    const j = await r.json();
-    if (!j.ok) {
-      $("searchstatus").textContent = "Erreur : " + (j.error || "inconnue");
-    } else {
-      $("searchstatus").textContent =
-        j.results.length ? `${j.results.length} résultat(s) pour « ${j.query} »` : `Aucun résultat pour « ${j.query} »`;
-      renderResults(j.results);
-    }
-  } catch (e) {
-    $("searchstatus").textContent = "Serveur injoignable";
-  } finally {
-    searching = false;
-  }
-}
-
-function renderResults(results) {
-  const ul = $("results");
-  ul.replaceChildren();
-  results.forEach((t) => {
-    const li = document.createElement("li");
-    const name = document.createElement("span");
-    name.className = "name";
-    name.textContent = t.title;
-    const artist = document.createElement("span");
-    artist.className = "muted";
-    artist.textContent = t.artist;
-    li.append(name, artist);
-    li.onclick = () => act(`play-href?href=${encodeURIComponent(t.href)}&title=${encodeURIComponent(t.title)}`);
-    ul.append(li);
-  });
-}
-
-$("searchbtn").onclick = doSearch;
-$("searchbox").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") doSearch();
-});
 
 // ================================================================
 // BIBLIOTHÈQUE (colonne gauche : artistes / playlists)
@@ -328,6 +265,30 @@ $("memoonly").onchange = () => {
   memoOnly = $("memoonly").checked;
   renderLibrary();
 };
+
+// Filtre « grabbés seulement » : artiste si un de ses titres est grabbé, playlist si un de ses titres l'est
+let grabOnly = false;
+$("grabonly").onchange = () => {
+  grabOnly = $("grabonly").checked;
+  renderLibrary();
+};
+function grabbedArtistSet() {
+  const set = new Set();
+  for (const artist of Object.keys(catalogCache))
+    if (Object.values(catalogCache[artist]).some((e) => e.grab)) set.add(normTxt(artist));
+  return set;
+}
+function grabbedPlaylistSet() {
+  const set = new Set();
+  for (const id of Object.keys(playlistsCache)) {
+    const grabbed = playlistsCache[id].tracks.some((t) => {
+      const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
+      return !!(e && e.grab);
+    });
+    if (grabbed) set.add(id);
+  }
+  return set;
+}
 const normTxt = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const matchFilter = (...parts) => {
   const q = normTxt(libFilter.trim());
@@ -360,9 +321,17 @@ function renderLibrary() {
   if (libTab === "catalog") return renderCatalog();
   const ul = $("liblist");
   ul.replaceChildren();
-  const items = (libTab === "artists" ? library.artists : playlistItems()).filter((it) =>
-    matchFilter(it.name, it.subtitle)
-  );
+  let items = libTab === "artists" ? library.artists : playlistItems();
+  if (grabOnly) {
+    if (libTab === "artists") {
+      const g = grabbedArtistSet();
+      items = items.filter((it) => g.has(normTxt(it.name)));
+    } else {
+      const g = grabbedPlaylistSet();
+      items = items.filter((it) => g.has(playlistIdOf(it.href)));
+    }
+  }
+  items = items.filter((it) => matchFilter(it.name, it.subtitle));
   items.forEach((it) => {
     const li = document.createElement("li");
     if (it.img) {
@@ -511,7 +480,7 @@ async function syncCatalog(force = false) {
       renderGrabBar();
       changed = true;
     }
-    if (changed && libTab === "catalog") renderCatalog();
+    if (changed) renderLibrary(); // renderLibrary redessine aussi le Catalogue si besoin
   } catch (e) {
     $("libstatus").textContent = "Serveur injoignable";
   }
@@ -555,6 +524,7 @@ function renderGrabBar() {
   document.body.classList.toggle("catalog-mode", libTab === "catalog");
   $("grabbar").hidden = libTab !== "catalog";
   $("memobox").hidden = libTab !== "playlists";
+  $("grabbox").hidden = libTab === "catalog";
   $("catfilter").hidden = libTab !== "catalog";
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
   $("grabbtn").classList.toggle("on", grabStatus.running);
@@ -941,9 +911,7 @@ function renderCatalog() {
   }
 }
 
-setInterval(() => {
-  if (libTab === "catalog") syncCatalog();
-}, 2000);
+setInterval(() => syncCatalog(), 2000);
 
 $("refreshlib").onclick = refreshLibrary;
 function setLibTab(name) {
@@ -965,9 +933,11 @@ $("tab-catalog").onclick = () => setLibTab("catalog");
 // ÉTAT DU LECTEUR
 // ================================================================
 function render() {
-  $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
-  $("artist").textContent = state.artist || "";
-  $("playpause").textContent = state.playing ? "⏸" : "▶";
+  // Le titre affiché est celui du mini-lecteur (enregistrement) s'il joue, sinon Spotify
+  $("title").textContent = recCurrent
+    ? recCurrent.title
+    : (state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture"));
+  $("artist").textContent = recCurrent ? recCurrent.artist : (state.artist || "");
   showError(state.error || ""); // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
 }
@@ -1016,6 +986,7 @@ setInterval(poll, 1500);
 poll();
 loadLibrary();
 loadPlaylists();
+syncCatalog(true);
 </script>
 </body>
 </html>
