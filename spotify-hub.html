@@ -234,6 +234,7 @@ $("grabonly").onchange = () => {
   renderList();
   render();
 };
+grabOnly = $("grabonly").checked; // synchro avec la case au chargement
 function grabbedArtistSet() {
   const set = new Set();
   for (const artist of Object.keys(catalogCache))
@@ -358,6 +359,16 @@ function renderLibrary() {
   const ul = $("liblist");
   ul.replaceChildren();
   let items = libTab === "artists" ? library.artists : playlistItems();
+  if (grabOnly) {
+    // Seuls les artistes / playlists ayant au moins un titre grabbé (avec fichier MP3)
+    if (libTab === "artists") {
+      const g = grabbedArtistSet();
+      items = items.filter((it) => g.has(normTxt(it.name)));
+    } else {
+      const g = grabbedPlaylistSet();
+      items = items.filter((it) => g.has(playlistIdOf(it.href)));
+    }
+  }
   items = items.filter((it) => matchFilter(it.name, it.subtitle));
   items.forEach((it) => {
     const li = document.createElement("li");
