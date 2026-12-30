@@ -294,7 +294,7 @@ function pendingEntries() {
   for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr")))
     for (const title of Object.keys(catalog[artist]).sort((a, b) => a.localeCompare(b, "fr"))) {
       const entry = catalog[artist][title];
-      if (entry.coche && !entry.grab) out.push({ artist, title, entry });
+      if (entry.coche && !entry.grab && entry.id) out.push({ artist, title, entry });
     }
   return out;
 }
@@ -433,14 +433,21 @@ async function stopGrab() {
 
 function grabStatus() {
   let remaining = 0;
+  let unlinked = 0;
   for (const artist of Object.keys(catalog))
-    for (const title of Object.keys(catalog[artist]))
-      if (catalog[artist][title].coche && !catalog[artist][title].grab) remaining++;
+    for (const title of Object.keys(catalog[artist])) {
+      const e = catalog[artist][title];
+      if (e.coche && !e.grab) {
+        if (e.id) remaining++;
+        else unlinked++;
+      }
+    }
   const next = chooseNext();
   return {
     running: grabState.running,
     current: grabState.current,
     remaining,
+    unlinked,
     error: grabState.error,
     next: next ? { artist: next.artist, title: next.title } : null,
   };

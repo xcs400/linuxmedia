@@ -431,12 +431,16 @@ function renderGrabBar() {
   if (grabStatus.running && grabStatus.current) {
     const c = grabStatus.current;
     info.textContent = `🔴 ${c.artist} - ${c.title}${c.pub ? " ⚠️ pub" : ""} · ${grabStatus.remaining} restant(s)`;
-  } else if (grabStatus.error) {
-    info.textContent = "Erreur : " + grabStatus.error;
   } else {
-    info.textContent = grabStatus.remaining
+    const parts = [];
+    if (grabStatus.error) parts.push("Dernière erreur : " + grabStatus.error);
+    parts.push(grabStatus.remaining
       ? `${grabStatus.remaining} titre(s) coché(s) à enregistrer`
-      : "Coche des titres puis lance le grab";
+      : "Coche des titres puis lance le grab");
+    if (grabStatus.unlinked) {
+      parts.push(`${grabStatus.unlinked} titre(s) sans lien ignoré(s) : affiche l'album ou la playlist où ils figurent pour les lier`);
+    }
+    info.textContent = parts.join(" · ");
   }
 }
 
