@@ -714,6 +714,50 @@ async function runAnalysis() {
   }
 }
 
+// ================================================================
+// SYNCHRO : les MP3 déposés à la main dans recordings/ entrent dans le catalogue.
+// Nom attendu : "Artiste - Titre.mp3" (suffixe " (pub)" accepté). Lancé au démarrage et à chaque lecture du catalogue.
+// ================================================================
+function syncRecordings() {
+  if (!fs.existsSync(RECORD_DIR)) return false;
+  const known = new Set();
+  const index = new Map();
+  for (const artist of Object.keys(catalog))
+    for (const title of Object.keys(catalog[artist])) {
+      const e = catalog[artist][title];
+      if (e.fichier) known.add(e.fichier);
+      index.set(`${safeName(artist)} - ${safeName(title)}`, { artist, title, entry: e });
+    }
+
+  let changed = false;
+  for (const f of fs.readdirSync(RECORD_DIR)) {
+    if (!f.endsWith(".mp3") || known.has(f) || f.includes("(incomplet)")) continue;
+    const pub = / \(pub\)\.mp3$/.test(f);
+    const base = f.replace(/( \(pub\))?\.mp3$/, "");
+    const hit = index.get(base);
+    if (hit) {
+      if (hit.entry.fichier) continue; // déjà lié à un autre fichier
+      Object.assign(hit.entry, { grab: true, fichier: f, pub });
+      known.add(f);
+      changed = true;
+      console.log(`[catalogue] lié : ${f}`);
+      continue;
+    }
+    const idx = base.indexOf(" - ");
+    const artist = idx > 0 ? base.slice(0, idx) : "Inconnu";
+    const title = idx > 0 ? base.slice(idx + 3) : base;
+    const mtime = new Date(fs.statSync(path.join(RECORD_DIR, f)).mtimeMs).toISOString();
+    if (!Object.hasOwn(catalog, artist)) catalog[artist] = {};
+    if (!Object.hasOwn(catalog[artist], title)) {
+      catalog[artist][title] = { id: null, vu: mtime, coche: false, grab: true, fichier: f, pub };
+      known.add(f);
+      changed = true;
+      console.log(`[catalogue] ajouté : ${artist} - ${title}`);
+    }
+  }
+  return changed;
+}
+
 async function refresh() {
   if (busy) return;
   busy = true;
@@ -1276,6 +1320,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
+    if (syncRecordings()) saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus(), analysis: analyzeState }));
   }
   if (req.method === "GET" && url.pathname.startsWith("/covers/")) {
@@ -1410,6 +1455,7 @@ refreshLibrary().catch((e) =>
 );
 
 if (normalizeCatalog()) saveCatalog();
+if (syncRecordings()) saveCatalog();
 saveCatalog();
 console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
