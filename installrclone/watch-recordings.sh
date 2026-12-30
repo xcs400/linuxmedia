@@ -22,8 +22,10 @@ else
   echo "=== $(date) : mode polling (vérification toutes les 60 s) ===" >> "$LOG"
   while true; do
     sleep 60
-    # Vérifie si au moins un fichier a été modifié dans /config/recordings/ depuis la dernière vérification
-    if find "$RECORDINGS_DIR" -type f -newermt "60 seconds ago" 2>/dev/null | grep -q .; then
+    # Vérifie si au moins un fichier a été modifié dans /config/recordings/ depuis la
+    # dernière vérification. Les fichiers .log sont exclus : ils sont écrits par le
+    # backup lui-même et déclencheraient une boucle infinie de sauvegardes.
+    if find "$RECORDINGS_DIR" -type f -newermt "60 seconds ago" ! -name '*.log' 2>/dev/null | grep -q .; then
       echo "=== $(date) : Modification détectée, lancement du backup ===" >> "$LOG"
       bash "$BACKUP_SCRIPT"
     fi
