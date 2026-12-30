@@ -564,7 +564,14 @@ let recWsApplying = false; // bloque le renvoi WS quand on applique un msg dista
 function recWsConnect() {
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
   recWs = new WebSocket(`${proto}//${location.host}/ws`);
-  recWs.onopen = () => recWsSendState();
+  recWs.onopen = () => {
+    recWsSendState();
+    // Reconnexion pendant une lecture : on envoie notre vraie position, pour que
+    // le serveur ne garde pas une position périmée
+    if (recCurrent && !recPlayer.paused) {
+      recWsSend("time", { currentTime: recPlayer.currentTime, duration: recPlayer.duration });
+    }
+  };
   recWs.onmessage = (ev) => {
     try { recWsApply(JSON.parse(ev.data)); } catch (e) { /* ignore */ }
   };
@@ -596,6 +603,9 @@ function recWsSend(type, data) {
 // rendent l'application idempotente : pas de boucle entre clients.
 function recWsApply(msg) {
   recWsApplying = true;
+  // Déjà en train de jouer ce titre ici ? (avant d'appliquer play/pause du message)
+  const playingSameHere = !!(recCurrent && msg.title && recCurrent.artist === msg.artist &&
+    recCurrent.title === msg.title && !recPlayer.paused);
   try {
     // Titre : charger et jouer si différent de l'actuel
     if (msg.artist && msg.title &&
@@ -613,9 +623,12 @@ function recWsApply(msg) {
       const vbox = $("recvolume");
       if (vbox) { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
     }
-    // Position : corriger seulement si l'écart dépasse 2 s (sinon deux clients
-    // jouant le même fichier se corrigeraient mutuellement en boucle)
-    if (msg.currentTime !== undefined && !isNaN(msg.currentTime) &&
+    // Position : on ne recale que sur un événement explicite (seek, changement de titre,
+    // reprise de lecture). Pendant une lecture normale, la position du serveur peut
+    // être en retard de plusieurs secondes : la recaler provoquait des sauts en arrière.
+    const explicit = msg.event === "seek" || msg.event === "track" || msg.event === "play";
+    const mustSync = explicit || !playingSameHere;
+    if (mustSync && msg.currentTime !== undefined && !isNaN(msg.currentTime) &&
         Math.abs((recPlayer.currentTime || 0) - Number(msg.currentTime)) > 2) {
       try { recPlayer.currentTime = Number(msg.currentTime); } catch (e) { /* ignore si pas encore chargé */ }
     }

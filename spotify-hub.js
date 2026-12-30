@@ -1745,8 +1745,8 @@ let timeMaster = null; // ws du client « maître » de la position : le dernier
 // qui a sélectionné un titre ou déplacé le curseur. Seule sa position est
 // diffusée ; les autres clients ne renvoient que leur état local (ignoré).
 
-function broadcastRecState(excludeWs) {
-  const payload = JSON.stringify({ type: "rec-state", ...recState });
+function broadcastRecState(excludeWs, event = "state") {
+  const payload = JSON.stringify({ type: "rec-state", event, ...recState });
   for (const client of wsClients) {
     if (client !== excludeWs && client.readyState === 1) {
       try { client.send(payload); } catch (e) { /* ignore */ }
@@ -1765,28 +1765,28 @@ function handleRecMessage(ws, msg) {
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : 0;
       console.log(`[ws] titre : ${recState.artist} - ${recState.title} (volume ${(recState.volume * 100).toFixed(0)}%) → ${wsClients.size - 1} client(s)`);
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
     case "play":
       recState.playing = true;
       console.log(`[ws] lecture (→ ${wsClients.size - 1} client(s))`);
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
     case "pause":
       recState.playing = false;
       console.log(`[ws] pause (→ ${wsClients.size - 1} client(s))`);
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
     case "volume":
       recState.volume = msg.volume != null ? Number(msg.volume) : 1;
       console.log(`[ws] volume : ${(recState.volume * 100).toFixed(0)}% (→ ${wsClients.size - 1} client(s))`);
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
     case "seek":
       timeMaster = ws; // déplacer le curseur reprend la main sur la position
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : recState.duration;
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
     case "time":
       // Seul le maître pilote la position ; sinon deux clients qui jouent
@@ -1795,7 +1795,7 @@ function handleRecMessage(ws, msg) {
       if (!timeMaster) timeMaster = ws;
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : recState.duration;
-      broadcastRecState(ws);
+      broadcastRecState(ws, msg.type);
       break;
   }
 }
@@ -1803,11 +1803,16 @@ function handleRecMessage(ws, msg) {
 const wss = new WebSocketServer({ server, path: "/ws" });
 wss.on("connection", (ws) => {
   wsClients.add(ws);
-  ws.send(JSON.stringify({ type: "rec-state", ...recState }));
+  ws.send(JSON.stringify({ type: "rec-state", event: "connect", ...recState }));
+  console.log(`[ws] client connecté (${wsClients.size} au total)`);
   ws.on("message", (raw) => {
     try { handleRecMessage(ws, JSON.parse(raw.toString())); } catch (e) { /* ignore */ }
   });
-  ws.on("close", () => { wsClients.delete(ws); if (timeMaster === ws) timeMaster = null; });
+  ws.on("close", (code) => {
+    wsClients.delete(ws);
+    if (timeMaster === ws) timeMaster = null;
+    console.log(`[ws] client déconnecté (code ${code}, ${wsClients.size} restant)`);
+  });
   ws.on("error", () => { wsClients.delete(ws); if (timeMaster === ws) timeMaster = null; });
 });
 
