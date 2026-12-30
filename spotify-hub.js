@@ -230,6 +230,11 @@ function normalizeCatalog() {
   for (const artist of Object.keys(catalog)) {
     const titles = catalog[artist];
     for (const title of Object.keys(titles)) {
+      // Entrée « grabbée » sans fichier (données anciennes) : elle n'est pas réellement enregistrée
+      if (titles[title].grab && !titles[title].fichier) {
+        titles[title].grab = false;
+        changed = true;
+      }
       const clean = cleanTitle(title, artist);
       if (!clean || clean === title) continue;
       changed = true;

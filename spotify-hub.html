@@ -237,7 +237,7 @@ $("grabonly").onchange = () => {
 function grabbedArtistSet() {
   const set = new Set();
   for (const artist of Object.keys(catalogCache))
-    if (Object.values(catalogCache[artist]).some((e) => e.grab)) set.add(normTxt(artist));
+    if (Object.values(catalogCache[artist]).some((e) => e.grab && e.fichier)) set.add(normTxt(artist));
   return set;
 }
 function grabbedPlaylistSet() {
@@ -245,7 +245,7 @@ function grabbedPlaylistSet() {
   for (const id of Object.keys(playlistsCache)) {
     const grabbed = playlistsCache[id].tracks.some((t) => {
       const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
-      return !!(e && e.grab);
+      return !!(e && e.grab && e.fichier);
     });
     if (grabbed) set.add(id);
   }
