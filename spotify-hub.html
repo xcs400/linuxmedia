@@ -83,6 +83,8 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   section > .card:nth-child(1) { order: 1; } /* lecteur en premier */
   section > .card:nth-child(2) { order: 3; } /* recherche */
   section > .card:nth-child(3) { order: 4; } /* liste */
+  /* Onglet Catalogue : seulement la liste à cocher (recherche et liste masquées) */
+  body.catalog-mode section > .card:nth-child(n+2) { display: none; }
   .card { padding: 12px; }
   button { min-height: 40px; }
   .controls { margin: 12px 0; gap: 16px; }
@@ -101,7 +103,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   #grabbar { flex-direction: column; align-items: stretch; gap: 6px; }
   #grabbar button { width: 100%; }
   #grabinfo, #libstatus, #recinfo { font-size: .9rem; overflow-wrap: anywhere; }
-  #liblist { max-height: 60vh; }
+  #liblist { max-height: 60vh; overscroll-behavior: contain; } /* le défilement de la liste ne fait pas défiler la page */
   #list, ul.results { max-height: 45vh; }
   .cat-row { padding: 6px 4px 6px 18px; align-items: flex-start; }
   .cat-row .t { white-space: normal; overflow-wrap: anywhere; }
@@ -416,6 +418,7 @@ document.querySelectorAll("#catfilter button").forEach((b) => {
 });
 
 function renderGrabBar() {
+  document.body.classList.toggle("catalog-mode", libTab === "catalog");
   $("grabbar").hidden = libTab !== "catalog";
   $("catfilter").hidden = libTab !== "catalog";
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
