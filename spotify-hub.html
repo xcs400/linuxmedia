@@ -58,6 +58,10 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #catfilter button { flex: 1; font-size: .9rem; padding: 6px 4px; }
 #catfilter button.active { background: var(--accent); color: #000; font-weight: 600; }
 #grabbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+#recvolume-box { font-size: .75rem; color: var(--muted); }
+#recvolume { width: 90px; margin: 0 4px; }
+#recvolume-val { min-width: 28px; text-align: right; }
+#rectime { margin-left: 10px; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
 #recplayer { width: 100%; }
@@ -138,6 +142,12 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <span id="grabinfo" class="muted"></span>
         <img id="reccover" alt="Pochette" hidden>
         <audio id="recplayer" controls hidden></audio>
+        <div id="recvolume-box" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+          <span style="font-size:.75rem;color:var(--muted);white-space:nowrap;">🔊</span>
+          <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
+          <span id="recvolume-val" style="font-size:.75rem;color:var(--muted);min-width:24px;text-align:right;">100%</span>
+          <span id="rectime" style="font-size:.75rem;color:var(--muted);margin-left:8px;white-space:nowrap;">--:-- / --:--</span>
+        </div>
         <div id="recinfo" class="muted" hidden></div>
         <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
       </div>
@@ -450,6 +460,71 @@ function renderGrabBar() {
 
 let recCurrent = null; // { artist, title } : enregistrement en cours dans le mini-lecteur
 
+// ================================================================
+// WEBSOCKET CLIENT : synchro du mini-lecteur entre tous les UI
+// ================================================================
+let recWs = null;
+let recWsLocal = false; // ignore un message WS qui vient de notre propre action
+
+function recWsConnect() {
+  const proto = location.protocol === "https:" ? "wss:" : "ws:";
+  recWs = new WebSocket(`${proto}//${location.host}/ws`);
+  recWs.onopen = () => recWsSendState();
+  recWs.onmessage = (ev) => {
+    if (recWsLocal) { recWsLocal = false; return; }
+    try { recWsApply(JSON.parse(ev.data)); } catch (e) { /* ignore */ }
+  };
+  recWs.onclose = () => { recWs = null; setTimeout(recWsConnect, 2000); };
+  recWs.onerror = () => recWs.close();
+}
+
+function recWsSendState() {
+  if (!recWs || recWs.readyState !== WebSocket.OPEN) return;
+  recWs.send(JSON.stringify({
+    type: "rec-state",
+    artist: recCurrent ? recCurrent.artist : null,
+    title: recCurrent ? recCurrent.title : null,
+    playing: !recPlayer.paused,
+    volume: recPlayer.volume,
+    currentTime: recPlayer.currentTime,
+    duration: recPlayer.duration
+  }));
+}
+
+function recWsSend(type, data) {
+  recWsLocal = true;
+  if (!recWs || recWs.readyState !== WebSocket.OPEN) return;
+  recWs.send(JSON.stringify({ type, ...data }));
+}
+
+function recWsApply(msg) {
+  switch (msg.type) {
+    case "rec-state":
+      if (msg.artist && msg.title && (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
+        playRecording(msg.artist, msg.title);
+      }
+      if (msg.playing !== undefined && msg.playing !== !recPlayer.paused) {
+        if (msg.playing) recPlayer.play(); else recPlayer.pause();
+      }
+      if (msg.volume !== undefined) {
+        recPlayer.volume = msg.volume;
+        const vbox = $("recvolume");
+        if (vbox) { vbox.value = msg.volume; $("recvolume-val").textContent = Math.round(msg.volume * 100) + "%"; }
+      }
+      if (msg.currentTime !== undefined && !isNaN(msg.currentTime)) {
+        try { recPlayer.currentTime = msg.currentTime; } catch (e) { /* ignore si pas encore chargé */ }
+      }
+      break;
+  }
+}
+
+function recTimeFmt(s) {
+  if (!s || s < 0) return "--:--";
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return String(m).padStart(2, "0") + ":" + String(sec).padStart(2, "0");
+}
+
 // Enregistrements grabbés, dans l'ordre de la liste du Catalogue
 function grabbedQueue() {
   const out = [];
@@ -508,6 +583,7 @@ function playRecording(artist, title) {
   if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
+  recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
   renderCatalog();
 }
 
@@ -535,12 +611,50 @@ function closeRecording() {
   $("recclose").hidden = true;
   $("recinfo").hidden = true;
   $("reccover").hidden = true;
+  $("recvolume-val").textContent = "--%";
+  $("rectime").textContent = "--:-- / --:--";
   directOn = true; // reprise du direct, au plus près du direct
   player.src = STREAM;
   player.load();
   tryPlay();
+  recWsSend("pause");
 }
 $("recclose").onclick = closeRecording;
+
+// ================================================================
+// Événements du lecteur catalogue → diffusion WebSocket aux autres UI
+// ================================================================
+const rp = $("recplayer");
+rp.addEventListener("play", () => recWsSend("play"));
+rp.addEventListener("pause", () => recWsSend("pause"));
+rp.addEventListener("volumechange", () => {
+  const v = rp.volume;
+  $("recvolume").value = v;
+  $("recvolume-val").textContent = Math.round(v * 100) + "%";
+  recWsSend("volume", { volume: v });
+});
+rp.addEventListener("timeupdate", () => {
+  const t = rp.currentTime;
+  const d = rp.duration;
+  $("rectime").textContent = recTimeFmt(t) + " / " + recTimeFmt(d);
+  if (!rp.dataset.wsT || Date.now() - Number(rp.dataset.wsT) > 1000) {
+    rp.dataset.wsT = Date.now();
+    recWsSend("time", { currentTime: t, duration: d });
+  }
+});
+rp.addEventListener("seeked", () => {
+  recWsSend("seek", { currentTime: rp.currentTime, duration: rp.duration });
+});
+
+// Contrôle volume manuel
+$("recvolume").oninput = (ev) => {
+  rp.volume = Number(ev.target.value);
+  $("recvolume-val").textContent = Math.round(rp.volume * 100) + "%";
+  recWsSend("volume", { volume: rp.volume });
+};
+
+// Connexion WebSocket synchro
+recWsConnect();
 
 $("grabbtn").onclick = async () => {
   await fetch(`/api/grab/${grabStatus.running ? "stop" : "start"}`, { method: "POST" });

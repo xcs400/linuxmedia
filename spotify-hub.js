@@ -20,6 +20,7 @@ const fs = require("fs");
 const path = require("path");
 const puppeteer = require("puppeteer-core");
 const { spawn } = require("child_process");
+const { WebSocketServer } = require("ws");
 
 const DEBUG_PORT = process.env.DEBUG_PORT || "9222";
 const HUB_PORT = Number(process.env.HUB_PORT || 8091);
@@ -1612,6 +1613,72 @@ if (syncRecordings()) saveCatalog();
 saveCatalog();
 console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
+// ================================================================
+// WEBSOCKET : synchronisation du mini-lecteur Catalogue entre tous les UI
+// ================================================================
+let recState = {
+  artist: null,
+  title: null,
+  playing: false,
+  volume: 1.0,
+  currentTime: 0,
+  duration: 0
+};
+let wsClients = new Set();
+
+function broadcastRecState(excludeWs) {
+  const payload = JSON.stringify({ type: "rec-state", ...recState });
+  for (const client of wsClients) {
+    if (client !== excludeWs && client.readyState === 1) {
+      try { client.send(payload); } catch (e) { /* ignore */ }
+    }
+  }
+}
+
+function handleRecMessage(ws, msg) {
+  switch (msg.type) {
+    case "track":
+      recState.artist = msg.artist || null;
+      recState.title = msg.title || null;
+      recState.playing = true;
+      recState.volume = msg.volume != null ? Number(msg.volume) : recState.volume;
+      recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
+      recState.duration = msg.duration != null ? Number(msg.duration) : 0;
+      broadcastRecState(ws);
+      break;
+    case "play":
+      recState.playing = true;
+      broadcastRecState(ws);
+      break;
+    case "pause":
+      recState.playing = false;
+      broadcastRecState(ws);
+      break;
+    case "volume":
+      recState.volume = msg.volume != null ? Number(msg.volume) : 1;
+      broadcastRecState(ws);
+      break;
+    case "seek":
+    case "time":
+      recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
+      recState.duration = msg.duration != null ? Number(msg.duration) : recState.duration;
+      broadcastRecState(ws);
+      break;
+  }
+}
+
+const wss = new WebSocketServer({ server, path: "/ws" });
+wss.on("connection", (ws) => {
+  wsClients.add(ws);
+  ws.send(JSON.stringify({ type: "rec-state", ...recState }));
+  ws.on("message", (raw) => {
+    try { handleRecMessage(ws, JSON.parse(raw.toString())); } catch (e) { /* ignore */ }
+  });
+  ws.on("close", () => wsClients.delete(ws));
+  ws.on("error", () => wsClients.delete(ws));
+});
+
 server.listen(HUB_PORT, "0.0.0.0", () => {
   console.log(`[spotify-hub] Page de contrôle prête sur le port ${HUB_PORT}`);
+  console.log(`[spotify-hub] WebSocket synchro sur ws://0.0.0.0:${HUB_PORT}/ws`);
 });
