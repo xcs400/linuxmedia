@@ -1197,7 +1197,11 @@ async function refreshLibrary() {
     [...library.artists, ...library.playlists].forEach((i) =>
       byHref.set(i.href, i)
     );
-    items.forEach((i) => byHref.set(i.href, i));
+    // une image absente lors de cette lecture ne remplace pas celle déjà connue
+    items.forEach((i) => {
+      const prev = byHref.get(i.href);
+      byHref.set(i.href, { ...i, img: i.img || (prev && prev.img) || null });
+    });
     const all = Array.from(byHref.values());
     library = {
       updated: new Date().toISOString(),

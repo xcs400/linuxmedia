@@ -353,6 +353,24 @@ function renderMp3List() {
   $("listinfo").textContent = `${grabSel.label} : ${tracks.length} titre(s) grabbé(s) — lecture dans le mini-lecteur`;
 }
 
+// Pochette de repli quand Spotify n'en fournit pas :
+// artiste → pochette de son premier titre grabbé ; playlist → pochette mémorisée
+function fallbackImg(it) {
+  if (libTab === "artists") {
+    const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
+    const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+    return e ? `/covers/${encodeURIComponent(e.fichier)}.jpg` : null;
+  }
+  const pl = playlistsCache[playlistIdOf(it.href)];
+  return (pl && pl.cover) || null;
+}
+function placeholderFor() {
+  const ph = document.createElement("div");
+  ph.className = "ph";
+  ph.textContent = libTab === "artists" ? "🎤" : "🎵";
+  return ph;
+}
+
 function renderLibrary() {
   renderGrabBar();
   if (libTab === "catalog") return renderCatalog();
@@ -372,17 +390,16 @@ function renderLibrary() {
   items = items.filter((it) => matchFilter(it.name, it.subtitle));
   items.forEach((it) => {
     const li = document.createElement("li");
-    if (it.img) {
+    const src = it.img || fallbackImg(it);
+    if (src) {
       const img = document.createElement("img");
-      img.src = it.img;
+      img.src = src;
       img.loading = "lazy";
       img.alt = "";
+      img.onerror = () => img.replaceWith(placeholderFor());
       li.append(img);
     } else {
-      const ph = document.createElement("div");
-      ph.className = "ph";
-      ph.textContent = libTab === "artists" ? "🎤" : "🎵";
-      li.append(ph);
+      li.append(placeholderFor());
     }
     const meta = document.createElement("div");
     meta.className = "meta";
