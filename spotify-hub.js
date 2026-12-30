@@ -217,6 +217,7 @@ function clearRecording(entry) {
   entry.grab = false;
   entry.fichier = null;
   entry.pub = false;
+  delete entry.analyse;
 }
 
 function catalogEntry(artist, title) {
@@ -284,14 +285,24 @@ function renameIfExists(from, to) {
   return to;
 }
 
-function nextToGrab() {
-  for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr"))) {
+function pendingEntries() {
+  const out = [];
+  for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr")))
     for (const title of Object.keys(catalog[artist]).sort((a, b) => a.localeCompare(b, "fr"))) {
       const entry = catalog[artist][title];
-      if (entry.coche && !entry.grab) return { artist, title, entry };
+      if (entry.coche && !entry.grab) out.push({ artist, title, entry });
     }
-  }
-  return null;
+  return out;
+}
+
+// Titre suivant : la dernière coche faite depuis le dernier choix a priorité ;
+// sinon, ordre de la liste (du haut vers le bas, avec retour en haut en fin de liste).
+function nextToGrab(since) {
+  const pending = pendingEntries();
+  if (!pending.length) return null;
+  const newer = pending.filter((p) => (p.entry.cocheAt || 0) > since);
+  if (newer.length) return newer.reduce((a, b) => ((b.entry.cocheAt || 0) > (a.entry.cocheAt || 0) ? b : a));
+  return pending[0];
 }
 
 // Enregistre un titre. Retourne "ok", "incomplet" ou lève une erreur.
@@ -373,9 +384,11 @@ async function grabOne(artist, title, entry) {
 }
 
 async function grabLoop() {
+  let since = 0;
   while (!grabState.stop) {
-    const next = nextToGrab();
+    const next = nextToGrab(since);
     if (!next) break;
+    since = Date.now();
     try {
       const result = await grabOne(next.artist, next.title, next.entry);
       if (result === "incomplet") break;
@@ -415,6 +428,84 @@ function grabStatus() {
     remaining,
     error: grabState.error,
   };
+}
+
+// ================================================================
+// ANALYSE QUALITÉ : niveau, écrêtage, parts de silence. Résultat stocké dans le catalogue.
+// ================================================================
+const analyzeState = { running: false, done: 0, total: 0, error: null };
+
+function analyzeFile(file) {
+  return new Promise((resolve, reject) => {
+    const proc = spawn(
+      "ffmpeg",
+      ["-nostdin", "-hide_banner", "-nostats", "-i", file,
+       "-af", "volumedetect,silencedetect=noise=-50dB:d=1", "-f", "null", "-"],
+      { stdio: ["ignore", "ignore", "pipe"] }
+    );
+    let err = "";
+    proc.stderr.on("data", (d) => (err += d));
+    proc.on("error", reject);
+    proc.on("close", () => {
+      const num = (re) => {
+        const m = re.exec(err);
+        return m ? Number(m[1]) : null;
+      };
+      // « -inf » = silence total : on le ramène à -91 dB
+      const level = (name) => {
+        const m = new RegExp(name + ":\\s*(-?[\\d.]+|-inf) dB").exec(err);
+        if (!m) return null;
+        return m[1] === "-inf" ? -91 : Number(m[1]);
+      };
+      const max = level("max_volume");
+      if (max === null) return reject(new Error("analyse impossible (fichier illisible ?)"));
+      const mean = level("mean_volume") ?? -91;
+      const h0 = num(/histogram_0db:\s*(\d+)/) || 0;
+      const d = /Duration: (\d+):(\d+):([\d.]+)/.exec(err);
+      const duration = d ? Number(d[1]) * 3600 + Number(d[2]) * 60 + Number(d[3]) : null;
+      let silence = 0;
+      const re = /silence_duration:\s*([\d.]+)/g;
+      let m;
+      while ((m = re.exec(err))) silence += Number(m[1]);
+      const silencePct = duration ? Math.round((silence / duration) * 100) : null;
+
+      let verdict = "OK";
+      if (max >= -0.1 || h0 > 0) verdict = "SATURÉ";
+      else if (mean < -60) verdict = "SILENCE";
+      else if (silencePct !== null && silencePct > 25) verdict = "TROP DE BLANC";
+      else if (max < -6) verdict = "FAIBLE";
+      resolve({ mean, max, h0, silencePct, verdict, date: new Date().toISOString() });
+    });
+  });
+}
+
+async function runAnalysis() {
+  analyzeState.running = true;
+  analyzeState.done = 0;
+  analyzeState.error = null;
+  try {
+    fs.mkdirSync(RECORD_DIR, { recursive: true });
+    const files = fs.readdirSync(RECORD_DIR).filter((f) => f.endsWith(".mp3"));
+    analyzeState.total = files.length;
+    const byFile = new Map();
+    for (const artist of Object.keys(catalog))
+      for (const title of Object.keys(catalog[artist]))
+        if (catalog[artist][title].fichier) byFile.set(catalog[artist][title].fichier, catalog[artist][title]);
+    for (const f of files) {
+      try {
+        const result = await analyzeFile(path.join(RECORD_DIR, f));
+        if (byFile.has(f)) byFile.get(f).analyse = result;
+      } catch (e) {
+        analyzeState.error = `${f} : ${e.message}`;
+      }
+      analyzeState.done++;
+    }
+    saveCatalog();
+  } catch (e) {
+    analyzeState.error = e.message;
+  } finally {
+    analyzeState.running = false;
+  }
 }
 
 async function refresh() {
@@ -979,7 +1070,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
-    return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus() }));
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus(), analysis: analyzeState }));
   }
   if (req.method === "GET" && url.pathname.startsWith("/recordings/")) {
     const name = path.basename(decodeURIComponent(url.pathname.slice("/recordings/".length)));
@@ -1015,6 +1106,10 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(200, { ...base, "Content-Length": size });
     return fs.createReadStream(file).pipe(res);
   }
+  if (req.method === "POST" && url.pathname === "/api/analyze") {
+    if (!analyzeState.running) runAnalysis();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, analysis: analyzeState }));
+  }
   if (req.method === "POST" && url.pathname === "/api/grab/start") {
     startGrab();
     return send(res, 200, "application/json", JSON.stringify({ ok: true, grab: grabStatus() }));
@@ -1027,8 +1122,9 @@ const server = http.createServer(async (req, res) => {
     const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
     if (!entry) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Titre inconnu" }));
     const value = url.searchParams.get("value") === "1";
-    if (!value) clearRecording(entry);
+    if (!value) clearRecording(entry); // décocher un titre grabbé efface son enregistrement
     entry.coche = value;
+    entry.cocheAt = value ? Date.now() : 0;
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
@@ -1038,9 +1134,11 @@ const server = http.createServer(async (req, res) => {
       return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Artiste inconnu" }));
     }
     const value = url.searchParams.get("value") === "1";
+    // Le groupe n'agit que sur les titres non grabbés : il ne supprime jamais un enregistrement
     for (const entry of Object.values(catalog[artist])) {
-      if (!value) clearRecording(entry);
+      if (entry.grab) continue;
       entry.coche = value;
+      entry.cocheAt = value ? Date.now() : 0;
     }
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));

@@ -57,6 +57,9 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
 #recplayer { width: 100%; }
+#recinfo { width: 100%; font-size: .85rem; }
+#analyzebtn { font-size: .9rem; }
+.cat-row .st.bad { color: #ff9f1c; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
 #liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
 #liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
@@ -80,8 +83,10 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
       </div>
       <div id="grabbar" hidden>
         <button id="grabbtn">● Grab</button>
+        <button id="analyzebtn">🔎 Analyser la qualité</button>
         <span id="grabinfo" class="muted"></span>
         <audio id="recplayer" controls hidden></audio>
+        <div id="recinfo" class="muted" hidden></div>
         <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
       </div>
       <div id="libstatus"></div>
@@ -318,6 +323,7 @@ async function loadCatalog() {
     const j = await r.json();
     catalogCache = j.catalog || {};
     grabStatus = j.grab || grabStatus;
+    analysisStatus = j.analysis || analysisStatus;
     renderGrabBar();
   } catch (e) {
     $("libstatus").textContent = "Serveur injoignable";
@@ -328,16 +334,34 @@ function catalogIcon(e, artist, name) {
   const c = grabStatus.current;
   if (grabStatus.running && c && c.artist === artist && c.title === name) return "🔴";
   if (e.grab && e.pub) return "⚠️";
+  if (e.grab && e.analyse && e.analyse.verdict !== "OK") return "🟠";
   if (e.grab) return "✅";
   return "⬜";
 }
 
 let grabStatus = { running: false, current: null, remaining: 0, error: null };
+let analysisStatus = { running: false, done: 0, total: 0, error: null };
+
+function analysisText(a) {
+  if (!a) return "non analysé";
+  const blanc = a.silencePct == null ? "" : ` · ${a.silencePct}% de blanc`;
+  return `moyen ${a.mean} dB · max ${a.max} dB${blanc} · ${a.verdict}`;
+}
+
+$("analyzebtn").onclick = async () => {
+  await fetch("/api/analyze", { method: "POST" });
+  await loadCatalog();
+  renderCatalog();
+};
 
 function renderGrabBar() {
   $("grabbar").hidden = libTab !== "catalog";
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
   $("grabbtn").classList.toggle("on", grabStatus.running);
+  $("analyzebtn").disabled = analysisStatus.running;
+  $("analyzebtn").textContent = analysisStatus.running
+    ? `🔎 Analyse… ${analysisStatus.done}/${analysisStatus.total}`
+    : "🔎 Analyser la qualité";
   const info = $("grabinfo");
   if (grabStatus.running && grabStatus.current) {
     const c = grabStatus.current;
@@ -351,7 +375,9 @@ function renderGrabBar() {
   }
 }
 
-function playRecording(file) {
+function playRecording(file, analyse) {
+  $("recinfo").hidden = false;
+  $("recinfo").textContent = "Analyse : " + analysisText(analyse);
   directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
   player.pause();
   const rp = $("recplayer");
@@ -368,6 +394,7 @@ function closeRecording() {
   rp.load();
   rp.hidden = true;
   $("recclose").hidden = true;
+  $("recinfo").hidden = true;
   directOn = true; // reprise du direct, au plus près du direct
   player.src = STREAM;
   player.load();
@@ -407,7 +434,9 @@ function renderCatalog() {
     const all = document.createElement("input");
     all.type = "checkbox";
     all.title = "Tout l'artiste";
-    all.checked = names.every((n) => titles[n].coche);
+    const free = names.filter((n) => !titles[n].grab);
+    all.checked = free.length > 0 && free.every((n) => titles[n].coche);
+    all.disabled = free.length === 0;
     all.onchange = () => postCatalog(`check-artist?artist=${encodeURIComponent(artist)}&value=${all.checked ? 1 : 0}`);
     const label = document.createElement("span");
     label.className = "name";
@@ -432,11 +461,13 @@ function renderCatalog() {
       if (e.fichier) {
         t.classList.add("rec");
         t.title = "Écouter l'enregistrement";
-        t.onclick = () => playRecording(e.fichier);
+        t.onclick = () => playRecording(e.fichier, e.analyse);
       }
       const st = document.createElement("span");
       st.className = "st";
       st.textContent = catalogIcon(e, artist, name);
+      if (e.grab && e.analyse && e.analyse.verdict !== "OK") st.classList.add("bad");
+      st.title = e.analyse ? analysisText(e.analyse) : "non analysé";
       row.append(box, t, st);
       li.append(row);
     });
