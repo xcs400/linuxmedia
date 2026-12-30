@@ -42,6 +42,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #libhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 #libstatus { color: var(--muted); font-size: .8rem; }
 #refreshlib { padding: 4px 10px; font-size: .95rem; }
+#libfilter { flex: 1 1 auto; min-width: 0; min-height: 34px; margin-right: 6px; font-size: .95rem; }
 #liblist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
 #liblist li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
 #liblist li:hover { background: #2a2a2a; }
@@ -129,7 +130,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   <aside>
     <div class="card">
       <div id="libhead">
-        <h2>📚 Bibliothèque</h2>
+        <input id="libfilter" type="search" placeholder="🔍 Filtrer…" autocomplete="off" aria-label="Filtrer la liste">
         <button id="refreshlib" title="Rafraîchir depuis Spotify">↻</button>
       </div>
       <div id="libtabs">
@@ -318,12 +319,27 @@ $("searchbox").addEventListener("keydown", (e) => {
 // ================================================================
 let library = { artists: [], playlists: [] };
 
+// Filtre texte de la liste de gauche (tous les onglets)
+let libFilter = "";
+const normTxt = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+const matchFilter = (...parts) => {
+  const q = normTxt(libFilter.trim());
+  return !q || parts.some((p) => normTxt(p).includes(q));
+};
+$("libfilter").oninput = () => {
+  libFilter = $("libfilter").value;
+  if (libTab === "catalog") renderCatalog();
+  else renderLibrary();
+};
+
 function renderLibrary() {
   renderGrabBar();
   if (libTab === "catalog") return renderCatalog();
   const ul = $("liblist");
   ul.replaceChildren();
-  const items = libTab === "artists" ? library.artists : library.playlists;
+  const items = (libTab === "artists" ? library.artists : library.playlists).filter((it) =>
+    matchFilter(it.name, it.subtitle)
+  );
   items.forEach((it) => {
     const li = document.createElement("li");
     if (it.img) {
@@ -772,7 +788,7 @@ function renderCatalog() {
   artists.forEach((artist) => {
     const titles = catalogCache[artist];
     const names = Object.keys(titles)
-      .filter((n) => keep(titles[n]) && inPl(artist, n))
+      .filter((n) => keep(titles[n]) && inPl(artist, n) && matchFilter(artist, n))
       .sort((a, b) => a.localeCompare(b, "fr"));
     shown += names.length;
     if (!names.length) return; // aucun titre à afficher pour cet artiste avec ce filtre
