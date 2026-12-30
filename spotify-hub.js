@@ -1781,16 +1781,32 @@ let timeMaster = null; // ws du client « maître » de la position : le dernier
 // qui a sélectionné un titre ou déplacé le curseur. Seule sa position est
 // diffusée ; les autres clients ne renvoient que leur état local (ignoré).
 
+// Une seule interface est audible à la fois : celle qui a fait la dernière action.
+// Les autres restent en lecture silencieuse (même position) : sinon chaque onglet ou
+// appareil ouvert joue sa propre copie du morceau, décalée dans le temps.
+let audioOwner = null;
+function sendAudible(ws) {
+  if (ws.readyState === 1) {
+    try { ws.send(JSON.stringify({ type: "audio", audible: ws === audioOwner })); } catch (e) { /* ignore */ }
+  }
+}
+function setAudioOwner(ws) {
+  if (audioOwner === ws) return;
+  audioOwner = ws;
+  for (const c of wsClients) sendAudible(c);
+}
+
 function broadcastRecState(excludeWs, event = "state") {
-  const payload = JSON.stringify({ type: "rec-state", event, ...recState });
   for (const client of wsClients) {
     if (client !== excludeWs && client.readyState === 1) {
-      try { client.send(payload); } catch (e) { /* ignore */ }
+      try { client.send(JSON.stringify({ type: "rec-state", event, ...recState })); } catch (e) { /* ignore */ }
     }
   }
 }
 
 function handleRecMessage(ws, msg) {
+  // Toute action (sauf la position envoyée en continu) rend cette interface audible
+  if (msg.type !== "time") setAudioOwner(ws);
   switch (msg.type) {
     case "track":
       timeMaster = ws; // celui qui choisit le titre pilote la position
@@ -1840,6 +1856,7 @@ const wss = new WebSocketServer({ server, path: "/ws" });
 wss.on("connection", (ws) => {
   wsClients.add(ws);
   ws.send(JSON.stringify({ type: "rec-state", event: "connect", ...recState }));
+  sendAudible(ws);
   console.log(`[ws] client connecté (${wsClients.size} au total)`);
   ws.on("message", (raw) => {
     try { handleRecMessage(ws, JSON.parse(raw.toString())); } catch (e) { /* ignore */ }
@@ -1847,6 +1864,12 @@ wss.on("connection", (ws) => {
   ws.on("close", (code) => {
     wsClients.delete(ws);
     if (timeMaster === ws) timeMaster = null;
+    if (audioOwner === ws) {
+      // l'interface audible s'est fermée : une autre prend le relais
+      const next = wsClients.values().next().value || null;
+      audioOwner = null;
+      if (next) setAudioOwner(next);
+    }
     console.log(`[ws] client déconnecté (code ${code}, ${wsClients.size} restant)`);
   });
   ws.on("error", () => { wsClients.delete(ws); if (timeMaster === ws) timeMaster = null; });
