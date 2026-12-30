@@ -440,9 +440,6 @@ function renderGrabBar() {
     parts.push(grabStatus.remaining
       ? `${grabStatus.remaining} titre(s) coché(s) à enregistrer`
       : "Coche des titres puis lance le grab");
-    if (grabStatus.unlinked) {
-      parts.push(`${grabStatus.unlinked} titre(s) sans lien ignoré(s) : affiche l'album ou la playlist où ils figurent pour les lier`);
-    }
     info.textContent = parts.join(" · ");
   }
 }
@@ -581,6 +578,9 @@ function renderCatalog() {
         t.classList.add("rec");
         t.title = "Écouter l'enregistrement";
         t.onclick = () => playRecording(artist, name);
+      } else {
+        t.title = "Mettre ce titre en tête de file";
+        t.onclick = () => postCatalog(`touch?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(name)}`);
       }
       const st = document.createElement("span");
       st.className = "st";

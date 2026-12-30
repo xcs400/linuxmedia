@@ -294,7 +294,7 @@ function pendingEntries() {
   for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr")))
     for (const title of Object.keys(catalog[artist]).sort((a, b) => a.localeCompare(b, "fr"))) {
       const entry = catalog[artist][title];
-      if (entry.coche && !entry.grab && entry.id) out.push({ artist, title, entry });
+      if (entry.coche && !entry.grab) out.push({ artist, title, entry });
     }
   return out;
 }
@@ -320,9 +320,29 @@ function chooseNext() {
 }
 
 // Enregistre un titre. Retourne "ok", "incomplet" ou lève une erreur.
+// Retrouve le lien d'un titre par la recherche Spotify (uniquement si le titre n'a pas de lien)
+async function resolveLink(page, artist, title) {
+  const q = encodeURIComponent(`${artist} ${title}`.replace(/\s+/g, " ").trim());
+  await page.goto(`https://open.spotify.com/search/${q}/tracks`, { waitUntil: "domcontentloaded" });
+  await sleep(3000);
+  return page.evaluate((t) => {
+    const norm = (str) =>
+      str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+    const want = norm(t);
+    const hit = Array.from(document.querySelectorAll('a[href*="/track/"]')).find((a) =>
+      norm(a.textContent || "").includes(want)
+    );
+    return hit ? hit.href : null;
+  }, title);
+}
+
 async function grabOne(artist, title, entry) {
-  if (!entry.id) throw new Error("lien du titre inconnu (affiche-le d'abord dans une playlist ou un album)");
   const page = await getSpotifyPage();
+  if (!entry.id) {
+    entry.id = await resolveLink(page, artist, title);
+    saveCatalog();
+    if (!entry.id) throw new Error("lien introuvable par la recherche Spotify (titre ignoré)");
+  }
   fs.mkdirSync(RECORD_DIR, { recursive: true });
   const base = `${safeName(artist)} - ${safeName(title)}`;
   const tmpFile = path.join(RECORD_DIR, `${base}.mp3`);
@@ -437,10 +457,7 @@ function grabStatus() {
   for (const artist of Object.keys(catalog))
     for (const title of Object.keys(catalog[artist])) {
       const e = catalog[artist][title];
-      if (e.coche && !e.grab) {
-        if (e.id) remaining++;
-        else unlinked++;
-      }
+      if (e.coche && !e.grab) remaining++;
     }
   const next = chooseNext();
   return {
@@ -1149,6 +1166,16 @@ const server = http.createServer(async (req, res) => {
     entry.coche = value;
     entry.cocheAt = value ? Date.now() : 0;
     saveCatalog();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/catalog/touch") {
+    const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
+    if (!entry) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Titre inconnu" }));
+    if (!entry.grab) {
+      entry.coche = true;
+      entry.cocheAt = Date.now(); // devient le prochain titre à grabber (flèche rouge)
+      saveCatalog();
+    }
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
   if (req.method === "POST" && url.pathname === "/api/catalog/check-artist") {
