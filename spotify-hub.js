@@ -299,14 +299,24 @@ function pendingEntries() {
   return out;
 }
 
-// Titre suivant : la dernière coche faite depuis le dernier choix a priorité ;
-// sinon, ordre de la liste (du haut vers le bas, avec retour en haut en fin de liste).
-function nextToGrab(since) {
+// Titre suivant (sans rien modifier) :
+//  - une coche faite depuis le dernier titre choisi passe en premier (la plus récente) ;
+//  - sinon, on continue la liste à partir du dernier titre choisi, vers le bas, avec retour en haut.
+// Le titre ainsi désigné est affiché d'une flèche rouge dans le Catalogue.
+function chooseNext() {
   const pending = pendingEntries();
   if (!pending.length) return null;
+  const since = grabState.lastPickAt || 0;
   const newer = pending.filter((p) => (p.entry.cocheAt || 0) > since);
   if (newer.length) return newer.reduce((a, b) => ((b.entry.cocheAt || 0) > (a.entry.cocheAt || 0) ? b : a));
-  return pending[0];
+  // Position de la liste (artiste, titre) : on prend le premier titre en attente après le dernier choisi
+  const all = [];
+  for (const artist of Object.keys(catalog).sort((a, b) => a.localeCompare(b, "fr")))
+    for (const title of Object.keys(catalog[artist]).sort((a, b) => a.localeCompare(b, "fr")))
+      all.push(`${artist}\u0000${title}`);
+  const lastIdx = grabState.lastPickKey ? all.indexOf(grabState.lastPickKey) : -1;
+  const after = pending.find((p) => all.indexOf(`${p.artist}\u0000${p.title}`) > lastIdx);
+  return after || pending[0];
 }
 
 // Enregistre un titre. Retourne "ok", "incomplet" ou lève une erreur.
@@ -388,11 +398,11 @@ async function grabOne(artist, title, entry) {
 }
 
 async function grabLoop() {
-  let since = 0;
   while (!grabState.stop) {
-    const next = nextToGrab(since);
+    const next = chooseNext();
     if (!next) break;
-    since = Date.now();
+    grabState.lastPickAt = Date.now();
+    grabState.lastPickKey = `${next.artist}\u0000${next.title}`;
     try {
       const result = await grabOne(next.artist, next.title, next.entry);
       if (result === "incomplet") break;
@@ -426,11 +436,13 @@ function grabStatus() {
   for (const artist of Object.keys(catalog))
     for (const title of Object.keys(catalog[artist]))
       if (catalog[artist][title].coche && !catalog[artist][title].grab) remaining++;
+  const next = chooseNext();
   return {
     running: grabState.running,
     current: grabState.current,
     remaining,
     error: grabState.error,
+    next: next ? { artist: next.artist, title: next.title } : null,
   };
 }
 

@@ -53,6 +53,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 .cat-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 22px; font-size: .9rem; }
 .cat-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-row .st { width: 1.4em; text-align: center; }
+.cat-row .nx { width: 1em; flex: none; color: #e22134; font-weight: 700; text-align: center; }
 #grabbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
@@ -493,6 +494,13 @@ function renderCatalog() {
       const e = titles[name];
       const row = document.createElement("div");
       row.className = "cat-row";
+      const nx = document.createElement("span");
+      nx.className = "nx";
+      const nxt = grabStatus.next;
+      if (nxt && nxt.artist === artist && nxt.title === name) {
+        nx.textContent = "➤";
+        nx.title = "Prochain titre à grabber";
+      }
       const box = document.createElement("input");
       box.type = "checkbox";
       box.checked = !!e.coche;
@@ -513,7 +521,7 @@ function renderCatalog() {
       st.textContent = catalogIcon(e, artist, name);
       if (e.grab && e.analyse && e.analyse.verdict !== "OK") st.classList.add("bad");
       st.title = e.analyse ? analysisText(e.analyse) : "non analysé";
-      row.append(box, t, st);
+      row.append(nx, box, t, st);
       li.append(row);
     });
     ul.append(li);
