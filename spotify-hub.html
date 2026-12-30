@@ -175,9 +175,6 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
           <span id="rectime" style="font-size:.75rem;color:var(--muted);margin-left:8px;white-space:nowrap;">--:-- / --:--</span>
         </div>
         <div id="recinfo" class="muted" hidden></div>
-        <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
-      <audio id="player" hidden></audio>
-      <div class="muted" style="font-size:.85rem;margin-top:6px">Flux audio permanent : le son arrive sur cet appareil avec quelques secondes de décalage. ▶ / ⏸ pilote Spotify à distance.</div>
       <div id="error"></div>
     </div>
 
@@ -190,50 +187,12 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 </div>
 
 <script>
-const STREAM = `http://${location.hostname}:__STREAM_PORT__/stream.mp3`;
 const $ = (id) => document.getElementById(id);
-const player = $("player");
 let state = { tracks: [] };
 let lastKey = "";
 let libTab = "artists";
 
 function showError(msg) { $("error").textContent = msg || ""; }
-
-// ================================================================
-// FLUX AUDIO TOUJOURS OUVERT
-// Le flux démarre automatiquement. Les navigateurs bloquent l'autoplay
-// sans interaction : on réessaie au premier clic/touche, puis toutes les
-// 5 s. Si le flux coupe (Icecast relancé côté serveur), on se reconnecte.
-// ================================================================
-player.src = STREAM;
-let directOn = true; // false pendant la lecture d'un enregistrement
-const tryPlay = () => { if (directOn) player.play().catch(() => {}); };
-tryPlay();
-["click", "keydown", "touchstart"].forEach((ev) =>
-  document.addEventListener(ev, tryPlay, { once: true, passive: true })
-);
-player.addEventListener("error", () => {
-  setTimeout(() => { player.load(); tryPlay(); }, 2000);
-});
-// Watchdog : si le flux ne progresse plus pendant ~8 s (icecast relancé,
-// réseau coupé…), on recharge le flux. Vérification toutes les 2 s.
-let lastT = -1;
-let lastProgress = Date.now();
-setInterval(() => {
-  const t = player.currentTime;
-  if (t > lastT) lastProgress = Date.now();
-  lastT = t;
-  if (player.paused) {
-    tryPlay();
-    lastProgress = Date.now();
-    return;
-  }
-  if (Date.now() - lastProgress > 8000) {
-    player.load();
-    tryPlay();
-    lastProgress = Date.now();
-  }
-}, 2000);
 
 async function act(path) {
   try {
@@ -270,7 +229,10 @@ $("memoonly").onchange = () => {
 let grabOnly = false;
 $("grabonly").onchange = () => {
   grabOnly = $("grabonly").checked;
+  lastKey = "";
   renderLibrary();
+  renderList();
+  render();
 };
 function grabbedArtistSet() {
   const set = new Set();
@@ -316,68 +278,83 @@ function playlistItems() {
   return memoOnly ? all.filter((it) => playlistsCache[playlistIdOf(it.href)]) : all;
 }
 
-// Mode « grabbés seulement » : la liste affiche les titres déjà grabbés, lus dans le mini-lecteur.
-// Aucune interaction avec Spotify (pas de navigation, pas de lecture Spotify).
-function grabbedTracksList() {
-  const out = [];
+// Mode « grabbés seulement » : à gauche on choisit un artiste ou une playlist ; la liste
+// principale montre ses titres grabbés, lus dans le mini-lecteur. Aucun appel à Spotify.
+let grabSel = null; // { kind: "artist" | "playlist", key, label }
+
+function selKeyFor(it) {
   if (libTab === "artists") {
-    const g = grabbedArtistSet();
-    for (const artist of Object.keys(catalogCache)) {
-      if (!g.has(normTxt(artist))) continue;
-      for (const title of Object.keys(catalogCache[artist])) {
-        const e = catalogCache[artist][title];
-        if (e.grab && e.fichier) out.push({ artist, title, sub: "" });
-      }
-    }
-    out.sort((a, b) => a.artist.localeCompare(b.artist, "fr") || a.title.localeCompare(b.title, "fr"));
-  } else {
-    // Playlists : titres grabbés des playlists mémorisées, chacun une seule fois
-    const seen = new Set();
-    for (const id of Object.keys(playlistsCache)) {
-      const pl = playlistsCache[id];
-      for (const t of pl.tracks) {
-        const k = trackKey(t.artist, t.title);
-        const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
-        if (e && e.grab && e.fichier && !seen.has(k)) {
-          seen.add(k);
-          out.push({ artist: t.artist, title: t.title, sub: pl.name });
-        }
-      }
-    }
+    const k = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
+    return k || it.name;
   }
-  return out.filter((t) => matchFilter(t.title, t.artist, t.sub));
+  return playlistIdOf(it.href);
+}
+function isGrabSel(it) {
+  return !!grabSel && grabSel.kind === (libTab === "artists" ? "artist" : "playlist") && grabSel.key === selKeyFor(it);
+}
+function selectGrab(it) {
+  grabSel = { kind: libTab === "artists" ? "artist" : "playlist", key: selKeyFor(it), label: it.name };
+  lastKey = "";
+  renderLibrary();
+  renderList();
 }
 
-function renderGrabbedList() {
-  const ul = $("liblist");
+// Titres grabbés de la sélection (dans l'ordre de l'artiste ou de la playlist)
+function grabTracksOf(sel) {
+  const out = [];
+  if (!sel) return out;
+  if (sel.kind === "artist") {
+    const titles = catalogCache[sel.key] || {};
+    Object.keys(titles)
+      .sort((a, b) => a.localeCompare(b, "fr"))
+      .forEach((title) => {
+        const e = titles[title];
+        if (e.grab && e.fichier) out.push({ artist: sel.key, title });
+      });
+  } else {
+    const pl = playlistsCache[sel.key];
+    if (pl) {
+      pl.tracks.forEach((t) => {
+        const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
+        if (e && e.grab && e.fichier) out.push({ artist: t.artist, title: t.title });
+      });
+    }
+  }
+  return out;
+}
+
+function renderMp3List() {
+  const q = $("filter").value.trim().toLowerCase();
+  const playingKey = recCurrent ? recCurrent.artist + "\u0000" + recCurrent.title : "";
+  const key = "mp3|" + JSON.stringify(grabSel) + "|" + q + "|" + playingKey + "|" + catVer + "|" + plVer;
+  if (key === lastKey) return;
+  lastKey = key;
+  const ul = $("list");
   ul.replaceChildren();
-  const tracks = grabbedTracksList();
+  if (!grabSel) {
+    $("listinfo").textContent = "Choisis un artiste ou une playlist à gauche : ses titres grabbés s'affichent ici.";
+    return;
+  }
+  const tracks = grabTracksOf(grabSel).filter((t) => !q || (t.title + " " + t.artist).toLowerCase().includes(q));
   tracks.forEach((t) => {
     const li = document.createElement("li");
-    const ph = document.createElement("div");
-    ph.className = "ph";
-    ph.textContent = "🎵";
-    const meta = document.createElement("div");
-    meta.className = "meta";
+    const isPlaying = !!recCurrent && recCurrent.artist === t.artist && recCurrent.title === t.title;
+    if (isPlaying) li.classList.add("current");
     const name = document.createElement("span");
-    name.className = "name";
-    const playing = recCurrent && recCurrent.artist === t.artist && recCurrent.title === t.title;
-    name.textContent = (playing ? "▶ " : "") + t.title;
-    const sub = document.createElement("span");
-    sub.className = "sub";
-    sub.textContent = t.sub ? `${t.artist} · ${t.sub}` : t.artist;
-    meta.append(name, sub);
-    li.append(ph, meta);
+    name.textContent = (isPlaying ? "▶ " : "") + t.title;
+    const artist = document.createElement("span");
+    artist.className = "muted";
+    artist.textContent = t.artist;
+    li.append(name, artist);
     li.onclick = () => playRecording(t.artist, t.title);
     ul.append(li);
   });
-  $("libstatus").textContent = `${tracks.length} titre(s) grabbé(s) — lecture dans le mini-lecteur`;
+  $("listinfo").textContent = `${grabSel.label} : ${tracks.length} titre(s) grabbé(s) — lecture dans le mini-lecteur`;
 }
 
 function renderLibrary() {
   renderGrabBar();
   if (libTab === "catalog") return renderCatalog();
-  if (grabOnly) return renderGrabbedList();
   const ul = $("liblist");
   ul.replaceChildren();
   let items = libTab === "artists" ? library.artists : playlistItems();
@@ -415,7 +392,12 @@ function renderLibrary() {
       meta.append(sub);
     }
     li.append(meta);
-    li.onclick = () => act(`goto?href=${encodeURIComponent(it.href)}`);
+    if (grabOnly) {
+      li.classList.toggle("sel", isGrabSel(it));
+      li.onclick = () => selectGrab(it);
+    } else {
+      li.onclick = () => act(`goto?href=${encodeURIComponent(it.href)}`);
+    }
     ul.append(li);
   });
   $("libstatus").textContent =
@@ -741,11 +723,8 @@ function playRecording(artist, title) {
   const e = catalogCache[artist] && catalogCache[artist][title];
   if (!e || !e.fichier) return;
   recCurrent = { artist, title };
-  directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
-  player.pause();
   const rp = $("recplayer");
   rp.hidden = false;
-  $("recclose").hidden = false;
   $("recnav").hidden = false;
   renderRecInfo(artist, title);
   // aucun tag, ou recherche précédente sans résultat : (re)lance la recherche MusicBrainz
@@ -755,7 +734,7 @@ function playRecording(artist, title) {
   if (!recWsApplying) {
     recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
   }
-  renderCatalog();
+  refreshUI();
 }
 
 // Enchaîne sur le grabbé suivant dans la liste ; s'arrête à la fin de la liste
@@ -767,7 +746,7 @@ function playNextRecording() {
   if (nxt) playRecording(nxt.artist, nxt.title);
   else {
     recCurrent = null;
-    renderCatalog();
+    refreshUI();
   }
 }
 $("recplayer").addEventListener("ended", playNextRecording);
@@ -783,26 +762,11 @@ function playPrevRecording() {
 $("recprev").onclick = () => playPrevRecording();
 $("recnext").onclick = () => playNextRecording();
 
-function closeRecording() {
-  recCurrent = null;
-  const rp = $("recplayer");
-  rp.pause();
-  rp.removeAttribute("src");
-  rp.load();
-  rp.hidden = true;
-  $("recclose").hidden = true;
-  $("recnav").hidden = true;
-  $("recinfo").hidden = true;
-  $("reccover").hidden = true;
-  $("recvolume-val").textContent = "--%";
-  $("rectime").textContent = "--:-- / --:--";
-  directOn = true; // reprise du direct, au plus près du direct
-  player.src = STREAM;
-  player.load();
-  tryPlay();
-  recWsSend("pause");
+// Redessine ce qui dépend du mini-lecteur (catalogue ou liste de gauche + liste principale)
+function refreshUI() {
+  renderLibrary();
+  renderList();
 }
-$("recclose").onclick = closeRecording;
 
 // ================================================================
 // Événements du lecteur catalogue → diffusion WebSocket aux autres UI
@@ -986,13 +950,14 @@ function render() {
   // Le titre affiché est celui du mini-lecteur (enregistrement) s'il joue, sinon Spotify
   $("title").textContent = recCurrent
     ? recCurrent.title
-    : (state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture"));
-  $("artist").textContent = recCurrent ? recCurrent.artist : (state.artist || "");
-  showError(state.error || ""); // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
+    : (grabOnly ? "Rien en lecture" : (state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture")));
+  $("artist").textContent = recCurrent ? recCurrent.artist : (grabOnly ? "" : (state.artist || ""));
+  showError(grabOnly ? "" : (state.error || "")); // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
 }
 
 function renderList() {
+  if (grabOnly) return renderMp3List();
   const q = $("filter").value.trim().toLowerCase();
   const key = JSON.stringify(state.tracks) + "|" + q + "|" + state.title;
   if (key === lastKey) return;
