@@ -208,6 +208,14 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 const STREAM = `http://${location.hostname}:__STREAM_PORT__/stream.mp3`;
 const $ = (id) => document.getElementById(id);
 const player = $("player");
+// Le flux direct (Icecast) ne doit jamais jouer pendant un enregistrement :
+// pause() seul ne coupe pas toujours la connexion, on la coupe complètement.
+function stopLive() {
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+}
+player.addEventListener("play", () => { if (!directOn) stopLive(); });
 let state = { tracks: [] };
 let lastKey = "";
 let libTab = "artists";
@@ -733,7 +741,7 @@ function playRecording(artist, title) {
   if (!e || !e.fichier) return;
   recCurrent = { artist, title };
   directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
-  player.pause();
+  stopLive();
   const rp = $("recplayer");
   rp.hidden = false;
   $("recclose").hidden = false;
@@ -802,7 +810,11 @@ $("recclose").onclick = closeRecording;
 // recWsApplying bloque le renvoi quand on applique un msg distant (anti-boucle)
 // ================================================================
 const rp = $("recplayer");
-rp.addEventListener("play", () => { if (!recWsApplying) recWsSend("play"); });
+rp.addEventListener("play", () => {
+  directOn = false;
+  stopLive();
+  if (!recWsApplying) recWsSend("play");
+});
 rp.addEventListener("pause", () => { if (!recWsApplying) recWsSend("pause"); });
 rp.addEventListener("volumechange", () => {
   const v = rp.volume;
