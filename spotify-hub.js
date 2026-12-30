@@ -25,9 +25,13 @@ const DEBUG_PORT = process.env.DEBUG_PORT || "9222";
 const HUB_PORT = Number(process.env.HUB_PORT || 8091);
 const ICECAST_PORT = process.env.ICECAST_PORT || "8090";
 const SPOTIFY = "https://open.spotify.com/";
-const HTML = fs
-  .readFileSync(path.join(__dirname, "spotify-hub.html"), "utf8")
-  .replace("__STREAM_PORT__", ICECAST_PORT);
+// La page est relue à chaque chargement : une modification de spotify-hub.html
+// s'applique au simple rechargement du navigateur, sans relancer le serveur.
+function loadHtml() {
+  return fs
+    .readFileSync(path.join(__dirname, "spotify-hub.html"), "utf8")
+    .replace("__STREAM_PORT__", ICECAST_PORT);
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -1034,7 +1038,7 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, "image/svg+xml", svg);
   }
   if (req.method === "GET" && (url.pathname === "/" || url.pathname === "/index.html")) {
-    return send(res, 200, "text/html; charset=utf-8", HTML);
+    return send(res, 200, "text/html; charset=utf-8", loadHtml());
   }
   if (req.method === "GET" && url.pathname === "/api/state") {
     return send(res, 200, "application/json", JSON.stringify(state));
