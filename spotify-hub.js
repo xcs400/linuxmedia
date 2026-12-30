@@ -82,6 +82,34 @@ function readNowPlaying(page) {
   });
 }
 
+// Infos d'une page playlist. Discriminant : [data-testid="playlist-page"] (absent sur un artiste/album).
+function readPlaylistInfo(page) {
+  return page
+    .evaluate(() => {
+      const root = document.querySelector('[data-testid="playlist-page"]');
+      if (!root) return null;
+      const header = root.querySelector('[data-testid="entity-header"]') || root;
+      const spans = Array.from(header.querySelectorAll("span"));
+      const textOf = (re) => {
+        const el = spans.find((x) => re.test(x.textContent));
+        return el ? el.textContent.trim() : null;
+      };
+      const desc = Array.from(header.children).find(
+        (c) => c.tagName === "DIV" && c.textContent.trim().length > 20
+      );
+      return {
+        type: textOf(/^\s*public playlist|^\s*private playlist|^\s*playlist\s*$/i),
+        name: header.querySelector('[data-testid="entityTitle"] h1')?.textContent.trim() || null,
+        description: desc ? desc.textContent.trim() : null,
+        creator: header.querySelector('[data-testid="creator-link"]')?.textContent.trim() || null,
+        nbTitres: textOf(/\d+ songs?/),
+        duree: textOf(/\d+ min \d+ sec/),
+        cover: root.querySelector('[data-testid="playlist-image"] img')?.src || null,
+      };
+    })
+    .catch(() => null);
+}
+
 // Nom de la page ouverte (en-tête d'une playlist), null si introuvable
 function readPageTitle(page) {
   return page
@@ -283,17 +311,27 @@ function playlistIdentity(url) {
   return { id: m[1], href: `https://open.spotify.com/playlist/${m[1]}` };
 }
 
-// Ajoute à la playlist les titres affichés à l'écran (union : un titre n'est jamais retiré)
-function observePlaylist(pageUrl, pageName, tracks, fallbackArtist) {
+// Enregistre la playlist (métadonnées + titres affichés, en union : un titre n'est jamais retiré)
+function observePlaylist(pageUrl, info, tracks, fallbackArtist) {
   const pl = playlistIdentity(pageUrl);
-  if (!pl || !pageName || !tracks || !tracks.length) return;
+  if (!pl || !info || !info.name) return;
   const entry =
     playlists[pl.id] ||
-    (playlists[pl.id] = { id: pl.id, href: pl.href, name: pageName, updated: null, tracks: [] });
-  let changed = entry.name !== pageName;
-  entry.name = pageName;
+    (playlists[pl.id] = { id: pl.id, href: pl.href, name: info.name, updated: null, tracks: [] });
+  const metaOf = (e) => JSON.stringify([e.name, e.creator, e.description, e.cover, e.total, e.duree]);
+  const before = metaOf(entry);
+  Object.assign(entry, {
+    name: info.name,
+    // une valeur non lue (page encore en chargement) ne remplace pas la précédente
+    creator: info.creator || entry.creator || null,
+    description: info.description || entry.description || null,
+    cover: info.cover || entry.cover || null,
+    total: info.nbTitres || entry.total || null,
+    duree: info.duree || entry.duree || null,
+  });
+  let changed = metaOf(entry) !== before;
   const seen = new Set(entry.tracks.map((t) => blKey(t.artist, t.title)));
-  for (const t of tracks) {
+  for (const t of tracks || []) {
     const artist = t.artist || fallbackArtist || "Inconnu";
     const title = cleanTitle(t.title, artist);
     if (!title || isAdvertisement(title, artist)) continue;
@@ -306,10 +344,9 @@ function observePlaylist(pageUrl, pageName, tracks, fallbackArtist) {
   if (changed) {
     entry.updated = new Date().toISOString();
     savePlaylists();
-    console.log(`[playlists] ${pageName} : ${entry.tracks.length} titre(s)`);
+    console.log(`[playlists] ${info.name} : ${entry.tracks.length} titre(s)`);
   }
 }
-
 
 // ================================================================
 // GRAB : enregistrement des titres cochés dans le catalogue.
@@ -959,7 +996,9 @@ async function refresh() {
     try {
       const pageUrl = page.url();
       if (playlistIdentity(pageUrl)) {
-        observePlaylist(pageUrl, await readPageTitle(page), tracks, np.artist);
+        const info = (await readPlaylistInfo(page)) || {};
+        if (!info.name) info.name = await readPageTitle(page);
+        observePlaylist(pageUrl, info, tracks, np.artist);
       }
     } catch (e) {
       console.error("[playlists]", e.message);

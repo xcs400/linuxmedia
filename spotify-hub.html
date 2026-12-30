@@ -332,12 +332,27 @@ $("libfilter").oninput = () => {
   else renderLibrary();
 };
 
+// Playlists : celles du panneau Spotify + celles mémorisées (playlists.json) absentes du panneau
+function playlistItems() {
+  const known = new Set(library.playlists.map((it) => playlistIdOf(it.href)));
+  const extra = Object.values(playlistsCache)
+    .filter((p) => !known.has(p.id))
+    .map((p) => ({
+      type: "playlist",
+      name: p.name,
+      subtitle: p.creator || "",
+      href: p.href,
+      img: p.cover || null,
+    }));
+  return [...library.playlists, ...extra];
+}
+
 function renderLibrary() {
   renderGrabBar();
   if (libTab === "catalog") return renderCatalog();
   const ul = $("liblist");
   ul.replaceChildren();
-  const items = (libTab === "artists" ? library.artists : library.playlists).filter((it) =>
+  const items = (libTab === "artists" ? library.artists : playlistItems()).filter((it) =>
     matchFilter(it.name, it.subtitle)
   );
   items.forEach((it) => {
