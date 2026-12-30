@@ -538,6 +538,8 @@ function setLibTab(name) {
   ["artists", "playlists", "catalog"].forEach((n) =>
     $("tab-" + n).classList.toggle("active", n === name)
   );
+  // ↻ recharge la liste depuis Spotify : utile pour Artistes / Playlists seulement
+  $("refreshlib").hidden = name === "catalog";
   if (name === "catalog") loadCatalog().then(renderCatalog);
   else renderLibrary();
 }
