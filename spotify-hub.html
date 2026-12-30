@@ -141,6 +141,10 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button id="analyzebtn">🔎 Analyser la qualité</button>
         <span id="grabinfo" class="muted"></span>
         <img id="reccover" alt="Pochette" hidden>
+        <div id="recnav" hidden style="display:flex;gap:8px;justify-content:center;margin-top:6px;">
+          <button id="recprev" title="Morceau précédent">⏮</button>
+          <button id="recnext" title="Morceau suivant">⏭</button>
+        </div>
         <audio id="recplayer" controls hidden></audio>
         <div id="recvolume-box" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
           <span style="font-size:.75rem;color:var(--muted);white-space:nowrap;">🔊</span>
@@ -592,6 +596,7 @@ function playRecording(artist, title) {
   const rp = $("recplayer");
   rp.hidden = false;
   $("recclose").hidden = false;
+  $("recnav").hidden = false;
   renderRecInfo(artist, title);
   // aucun tag, ou recherche précédente sans résultat : (re)lance la recherche MusicBrainz
   if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
@@ -617,6 +622,17 @@ function playNextRecording() {
 }
 $("recplayer").addEventListener("ended", playNextRecording);
 
+// Revient au grabbé précédent dans la liste
+function playPrevRecording() {
+  if (!recCurrent) return;
+  const q = grabbedQueue();
+  const idx = q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title);
+  const prv = idx > 0 ? q[idx - 1] : null;
+  if (prv) playRecording(prv.artist, prv.title);
+}
+$("recprev").onclick = () => playPrevRecording();
+$("recnext").onclick = () => playNextRecording();
+
 function closeRecording() {
   recCurrent = null;
   const rp = $("recplayer");
@@ -625,6 +641,7 @@ function closeRecording() {
   rp.load();
   rp.hidden = true;
   $("recclose").hidden = true;
+  $("recnav").hidden = true;
   $("recinfo").hidden = true;
   $("reccover").hidden = true;
   $("recvolume-val").textContent = "--%";
