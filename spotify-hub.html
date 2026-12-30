@@ -68,6 +68,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #recinfo { width: 100%; font-size: .85rem; white-space: pre-line; }
 #reccover { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; display: block; }
 #analyzebtn { font-size: .9rem; }
+#catplaylist { flex: 1 1 100%; min-height: 34px; max-width: 100%; margin: 4px 0; font-size: .9rem; }
 .cat-row .st.bad { color: #ff9f1c; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
 .cat-row .trash { color: #e22134; cursor: pointer; flex: none; font-size: 1.1rem; padding-right: 4px; user-select: none; }
@@ -159,6 +160,9 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button data-f="all" class="active">Tous</button>
         <button data-f="grabbed">Grabbés</button>
         <button data-f="free">Non grabbés</button>
+        <select id="catplaylist" title="Filtrer par playlist">
+          <option value="">Tous les artistes</option>
+        </select>
       </div>
       <div id="libstatus"></div>
       <ul id="liblist"></ul>
@@ -340,10 +344,16 @@ function renderLibrary() {
     name.className = "name";
     name.textContent = it.name;
     meta.append(name);
-    if (it.subtitle) {
+    // Playlist : nombre de titres mémorisés (playlists.json), pas le sous-titre Spotify
+    const pid = libTab === "playlists" ? playlistIdOf(it.href) : null;
+    const memo = pid && playlistsCache[pid] ? playlistsCache[pid].tracks.length : null;
+    const subText = memo !== null
+      ? `${memo} titre(s) mémorisé(s)` + (it.subtitle ? ` · ${it.subtitle}` : "")
+      : it.subtitle;
+    if (subText) {
       const sub = document.createElement("span");
       sub.className = "sub";
-      sub.textContent = it.subtitle;
+      sub.textContent = subText;
       meta.append(sub);
     }
     li.append(meta);
@@ -388,9 +398,49 @@ async function refreshLibrary() {
 // ---------- Catalogue ----------
 let catalogCache = {};
 
+// Playlists mémorisées (playlists.json) : id → { id, name, tracks: [{artist, title}] }
+let playlistsCache = {};
+let catPlaylist = ""; // id de la playlist filtrée ; "" = tous les artistes
+
+const playlistIdOf = (href) => (/playlist\/([A-Za-z0-9]+)/.exec(href || "") || [])[1] || null;
+const trackKey = (artist, title) => `${artist}\u0000${title}`;
+
+async function loadPlaylists() {
+  try {
+    const r = await fetch("/api/playlists", { cache: "no-store" });
+    const j = await r.json();
+    playlistsCache = {};
+    (j.playlists || []).forEach((p) => (playlistsCache[p.id] = p));
+  } catch (e) { /* le serveur répondra au prochain appel */ }
+  renderPlaylistSelect();
+  if (libTab === "playlists") renderLibrary();
+}
+
+// Liste déroulante du Catalogue : « Tous les artistes » + une entrée par playlist mémorisée
+function renderPlaylistSelect() {
+  const sel = $("catplaylist");
+  const ids = Object.keys(playlistsCache).sort((a, b) =>
+    playlistsCache[a].name.localeCompare(playlistsCache[b].name, "fr")
+  );
+  if (catPlaylist && !playlistsCache[catPlaylist]) catPlaylist = ""; // playlist disparue
+  sel.replaceChildren();
+  const all = new Option("Tous les artistes", "");
+  sel.append(all);
+  ids.forEach((id) => {
+    const p = playlistsCache[id];
+    sel.append(new Option(`${p.name} (${p.tracks.length})`, id));
+  });
+  sel.value = catPlaylist;
+}
+
+$("catplaylist").onchange = () => {
+  catPlaylist = $("catplaylist").value;
+  renderCatalog();
+};
+
 async function loadCatalog() {
   try {
-    const r = await fetch("/api/catalog", { cache: "no-store" });
+    const [r] = await Promise.all([fetch("/api/catalog", { cache: "no-store" }), loadPlaylists()]);
     const j = await r.json();
     catalogCache = j.catalog || {};
     grabStatus = j.grab || grabStatus;
@@ -712,12 +762,19 @@ function renderCatalog() {
     : "Catalogue vide : les titres joués apparaîtront ici.";
 
   const keep = (e) => catFilter === "all" || (catFilter === "grabbed" ? !!e.grab : !e.grab);
+  // Filtre playlist : ne garde que les titres mémorisés dans la playlist choisie
+  const plSet = catPlaylist && playlistsCache[catPlaylist]
+    ? new Set(playlistsCache[catPlaylist].tracks.map((t) => trackKey(t.artist, t.title)))
+    : null;
+  const inPl = (artist, n) => !plSet || plSet.has(trackKey(artist, n));
+  let shown = 0;
 
   artists.forEach((artist) => {
     const titles = catalogCache[artist];
     const names = Object.keys(titles)
-      .filter((n) => keep(titles[n]))
+      .filter((n) => keep(titles[n]) && inPl(artist, n))
       .sort((a, b) => a.localeCompare(b, "fr"));
+    shown += names.length;
     if (!names.length) return; // aucun titre à afficher pour cet artiste avec ce filtre
     const li = document.createElement("li");
     li.className = "cat-artist";
@@ -798,6 +855,10 @@ function renderCatalog() {
     });
     ul.append(li);
   });
+  if (plSet) {
+    const p = playlistsCache[catPlaylist];
+    $("libstatus").textContent = `Playlist « ${p.name} » : ${shown} titre(s) affiché(s) sur ${p.tracks.length} mémorisé(s)`;
+  }
 }
 
 setInterval(() => {
@@ -813,6 +874,7 @@ function setLibTab(name) {
   // ↻ recharge la liste depuis Spotify : utile pour Artistes / Playlists seulement
   $("refreshlib").hidden = name === "catalog";
   if (name === "catalog") loadCatalog().then(renderCatalog);
+  else if (name === "playlists") loadPlaylists().then(renderLibrary);
   else renderLibrary();
 }
 $("tab-artists").onclick = () => setLibTab("artists");
@@ -873,6 +935,7 @@ async function poll() {
 setInterval(poll, 1500);
 poll();
 loadLibrary();
+loadPlaylists();
 </script>
 </body>
 </html>

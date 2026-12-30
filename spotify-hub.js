@@ -82,6 +82,16 @@ function readNowPlaying(page) {
   });
 }
 
+// Nom de la page ouverte (en-tête d'une playlist), null si introuvable
+function readPageTitle(page) {
+  return page
+    .evaluate(() => {
+      const el = document.querySelector('[data-testid="entityTitle"]') || document.querySelector("h1");
+      return el ? el.textContent.trim() : null;
+    })
+    .catch(() => null);
+}
+
 function readTracklist(page) {
   return page.evaluate(() =>
     Array.from(document.querySelectorAll('[data-testid="tracklist-row"]'))
@@ -243,6 +253,61 @@ function clearRecording(entry) {
 function catalogEntry(artist, title) {
   if (!Object.hasOwn(catalog, artist) || !Object.hasOwn(catalog[artist], title)) return null;
   return catalog[artist][title];
+}
+
+// ================================================================
+// PLAYLISTS : pour chaque playlist ouverte dans Spotify, on mémorise les titres
+// qu'elle contient. Fichier séparé (playlists.json, même dossier que le catalogue) :
+//   { "<id Spotify>": { id, href, name, updated, tracks: [{ artist, title }] } }
+// Les titres restent aussi dans catalog.json : la playlist ne sert qu'à les regrouper.
+// ================================================================
+const PLAYLISTS_FILE = process.env.PLAYLISTS_FILE || path.join(CATALOG_DIR, "playlists.json");
+let playlists = {};
+try {
+  const d = JSON.parse(fs.readFileSync(PLAYLISTS_FILE, "utf8"));
+  if (d && typeof d === "object" && !Array.isArray(d)) playlists = d;
+} catch {
+  playlists = {};
+}
+function savePlaylists() {
+  fs.mkdirSync(path.dirname(PLAYLISTS_FILE), { recursive: true });
+  const tmp = PLAYLISTS_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(playlists, null, 2));
+  fs.renameSync(tmp, PLAYLISTS_FILE);
+}
+
+// « https://open.spotify.com/playlist/ABC?si=… » → { id, href } ; sinon null
+function playlistIdentity(url) {
+  const m = /open\.spotify\.com\/playlist\/([A-Za-z0-9]+)/.exec(url || "");
+  if (!m) return null;
+  return { id: m[1], href: `https://open.spotify.com/playlist/${m[1]}` };
+}
+
+// Ajoute à la playlist les titres affichés à l'écran (union : un titre n'est jamais retiré)
+function observePlaylist(pageUrl, pageName, tracks, fallbackArtist) {
+  const pl = playlistIdentity(pageUrl);
+  if (!pl || !pageName || !tracks || !tracks.length) return;
+  const entry =
+    playlists[pl.id] ||
+    (playlists[pl.id] = { id: pl.id, href: pl.href, name: pageName, updated: null, tracks: [] });
+  let changed = entry.name !== pageName;
+  entry.name = pageName;
+  const seen = new Set(entry.tracks.map((t) => blKey(t.artist, t.title)));
+  for (const t of tracks) {
+    const artist = t.artist || fallbackArtist || "Inconnu";
+    const title = cleanTitle(t.title, artist);
+    if (!title || isAdvertisement(title, artist)) continue;
+    const k = blKey(artist, title);
+    if (seen.has(k)) continue;
+    seen.add(k);
+    entry.tracks.push({ artist, title });
+    changed = true;
+  }
+  if (changed) {
+    entry.updated = new Date().toISOString();
+    savePlaylists();
+    console.log(`[playlists] ${pageName} : ${entry.tracks.length} titre(s)`);
+  }
 }
 
 
@@ -890,6 +955,15 @@ async function refresh() {
     } catch (e) {
       console.error("[catalogue]", e.message);
     }
+    // Playlist ouverte : on mémorise ses titres dans playlists.json
+    try {
+      const pageUrl = page.url();
+      if (playlistIdentity(pageUrl)) {
+        observePlaylist(pageUrl, await readPageTitle(page), tracks, np.artist);
+      }
+    } catch (e) {
+      console.error("[playlists]", e.message);
+    }
     state = { ...np, tracks, error: null, updated: new Date().toISOString() };
   } catch (e) {
     state = { ...state, error: e.message };
@@ -1436,6 +1510,9 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     }
+  }
+  if (req.method === "GET" && url.pathname === "/api/playlists") {
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, playlists: Object.values(playlists) }));
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
     if (syncRecordings()) saveCatalog();
