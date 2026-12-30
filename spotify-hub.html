@@ -66,6 +66,8 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #analyzebtn { font-size: .9rem; }
 .cat-row .st.bad { color: #ff9f1c; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
+.cat-row .trash { color: #e22134; cursor: pointer; flex: none; font-size: 1.1rem; padding-right: 4px; user-select: none; }
+.cat-row .trash:hover { color: #ff5b5f; transform: scale(1.25); }
 #liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
 #liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
 #liblist .meta { min-width: 0; }
@@ -624,7 +626,26 @@ function renderCatalog() {
       st.textContent = catalogIcon(e, artist, name);
       if (e.grab && e.analyse && e.analyse.verdict !== "OK") st.classList.add("bad");
       st.title = e.analyse ? analysisText(e.analyse) : "non analysé";
-      row.append(nx, box, t, st);
+      const trash = document.createElement("span");
+      trash.className = "trash";
+      trash.textContent = "🗑";
+      trash.title = "Supprimer définitivement";
+      trash.onclick = (ev) => {
+        ev.stopPropagation();
+        const enregistre = !!(e.fichier || e.grab);
+        const msg = enregistre
+          ? `Supprimer définitivement « ${name} » de ${artist} ?\nLe fichier MP3 sera aussi supprimé et l'entrée ne reparaîtra plus dans le catalogue.`
+          : `Supprimer définitivement « ${name} » de ${artist} ?\nCe titre n'a jamais été enregistré et ne reparaîtra plus dans le catalogue.`;
+        if (!confirm(msg)) return;
+        fetch(`/api/catalog/delete?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(name)}`, { method: "POST" })
+          .then(async (r) => {
+            const j = await r.json().catch(() => ({}));
+            if (!r.ok || !j.ok) { showError(j.error || "Suppression impossible"); return; }
+            loadCatalog().then(renderCatalog);
+          })
+          .catch(() => showError("Serveur injoignable"));
+      };
+      row.append(nx, trash, box, t, st);
       li.append(row);
     });
     ul.append(li);

@@ -138,6 +138,20 @@ try {
 } catch {
   catalog = {};
 }
+// Blacklist : titres retirés définitivement via l'icône poubelle (ne reviennent jamais dans le catalogue)
+const BLACKLIST_FILE = path.join(CATALOG_DIR, "blacklist.json");
+let blacklist = new Set();
+try {
+  const d = JSON.parse(fs.readFileSync(BLACKLIST_FILE, "utf8"));
+  if (Array.isArray(d)) d.forEach((k) => blacklist.add(k));
+} catch { blacklist = new Set(); }
+function saveBlacklist() {
+  fs.mkdirSync(path.dirname(BLACKLIST_FILE), { recursive: true });
+  const tmp = BLACKLIST_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify([...blacklist]));
+  fs.renameSync(tmp, BLACKLIST_FILE);
+}
+function blKey(artist, title) { return `${artist}\u0000${title}`; }
 
 function saveCatalog() {
   fs.mkdirSync(path.dirname(CATALOG_FILE), { recursive: true });
@@ -188,6 +202,7 @@ function normalizeCatalog() {
 function addToCatalog(artist, title, href) {
   title = cleanTitle(title, artist);
   if (!artist || !title || isAdvertisement(title, artist)) return false;
+  if (blacklist.has(blKey(artist, title))) return false;
   const byArtist = Object.hasOwn(catalog, artist) ? catalog[artist] : (catalog[artist] = {});
   if (Object.hasOwn(byArtist, title)) {
     if (!byArtist[title].id && href) {
@@ -1422,7 +1437,6 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
-    if (await runChecks()) saveCatalog();
     if (syncRecordings()) saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus(), analysis: analyzeState }));
   }
@@ -1550,6 +1564,26 @@ const server = http.createServer(async (req, res) => {
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
+  if (req.method === "POST" && url.pathname === "/api/catalog/delete") {
+    const artist = url.searchParams.get("artist");
+    const title = url.searchParams.get("title");
+    const entry = catalogEntry(artist, title);
+    if (!entry) {
+      return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Titre inconnu" }));
+    }
+    if (entry.fichier) {
+      const file = path.join(RECORD_DIR, path.basename(entry.fichier));
+      if (fs.existsSync(file)) fs.unlinkSync(file);
+      const cover = path.join(COVERS_DIR, `${entry.fichier}.jpg`);
+      if (fs.existsSync(cover)) fs.unlinkSync(cover);
+    }
+    delete catalog[artist][title];
+    if (Object.keys(catalog[artist]).length === 0) delete catalog[artist];
+    saveCatalog();
+    blacklist.add(blKey(artist, title));
+    saveBlacklist();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true }));
+  }
   if (req.method === "POST" && url.pathname.startsWith("/api/")) {
     try {
       const name = url.pathname.slice(5);
@@ -1575,9 +1609,6 @@ refreshLibrary().catch((e) =>
 
 if (normalizeCatalog()) saveCatalog();
 if (syncRecordings()) saveCatalog();
-runChecks().then((changed) => {
-  if (changed) saveCatalog();
-});
 saveCatalog();
 console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
