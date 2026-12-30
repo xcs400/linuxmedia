@@ -1644,18 +1644,22 @@ function handleRecMessage(ws, msg) {
       recState.volume = msg.volume != null ? Number(msg.volume) : recState.volume;
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : 0;
+      console.log(`[ws] titre : ${recState.artist} - ${recState.title} (volume ${(recState.volume * 100).toFixed(0)}%) → ${wsClients.size - 1} client(s)`);
       broadcastRecState(ws);
       break;
     case "play":
       recState.playing = true;
+      console.log(`[ws] lecture (→ ${wsClients.size - 1} client(s))`);
       broadcastRecState(ws);
       break;
     case "pause":
       recState.playing = false;
+      console.log(`[ws] pause (→ ${wsClients.size - 1} client(s))`);
       broadcastRecState(ws);
       break;
     case "volume":
       recState.volume = msg.volume != null ? Number(msg.volume) : 1;
+      console.log(`[ws] volume : ${(recState.volume * 100).toFixed(0)}% (→ ${wsClients.size - 1} client(s))`);
       broadcastRecState(ws);
       break;
     case "seek":
