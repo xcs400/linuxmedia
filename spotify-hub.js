@@ -1429,7 +1429,23 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname.startsWith("/covers/")) {
     const name = path.basename(decodeURIComponent(url.pathname.slice("/covers/".length)));
     const file = path.join(COVERS_DIR, name);
-    if (!name.endsWith(".jpg") || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
+    if (!name.endsWith(".jpg")) return send(res, 404, "text/plain", "Introuvable");
+    // Pochette absente du cache : on la prend dans le fichier MP3 (tag embarqué)
+    if (!fs.existsSync(file)) {
+      const src = path.join(RECORD_DIR, name.slice(0, -4));
+      if (fs.existsSync(src)) {
+        fs.mkdirSync(COVERS_DIR, { recursive: true });
+        await new Promise((resolve) => {
+          const proc = spawn("ffmpeg", ["-nostdin", "-loglevel", "error", "-y", "-i", src,
+            "-map", "0:v:0", "-frames:v", "1", "-c:v", "mjpeg", "-q:v", "3", "-f", "image2", file],
+            { stdio: "ignore" });
+          proc.on("close", () => resolve());
+          proc.on("error", () => resolve());
+        });
+        if (fs.existsSync(file) && fs.statSync(file).size === 0) fs.unlinkSync(file);
+      }
+    }
+    if (!fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
     res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "no-cache" });
     return fs.createReadStream(file).pipe(res);
   }

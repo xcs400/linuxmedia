@@ -471,15 +471,11 @@ function renderRecInfo(artist, title) {
   else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
   lignes.push(`Analyse : ${analysisText(e.analyse)}`);
   $("recinfo").textContent = lignes.join("\n");
+  // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
-  if (t.cover) {
-    cov.onerror = () => (cov.hidden = true);
-    cov.src = `/covers/${encodeURIComponent(e.fichier)}.jpg`;
-    cov.hidden = false;
-  } else {
-    cov.hidden = true;
-    cov.removeAttribute("src");
-  }
+  cov.onerror = () => (cov.hidden = true);
+  cov.src = `/covers/${encodeURIComponent(e.fichier)}.jpg`;
+  cov.hidden = false;
 }
 
 // Demande au serveur de chercher les tags, puis met à jour l'affichage si ce titre joue toujours
