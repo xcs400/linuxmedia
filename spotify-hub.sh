@@ -105,6 +105,14 @@ if [ -f "$DIR/installrclone/ensure-runtime.sh" ]; then
   bash "$DIR/installrclone/ensure-runtime.sh" || log "ATTENTION : ensure-runtime.sh a échoué"
 fi
 
+# Lance le watcher de sauvegarde rclone en arrière-plan (surveillance auto de /config/recordings)
+# uniquement s'il n'est pas déjà en cours.
+if [ -f "$DIR/installrclone/watch-recordings.sh" ] && ! pgrep -f "watch-recordings.sh" > /dev/null 2>&1; then
+  log "Lancement du watcher rclone en arrière-plan (surveillance de /config/recordings)…"
+  nohup bash "$DIR/installrclone/watch-recordings.sh" > "$DIR/.cache/rclone-watch.log" 2>&1 &
+  disown
+fi
+
 while true; do
   free_hub_port
   node "$DIR/spotify-hub.js"
