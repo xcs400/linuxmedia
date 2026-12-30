@@ -465,15 +465,13 @@ let recCurrent = null; // { artist, title } : enregistrement en cours dans le mi
 // ================================================================
 const recPlayer = $("recplayer"); // l'élément audio du mini-lecteur
 let recWs = null;
-let recWsLocal = false;   // ignore l'écho de notre propre message WS
-let recWsApplying = false;// bloque le renvoi WS quand on applique un msg distant
+let recWsApplying = false; // bloque le renvoi WS quand on applique un msg distant
 
 function recWsConnect() {
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
   recWs = new WebSocket(`${proto}//${location.host}/ws`);
   recWs.onopen = () => recWsSendState();
   recWs.onmessage = (ev) => {
-    if (recWsLocal) { recWsLocal = false; return; }
     try { recWsApply(JSON.parse(ev.data)); } catch (e) { /* ignore */ }
   };
   recWs.onclose = () => { recWs = null; setTimeout(recWsConnect, 2000); };
@@ -495,42 +493,37 @@ function recWsSendState() {
 
 function recWsSend(type, data) {
   if (!recWs || recWs.readyState !== WebSocket.OPEN) return;
-  recWsLocal = true;
   recWs.send(JSON.stringify({ type, ...data }));
 }
 
+// Applique un message distant (champ par champ) : le serveur diffuse toujours
+// l'état complet (type rec-state), on applique chaque champ présent dans le msg.
+// Les garde-fous (écart volume, écart position > 2 s, états déjà identiques)
+// rendent l'application idempotente : pas de boucle entre clients.
 function recWsApply(msg) {
   recWsApplying = true;
   try {
-    switch (msg.type) {
-      case "track":
-      case "rec-state":
-        if (msg.artist && msg.title && (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
-          playRecording(msg.artist, msg.title);
-        }
-        break;
-      case "play":
-        if (recPlayer.paused) recPlayer.play();
-        break;
-      case "pause":
-        if (!recPlayer.paused) recPlayer.pause();
-        break;
-      case "volume":
-        if (msg.volume !== undefined) {
-          recPlayer.volume = Number(msg.volume);
-          const vbox = $("recvolume");
-          if (vbox) { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
-        }
-        break;
-      case "time":
-      case "seek":
-        // Ne corrige que si l'écart dépasse 2 s (évite que deux clients
-        // qui jouent le même fichier se corrigent mutuellement en boucle)
-        if (msg.currentTime !== undefined && !isNaN(msg.currentTime) &&
-            Math.abs((recPlayer.currentTime || 0) - Number(msg.currentTime)) > 2) {
-          try { recPlayer.currentTime = Number(msg.currentTime); } catch (e) { /* ignore si pas encore chargé */ }
-        }
-        break;
+    // Titre : charger et jouer si différent de l'actuel
+    if (msg.artist && msg.title &&
+        (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
+      playRecording(msg.artist, msg.title);
+    }
+    // Lecture / pause
+    if (msg.playing !== undefined) {
+      if (msg.playing && recPlayer.paused) recPlayer.play().catch(() => {});
+      if (!msg.playing && !recPlayer.paused) recPlayer.pause();
+    }
+    // Volume (+ mise à jour du slider et de l'affichage %)
+    if (msg.volume !== undefined && Math.abs(Number(msg.volume) - recPlayer.volume) > 0.001) {
+      recPlayer.volume = Number(msg.volume);
+      const vbox = $("recvolume");
+      if (vbox) { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
+    }
+    // Position : corriger seulement si l'écart dépasse 2 s (sinon deux clients
+    // jouant le même fichier se corrigeraient mutuellement en boucle)
+    if (msg.currentTime !== undefined && !isNaN(msg.currentTime) &&
+        Math.abs((recPlayer.currentTime || 0) - Number(msg.currentTime)) > 2) {
+      try { recPlayer.currentTime = Number(msg.currentTime); } catch (e) { /* ignore si pas encore chargé */ }
     }
   } finally {
     // Les événements media (volumechange, play, pause…) sont asynchrones :

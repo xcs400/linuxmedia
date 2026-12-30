@@ -1625,6 +1625,9 @@ let recState = {
   duration: 0
 };
 let wsClients = new Set();
+let timeMaster = null; // ws du client « maître » de la position : le dernier
+// qui a sélectionné un titre ou déplacé le curseur. Seule sa position est
+// diffusée ; les autres clients ne renvoient que leur état local (ignoré).
 
 function broadcastRecState(excludeWs) {
   const payload = JSON.stringify({ type: "rec-state", ...recState });
@@ -1638,6 +1641,7 @@ function broadcastRecState(excludeWs) {
 function handleRecMessage(ws, msg) {
   switch (msg.type) {
     case "track":
+      timeMaster = ws; // celui qui choisit le titre pilote la position
       recState.artist = msg.artist || null;
       recState.title = msg.title || null;
       recState.playing = true;
@@ -1663,7 +1667,16 @@ function handleRecMessage(ws, msg) {
       broadcastRecState(ws);
       break;
     case "seek":
+      timeMaster = ws; // déplacer le curseur reprend la main sur la position
+      recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
+      recState.duration = msg.duration != null ? Number(msg.duration) : recState.duration;
+      broadcastRecState(ws);
+      break;
     case "time":
+      // Seul le maître pilote la position ; sinon deux clients qui jouent
+      // le même fichier se corrigeraient mutuellement en boucle.
+      if (timeMaster && ws !== timeMaster) return;
+      if (!timeMaster) timeMaster = ws;
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : recState.duration;
       broadcastRecState(ws);
@@ -1678,8 +1691,8 @@ wss.on("connection", (ws) => {
   ws.on("message", (raw) => {
     try { handleRecMessage(ws, JSON.parse(raw.toString())); } catch (e) { /* ignore */ }
   });
-  ws.on("close", () => wsClients.delete(ws));
-  ws.on("error", () => wsClients.delete(ws));
+  ws.on("close", () => { wsClients.delete(ws); if (timeMaster === ws) timeMaster = null; });
+  ws.on("error", () => { wsClients.delete(ws); if (timeMaster === ws) timeMaster = null; });
 });
 
 server.listen(HUB_PORT, "0.0.0.0", () => {
