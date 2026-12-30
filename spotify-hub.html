@@ -54,6 +54,9 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 .cat-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-row .st { width: 1.4em; text-align: center; }
 .cat-row .nx { width: 1em; flex: none; color: #e22134; font-weight: 700; text-align: center; }
+#catfilter { display: flex; gap: 6px; margin: 6px 0; }
+#catfilter button { flex: 1; font-size: .9rem; padding: 6px 4px; }
+#catfilter button.active { background: var(--accent); color: #000; font-weight: 600; }
 #grabbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
@@ -131,6 +134,11 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <audio id="recplayer" controls hidden></audio>
         <div id="recinfo" class="muted" hidden></div>
         <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
+      </div>
+      <div id="catfilter" hidden>
+        <button data-f="all" class="active">Tous</button>
+        <button data-f="grabbed">Grabbés</button>
+        <button data-f="free">Non grabbés</button>
       </div>
       <div id="libstatus"></div>
       <ul id="liblist"></ul>
@@ -397,8 +405,19 @@ $("analyzebtn").onclick = async () => {
   renderCatalog();
 };
 
+let catFilter = "all"; // all | grabbed | free
+
+document.querySelectorAll("#catfilter button").forEach((b) => {
+  b.onclick = () => {
+    catFilter = b.dataset.f;
+    document.querySelectorAll("#catfilter button").forEach((x) => x.classList.toggle("active", x === b));
+    renderCatalog();
+  };
+});
+
 function renderGrabBar() {
   $("grabbar").hidden = libTab !== "catalog";
+  $("catfilter").hidden = libTab !== "catalog";
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
   $("grabbtn").classList.toggle("on", grabStatus.running);
   // Pas d'analyse pendant un grab : elle ralentirait l'enregistrement
@@ -469,9 +488,14 @@ function renderCatalog() {
     ? `${artists.length} artistes · ${total} titres joués`
     : "Catalogue vide : les titres joués apparaîtront ici.";
 
+  const keep = (e) => catFilter === "all" || (catFilter === "grabbed" ? !!e.grab : !e.grab);
+
   artists.forEach((artist) => {
     const titles = catalogCache[artist];
-    const names = Object.keys(titles).sort((a, b) => a.localeCompare(b, "fr"));
+    const names = Object.keys(titles)
+      .filter((n) => keep(titles[n]))
+      .sort((a, b) => a.localeCompare(b, "fr"));
+    if (!names.length) return; // aucun titre à afficher pour cet artiste avec ce filtre
     const li = document.createElement("li");
     li.className = "cat-artist";
 
