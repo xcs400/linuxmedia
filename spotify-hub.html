@@ -459,20 +459,15 @@ function grabbedQueue() {
   return out;
 }
 
-function playRecording(artist, title) {
+function renderRecInfo(artist, title) {
   const e = catalogCache[artist] && catalogCache[artist][title];
-  if (!e || !e.fichier) return;
-  recCurrent = { artist, title };
-  directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
-  player.pause();
-  const rp = $("recplayer");
-  rp.hidden = false;
-  $("recclose").hidden = false;
+  if (!e) return;
   $("recinfo").hidden = false;
   const t = e.tags || {};
   const lignes = [`${artist} - ${title}`];
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
-  if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
+  if (!e.tags) lignes.push("Tags : recherche sur MusicBrainz…");
+  else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
   lignes.push(`Analyse : ${analysisText(e.analyse)}`);
   $("recinfo").textContent = lignes.join("\n");
   const cov = $("reccover");
@@ -484,6 +479,33 @@ function playRecording(artist, title) {
     cov.hidden = true;
     cov.removeAttribute("src");
   }
+}
+
+// Demande au serveur de chercher les tags, puis met à jour l'affichage si ce titre joue toujours
+async function fetchTags(artist, title) {
+  try {
+    const r = await fetch(`/api/tags?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(title)}`, { method: "POST" });
+    const j = await r.json();
+    if (!j.ok || j.busy) return;
+    const e = catalogCache[artist] && catalogCache[artist][title];
+    if (e) e.tags = j.tags;
+    if (recCurrent && recCurrent.artist === artist && recCurrent.title === title) renderRecInfo(artist, title);
+  } catch (err) {
+    showError("Recherche des tags impossible : " + err.message);
+  }
+}
+
+function playRecording(artist, title) {
+  const e = catalogCache[artist] && catalogCache[artist][title];
+  if (!e || !e.fichier) return;
+  recCurrent = { artist, title };
+  directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
+  player.pause();
+  const rp = $("recplayer");
+  rp.hidden = false;
+  $("recclose").hidden = false;
+  renderRecInfo(artist, title);
+  if (!e.tags) fetchTags(artist, title); // aucun tag : recherche MusicBrainz
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   renderCatalog();

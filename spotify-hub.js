@@ -534,6 +534,8 @@ function writeTags(file, toSet, coverPath) {
   });
 }
 
+const taggingNow = new Set();
+
 async function tagRecording(artist, title, file, entry) {
   const existing = await readTags(file);
   let info = null;
@@ -1338,6 +1340,26 @@ const server = http.createServer(async (req, res) => {
     entry.cocheAt = value ? Date.now() : 0;
     saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
+  }
+  // Tags absents : recherche MusicBrainz à la demande (lecteur)
+  if (req.method === "POST" && url.pathname === "/api/tags") {
+    const artist = url.searchParams.get("artist");
+    const title = url.searchParams.get("title");
+    const entry = catalogEntry(artist, title);
+    if (!entry || !entry.fichier) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Enregistrement inconnu" }));
+    const key = `${artist}\u0000${title}`;
+    if (taggingNow.has(key)) return send(res, 200, "application/json", JSON.stringify({ ok: true, busy: true }));
+    const file = path.join(RECORD_DIR, path.basename(entry.fichier));
+    if (!fs.existsSync(file)) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Fichier absent" }));
+    taggingNow.add(key);
+    try {
+      await tagRecording(artist, title, file, entry);
+      return send(res, 200, "application/json", JSON.stringify({ ok: true, tags: entry.tags }));
+    } catch (e) {
+      return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
+    } finally {
+      taggingNow.delete(key);
+    }
   }
   if (req.method === "POST" && url.pathname === "/api/catalog/touch") {
     const entry = catalogEntry(url.searchParams.get("artist"), url.searchParams.get("title"));
