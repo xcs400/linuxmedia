@@ -443,30 +443,38 @@ async function mbJson(url) {
 }
 
 async function findMusicBrainz(artist, title) {
+  const wantTitle = normTxt(title);
   const firstArtist = artist.split(/,| and | & /i)[0].trim();
-  const q = `recording:"${luceneEsc(title)}" AND artist:"${luceneEsc(firstArtist)}"`;
-  const data = await mbJson(
-    `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(q)}&fmt=json&limit=5`
-  );
-  const wantArtist = normTxt(firstArtist);
-  const rec = (data.recordings || []).find(
-    (r) =>
-      (r.score || 0) >= 90 &&
-      normTxt(r.title) === normTxt(title) &&
-      (r["artist-credit"] || []).some((c) => normTxt(c.name).includes(wantArtist) || wantArtist.includes(normTxt(c.name)))
-  );
-  if (!rec) return null;
-  const releases = rec.releases || [];
-  const release =
-    releases.find((rl) => rl["release-group"]?.["primary-type"] === "Album") || releases[0] || null;
-  return {
-    mbid: rec.id,
-    title: rec.title,
-    artist: (rec["artist-credit"] || []).map((c) => c.name).join(", "),
-    album: release ? release.title : null,
-    year: release && release.date ? release.date.slice(0, 4) : null,
-    releaseId: release ? release.id : null,
-  };
+  const candidates = [artist, firstArtist].filter((v, i, a) => v && a.indexOf(v) === i);
+  for (const a of candidates) {
+    const q = `recording:"${luceneEsc(title)}" AND artist:"${luceneEsc(a)}"`;
+    const data = await mbJson(
+      `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(q)}&fmt=json&limit=10`
+    );
+    const wantArtist = normTxt(a);
+    const rec = (data.recordings || []).find(
+      (r) =>
+        (r.score || 0) >= 90 &&
+        normTxt(r.title) === wantTitle &&
+        (r["artist-credit"] || []).some((c) => {
+          const n = normTxt(c.name);
+          return n && wantArtist && (n.includes(wantArtist) || wantArtist.includes(n));
+        })
+    );
+    if (!rec) continue;
+    const releases = rec.releases || [];
+    const release =
+      releases.find((rl) => rl["release-group"]?.["primary-type"] === "Album") || releases[0] || null;
+    return {
+      mbid: rec.id,
+      title: rec.title,
+      artist: (rec["artist-credit"] || []).map((c) => c.name).join(", "),
+      album: release ? release.title : null,
+      year: release && release.date ? release.date.slice(0, 4) : null,
+      releaseId: release ? release.id : null,
+    };
+  }
+  return null;
 }
 
 async function fetchCover(releaseId) {
@@ -538,14 +546,24 @@ const taggingNow = new Set();
 
 async function tagRecording(artist, title, file, entry) {
   const existing = await readTags(file);
+  // Si le fichier a déjà un titre et un artiste, on cherche avec ceux-là (plus fiables)
+  const srcArtist = existing.artist || artist;
+  const srcTitle = existing.title || title;
   let info = null;
   try {
-    info = await findMusicBrainz(artist, title);
+    info = await findMusicBrainz(srcArtist, srcTitle);
   } catch (e) {
     console.error(`[tags] ${artist} - ${title} : ${e.message}`);
   }
   if (!info) {
-    entry.tags = { status: "introuvable", date: new Date().toISOString() };
+    const tagged = !!(existing.title && existing.artist);
+    entry.tags = {
+      status: tagged ? "fichier-tagué" : "introuvable",
+      album: existing.album || null,
+      year: existing.date ? existing.date.slice(0, 4) : null,
+      cover: false,
+      date: new Date().toISOString(),
+    };
     saveCatalog();
     return;
   }

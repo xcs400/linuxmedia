@@ -468,6 +468,7 @@ function renderRecInfo(artist, title) {
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
   if (!e.tags) lignes.push("Tags : recherche sur MusicBrainz…");
   else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
+  else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
   lignes.push(`Analyse : ${analysisText(e.analyse)}`);
   $("recinfo").textContent = lignes.join("\n");
   const cov = $("reccover");
@@ -505,7 +506,8 @@ function playRecording(artist, title) {
   rp.hidden = false;
   $("recclose").hidden = false;
   renderRecInfo(artist, title);
-  if (!e.tags) fetchTags(artist, title); // aucun tag : recherche MusicBrainz
+  // aucun tag, ou recherche précédente sans résultat : (re)lance la recherche MusicBrainz
+  if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   renderCatalog();
