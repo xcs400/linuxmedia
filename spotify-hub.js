@@ -192,11 +192,14 @@ function saveBlacklist() {
 }
 function blKey(artist, title) { return `${artist}\u0000${title}`; }
 
+// Versions : incrémentées à chaque sauvegarde, pour que le client sache si quelque chose a changé
+let catalogVersion = 0;
 function saveCatalog() {
   fs.mkdirSync(path.dirname(CATALOG_FILE), { recursive: true });
   const tmp = CATALOG_FILE + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(catalog, null, 2));
   fs.renameSync(tmp, CATALOG_FILE);
+  catalogVersion++;
 }
 
 function isAdvertisement(title, artist) {
@@ -297,11 +300,13 @@ try {
 } catch {
   playlists = {};
 }
+let playlistsVersion = 0;
 function savePlaylists() {
   fs.mkdirSync(path.dirname(PLAYLISTS_FILE), { recursive: true });
   const tmp = PLAYLISTS_FILE + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(playlists, null, 2));
   fs.renameSync(tmp, PLAYLISTS_FILE);
+  playlistsVersion++;
 }
 
 // « https://open.spotify.com/playlist/ABC?si=… » → { id, href } ; sinon null
@@ -1518,7 +1523,15 @@ const server = http.createServer(async (req, res) => {
     return send(res, 200, "text/html; charset=utf-8", loadHtml());
   }
   if (req.method === "GET" && url.pathname === "/api/state") {
-    return send(res, 200, "application/json", JSON.stringify(state));
+    const { updated, ...rest } = state;
+    const body = JSON.stringify(rest);
+    const etag = '"' + require("crypto").createHash("sha1").update(body).digest("hex") + '"';
+    if (req.headers["if-none-match"] === etag) {
+      res.writeHead(304, { ETag: etag, "Cache-Control": "no-cache" });
+      return res.end();
+    }
+    res.writeHead(200, { "Content-Type": "application/json", ETag: etag, "Cache-Control": "no-cache" });
+    return res.end(body);
   }
   if (req.method === "GET" && url.pathname === "/api/library") {
     return send(res, 200, "application/json", JSON.stringify({ ok: true, ...library }));
@@ -1549,6 +1562,15 @@ const server = http.createServer(async (req, res) => {
     } catch (e) {
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     }
+  }
+  if (req.method === "GET" && url.pathname === "/api/catalog/version") {
+    return send(res, 200, "application/json", JSON.stringify({
+      ok: true,
+      catalog: catalogVersion,
+      playlists: playlistsVersion,
+      grab: grabStatus(),
+      analysis: analyzeState,
+    }));
   }
   if (req.method === "GET" && url.pathname === "/api/playlists") {
     return send(res, 200, "application/json", JSON.stringify({ ok: true, playlists: Object.values(playlists) }));

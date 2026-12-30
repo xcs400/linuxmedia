@@ -477,14 +477,41 @@ $("catplaylist").onchange = () => {
   renderCatalog();
 };
 
+// Synchro du catalogue : un petit point de contrôle (/api/catalog/version) à chaque cycle ;
+// le catalogue complet n'est téléchargé que si une version a changé.
+let catVer = null;
+let plVer = null;
+let grabAnaKey = null;
+
+// Chargement complet (après une action, ou force = true)
 async function loadCatalog() {
+  return syncCatalog(true);
+}
+
+async function syncCatalog(force = false) {
   try {
-    const [r] = await Promise.all([fetch("/api/catalog", { cache: "no-store" }), loadPlaylists()]);
-    const j = await r.json();
-    catalogCache = j.catalog || {};
-    grabStatus = j.grab || grabStatus;
-    analysisStatus = j.analysis || analysisStatus;
-    renderGrabBar();
+    const v = await (await fetch("/api/catalog/version", { cache: "no-store" })).json();
+    let changed = false;
+    if (force || v.catalog !== catVer) {
+      const j = await (await fetch("/api/catalog", { cache: "no-store" })).json();
+      catalogCache = j.catalog || {};
+      catVer = v.catalog;
+      changed = true;
+    }
+    if (force || v.playlists !== plVer) {
+      plVer = v.playlists;
+      await loadPlaylists(); // rend aussi le menu playlist
+      changed = true;
+    }
+    const key = JSON.stringify([v.grab, v.analysis]);
+    if (force || key !== grabAnaKey) {
+      grabAnaKey = key;
+      grabStatus = v.grab || grabStatus;
+      analysisStatus = v.analysis || analysisStatus;
+      renderGrabBar();
+      changed = true;
+    }
+    if (changed && libTab === "catalog") renderCatalog();
   } catch (e) {
     $("libstatus").textContent = "Serveur injoignable";
   }
@@ -915,7 +942,7 @@ function renderCatalog() {
 }
 
 setInterval(() => {
-  if (libTab === "catalog") loadCatalog().then(renderCatalog);
+  if (libTab === "catalog") syncCatalog();
 }, 2000);
 
 $("refreshlib").onclick = refreshLibrary;
@@ -977,7 +1004,7 @@ $("filter").oninput = () => { lastKey = ""; renderList(); };
 
 async function poll() {
   try {
-    const r = await fetch("/api/state", { cache: "no-store" });
+    const r = await fetch("/api/state", { cache: "no-cache" });
     state = await r.json();
     render();
   } catch (e) {
