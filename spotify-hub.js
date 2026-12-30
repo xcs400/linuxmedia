@@ -776,6 +776,90 @@ function syncRecordings() {
   return changed;
 }
 
+// ================================================================
+// CONTRÔLE : les MP3 illisibles sont déplacés dans recordings/badformat/ et retirés du catalogue.
+// Seuls les fichiers nouveaux ou modifiés sont contrôlés (pas de re-contrôle à chaque chargement).
+// ================================================================
+const BAD_DIR = path.join(RECORD_DIR, "badformat");
+const checkedFiles = new Map(); // nom -> clé (taille + date) du dernier contrôle
+let checkRunning = null;
+
+async function isReadableMp3(file) {
+  const data = await probeJson(file, ["-show_entries", "format=duration:stream=codec_type"]);
+  const hasAudio = (data.streams || []).some((st) => st.codec_type === "audio");
+  const duration = Number(data.format && data.format.duration);
+  return hasAudio && duration > 0;
+}
+
+function quarantine(name) {
+  fs.mkdirSync(BAD_DIR, { recursive: true });
+  let target = path.join(BAD_DIR, name);
+  if (fs.existsSync(target)) target = path.join(BAD_DIR, `${Date.now()}-${name}`);
+  fs.renameSync(path.join(RECORD_DIR, name), target);
+  const cover = path.join(COVERS_DIR, `${name}.jpg`);
+  if (fs.existsSync(cover)) fs.unlinkSync(cover);
+}
+
+// Retire la référence à un fichier du catalogue (supprime les titres entrés seulement par le fichier)
+function detachFile(name) {
+  let changed = false;
+  for (const artist of Object.keys(catalog))
+    for (const title of Object.keys(catalog[artist])) {
+      const e = catalog[artist][title];
+      if (e.fichier !== name) continue;
+      changed = true;
+      if (!e.id && !e.coche) {
+        delete catalog[artist][title];
+      } else {
+        Object.assign(e, { grab: false, fichier: null, pub: false });
+        delete e.analyse;
+        delete e.tags;
+      }
+    }
+  for (const artist of Object.keys(catalog))
+    if (Object.keys(catalog[artist]).length === 0) delete catalog[artist];
+  return changed;
+}
+
+async function checkRecordings() {
+  if (!fs.existsSync(RECORD_DIR)) return false;
+  let changed = false;
+  const recording = grabState.running && grabState.current
+    ? `${safeName(grabState.current.artist)} - ${safeName(grabState.current.title)}`
+    : null;
+  for (const name of fs.readdirSync(RECORD_DIR)) {
+    if (!name.endsWith(".mp3") || name.includes("(incomplet)")) continue;
+    const file = path.join(RECORD_DIR, name);
+    const st = fs.statSync(file);
+    if (recording && name.startsWith(recording)) continue; // enregistrement en cours
+    if (Date.now() - st.mtimeMs < 30000) continue;        // fichier encore en écriture
+    const key = `${st.size}-${st.mtimeMs}`;
+    if (checkedFiles.get(name) === key) continue;
+    if (await isReadableMp3(file)) {
+      checkedFiles.set(name, key);
+      continue;
+    }
+    console.log(`[contrôle] illisible : ${name} → badformat/`);
+    if (detachFile(name)) changed = true;
+    quarantine(name);
+    checkedFiles.delete(name);
+    changed = true;
+  }
+  return changed;
+}
+
+function runChecks() {
+  if (!checkRunning) {
+    checkRunning = checkRecordings()
+      .catch((e) => {
+        console.error("[contrôle]", e.message);
+        return false;
+      })
+      .finally(() => (checkRunning = null));
+  }
+  return checkRunning;
+}
+
 async function refresh() {
   if (busy) return;
   busy = true;
@@ -1338,6 +1422,7 @@ const server = http.createServer(async (req, res) => {
     }
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
+    if (await runChecks()) saveCatalog();
     if (syncRecordings()) saveCatalog();
     return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus(), analysis: analyzeState }));
   }
@@ -1474,6 +1559,9 @@ refreshLibrary().catch((e) =>
 
 if (normalizeCatalog()) saveCatalog();
 if (syncRecordings()) saveCatalog();
+runChecks().then((changed) => {
+  if (changed) saveCatalog();
+});
 saveCatalog();
 console.log(`[catalogue] fichier : ${CATALOG_FILE} (${Object.keys(catalog).length} artistes)`);
 
