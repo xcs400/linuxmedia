@@ -440,19 +440,51 @@ function renderGrabBar() {
   }
 }
 
-function playRecording(file, analyse) {
-  $("recinfo").hidden = false;
-  $("recinfo").textContent = "Analyse : " + analysisText(analyse);
+let recCurrent = null; // { artist, title } : enregistrement en cours dans le mini-lecteur
+
+// Enregistrements grabbés, dans l'ordre de la liste du Catalogue
+function grabbedQueue() {
+  const out = [];
+  for (const artist of Object.keys(catalogCache).sort((a, b) => a.localeCompare(b, "fr")))
+    for (const title of Object.keys(catalogCache[artist]).sort((a, b) => a.localeCompare(b, "fr"))) {
+      const e = catalogCache[artist][title];
+      if (e.grab && e.fichier) out.push({ artist, title });
+    }
+  return out;
+}
+
+function playRecording(artist, title) {
+  const e = catalogCache[artist] && catalogCache[artist][title];
+  if (!e || !e.fichier) return;
+  recCurrent = { artist, title };
   directOn = false; // coupe le direct, et empêche la reprise automatique (watchdog)
   player.pause();
   const rp = $("recplayer");
   rp.hidden = false;
   $("recclose").hidden = false;
-  rp.src = `/recordings/${encodeURIComponent(file)}`;
-  rp.play().catch((e) => showError("Lecture impossible : " + e.message));
+  $("recinfo").hidden = false;
+  $("recinfo").textContent = `${artist} - ${title} · Analyse : ${analysisText(e.analyse)}`;
+  rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
+  rp.play().catch((err) => showError("Lecture impossible : " + err.message));
+  renderCatalog();
 }
 
+// Enchaîne sur le grabbé suivant dans la liste ; s'arrête à la fin de la liste
+function playNextRecording() {
+  if (!recCurrent) return;
+  const q = grabbedQueue();
+  const idx = q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title);
+  const nxt = idx >= 0 ? q[idx + 1] : null;
+  if (nxt) playRecording(nxt.artist, nxt.title);
+  else {
+    recCurrent = null;
+    renderCatalog();
+  }
+}
+$("recplayer").addEventListener("ended", playNextRecording);
+
 function closeRecording() {
+  recCurrent = null;
   const rp = $("recplayer");
   rp.pause();
   rp.removeAttribute("src");
@@ -524,6 +556,9 @@ function renderCatalog() {
       if (nxt && nxt.artist === artist && nxt.title === name) {
         nx.textContent = "➤";
         nx.title = "Prochain titre à grabber";
+      } else if (recCurrent && recCurrent.artist === artist && recCurrent.title === name) {
+        nx.textContent = "▶";
+        nx.title = "En cours dans le mini-lecteur";
       }
       const box = document.createElement("input");
       box.type = "checkbox";
@@ -538,7 +573,7 @@ function renderCatalog() {
       if (e.fichier) {
         t.classList.add("rec");
         t.title = "Écouter l'enregistrement";
-        t.onclick = () => playRecording(e.fichier, e.analyse);
+        t.onclick = () => playRecording(artist, name);
       }
       const st = document.createElement("span");
       st.className = "st";
