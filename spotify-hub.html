@@ -464,7 +464,8 @@ let recCurrent = null; // { artist, title } : enregistrement en cours dans le mi
 // WEBSOCKET CLIENT : synchro du mini-lecteur entre tous les UI
 // ================================================================
 let recWs = null;
-let recWsLocal = false; // ignore un message WS qui vient de notre propre action
+let recWsLocal = false;   // ignore l'écho de notre propre message WS
+let recWsApplying = false;// bloque le renvoi WS quand on applique un msg distant
 
 function recWsConnect() {
   const proto = location.protocol === "https:" ? "wss:" : "ws:";
@@ -498,23 +499,37 @@ function recWsSend(type, data) {
 }
 
 function recWsApply(msg) {
-  switch (msg.type) {
-    case "rec-state":
-      if (msg.artist && msg.title && (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
-        playRecording(msg.artist, msg.title);
-      }
-      if (msg.playing !== undefined && msg.playing !== !recPlayer.paused) {
-        if (msg.playing) recPlayer.play(); else recPlayer.pause();
-      }
-      if (msg.volume !== undefined) {
-        recPlayer.volume = msg.volume;
-        const vbox = $("recvolume");
-        if (vbox) { vbox.value = msg.volume; $("recvolume-val").textContent = Math.round(msg.volume * 100) + "%"; }
-      }
-      if (msg.currentTime !== undefined && !isNaN(msg.currentTime)) {
-        try { recPlayer.currentTime = msg.currentTime; } catch (e) { /* ignore si pas encore chargé */ }
-      }
-      break;
+  recWsApplying = true;
+  try {
+    switch (msg.type) {
+      case "track":
+      case "rec-state":
+        if (msg.artist && msg.title && (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
+          playRecording(msg.artist, msg.title);
+        }
+        break;
+      case "play":
+        if (recPlayer.paused) recPlayer.play();
+        break;
+      case "pause":
+        if (!recPlayer.paused) recPlayer.pause();
+        break;
+      case "volume":
+        if (msg.volume !== undefined) {
+          recPlayer.volume = Number(msg.volume);
+          const vbox = $("recvolume");
+          if (vbox) { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
+        }
+        break;
+      case "time":
+      case "seek":
+        if (msg.currentTime !== undefined && !isNaN(msg.currentTime)) {
+          try { recPlayer.currentTime = Number(msg.currentTime); } catch (e) { /* ignore si pas encore chargé */ }
+        }
+        break;
+    }
+  } finally {
+    recWsApplying = false;
   }
 }
 
@@ -583,7 +598,9 @@ function playRecording(artist, title) {
   if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
-  recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
+  if (!recWsApplying) {
+    recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
+  }
   renderCatalog();
 }
 
@@ -623,27 +640,28 @@ $("recclose").onclick = closeRecording;
 
 // ================================================================
 // Événements du lecteur catalogue → diffusion WebSocket aux autres UI
+// recWsApplying bloque le renvoi quand on applique un msg distant (anti-boucle)
 // ================================================================
 const rp = $("recplayer");
-rp.addEventListener("play", () => recWsSend("play"));
-rp.addEventListener("pause", () => recWsSend("pause"));
+rp.addEventListener("play", () => { if (!recWsApplying) recWsSend("play"); });
+rp.addEventListener("pause", () => { if (!recWsApplying) recWsSend("pause"); });
 rp.addEventListener("volumechange", () => {
   const v = rp.volume;
   $("recvolume").value = v;
   $("recvolume-val").textContent = Math.round(v * 100) + "%";
-  recWsSend("volume", { volume: v });
+  if (!recWsApplying) recWsSend("volume", { volume: v });
 });
 rp.addEventListener("timeupdate", () => {
   const t = rp.currentTime;
   const d = rp.duration;
   $("rectime").textContent = recTimeFmt(t) + " / " + recTimeFmt(d);
-  if (!rp.dataset.wsT || Date.now() - Number(rp.dataset.wsT) > 1000) {
+  if (!recWsApplying && (!rp.dataset.wsT || Date.now() - Number(rp.dataset.wsT) > 1000)) {
     rp.dataset.wsT = Date.now();
     recWsSend("time", { currentTime: t, duration: d });
   }
 });
 rp.addEventListener("seeked", () => {
-  recWsSend("seek", { currentTime: rp.currentTime, duration: rp.duration });
+  if (!recWsApplying) recWsSend("seek", { currentTime: rp.currentTime, duration: rp.duration });
 });
 
 // Contrôle volume manuel
