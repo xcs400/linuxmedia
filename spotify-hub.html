@@ -600,18 +600,7 @@ function recWsConnect() {
     }
   };
   recWs.onmessage = (ev) => {
-    try {
-      const msg = JSON.parse(ev.data);
-      if (msg.type === "audio") {
-        // Cette interface est-elle la seule à faire du son ? Sinon elle reste silencieuse, en synchro.
-        // changer muted déclenche « volumechange » : on le marque comme message distant (pas d'action)
-        recWsApplying = true;
-        recPlayer.muted = !msg.audible;
-        setTimeout(() => { recWsApplying = false; }, 300);
-        return;
-      }
-      recWsApply(msg);
-    } catch (e) { /* ignore */ }
+    try { recWsApply(JSON.parse(ev.data)); } catch (e) { /* ignore */ }
   };
   recWs.onclose = () => { recWs = null; setTimeout(recWsConnect, 2000); };
   recWs.onerror = () => recWs.close();
