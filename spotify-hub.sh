@@ -96,6 +96,15 @@ free_hub_port() {
 
 # Le serveur est relancé automatiquement s'il meurt (crash, OOM…) :
 # la page ouverte récupère toute seule en quelques secondes.
+
+# Vérifie et installe les dépendances au premier lancement (idempotent) :
+#   - rclone (binaire système pour sauvegarde NAS)
+#   - ws (module Node pour WebSocket synchro multi-UI)
+#   - config rclone (~/.config/rclone/rclone.conf)
+if [ -f "$DIR/installrclone/ensure-runtime.sh" ]; then
+  bash "$DIR/installrclone/ensure-runtime.sh" || log "ATTENTION : ensure-runtime.sh a échoué"
+fi
+
 while true; do
   free_hub_port
   node "$DIR/spotify-hub.js"
