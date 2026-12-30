@@ -61,7 +61,8 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
 #recplayer { width: 100%; }
-#recinfo { width: 100%; font-size: .85rem; }
+#recinfo { width: 100%; font-size: .85rem; white-space: pre-line; }
+#reccover { width: 96px; height: 96px; object-fit: cover; border-radius: 8px; display: block; }
 #analyzebtn { font-size: .9rem; }
 .cat-row .st.bad { color: #ff9f1c; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
@@ -133,6 +134,7 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
         <button id="grabbtn">● Grab</button>
         <button id="analyzebtn">🔎 Analyser la qualité</button>
         <span id="grabinfo" class="muted"></span>
+        <img id="reccover" alt="Pochette" hidden>
         <audio id="recplayer" controls hidden></audio>
         <div id="recinfo" class="muted" hidden></div>
         <button id="recclose" hidden>✕ Fermer le lecteur (reprendre le direct)</button>
@@ -467,7 +469,21 @@ function playRecording(artist, title) {
   rp.hidden = false;
   $("recclose").hidden = false;
   $("recinfo").hidden = false;
-  $("recinfo").textContent = `${artist} - ${title} · Analyse : ${analysisText(e.analyse)}`;
+  const t = e.tags || {};
+  const lignes = [`${artist} - ${title}`];
+  if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
+  if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
+  lignes.push(`Analyse : ${analysisText(e.analyse)}`);
+  $("recinfo").textContent = lignes.join("\n");
+  const cov = $("reccover");
+  if (t.cover) {
+    cov.onerror = () => (cov.hidden = true);
+    cov.src = `/covers/${encodeURIComponent(e.fichier)}.jpg`;
+    cov.hidden = false;
+  } else {
+    cov.hidden = true;
+    cov.removeAttribute("src");
+  }
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   renderCatalog();
@@ -496,6 +512,7 @@ function closeRecording() {
   rp.hidden = true;
   $("recclose").hidden = true;
   $("recinfo").hidden = true;
+  $("reccover").hidden = true;
   directOn = true; // reprise du direct, au plus près du direct
   player.src = STREAM;
   player.load();

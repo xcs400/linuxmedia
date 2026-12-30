@@ -414,7 +414,171 @@ async function grabOne(artist, title, entry) {
   entry.fichier = path.basename(finalPath);
   entry.pub = pub;
   saveCatalog();
+  try {
+    await tagRecording(artist, title, finalPath, entry);
+  } catch (e) {
+    console.error(`[tags] ${artist} - ${title} : ${e.message}`);
+  }
   return "ok";
+}
+
+
+// ================================================================
+// TAGS : après chaque grab, recherche sur MusicBrainz et pochette (Cover Art Archive).
+// Seuls les champs vides du fichier sont remplis. La pochette est enregistrée à côté du fichier.
+// ================================================================
+const COVERS_DIR = path.join(RECORD_DIR, "covers");
+const MB_UA = "spotify-hub/1.0 (usage personnel)";
+
+const normTxt = (str) =>
+  String(str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
+
+const luceneEsc = (str) => String(str).replace(/["\\]/g, "\\$&");
+
+async function mbJson(url) {
+  await sleep(1100); // MusicBrainz : une requête par seconde
+  const r = await fetch(url, { headers: { "User-Agent": MB_UA, Accept: "application/json" } });
+  if (!r.ok) throw new Error(`MusicBrainz ${r.status}`);
+  return r.json();
+}
+
+async function findMusicBrainz(artist, title) {
+  const firstArtist = artist.split(/,| and | & /i)[0].trim();
+  const q = `recording:"${luceneEsc(title)}" AND artist:"${luceneEsc(firstArtist)}"`;
+  const data = await mbJson(
+    `https://musicbrainz.org/ws/2/recording/?query=${encodeURIComponent(q)}&fmt=json&limit=5`
+  );
+  const wantArtist = normTxt(firstArtist);
+  const rec = (data.recordings || []).find(
+    (r) =>
+      (r.score || 0) >= 90 &&
+      normTxt(r.title) === normTxt(title) &&
+      (r["artist-credit"] || []).some((c) => normTxt(c.name).includes(wantArtist) || wantArtist.includes(normTxt(c.name)))
+  );
+  if (!rec) return null;
+  const releases = rec.releases || [];
+  const release =
+    releases.find((rl) => rl["release-group"]?.["primary-type"] === "Album") || releases[0] || null;
+  return {
+    mbid: rec.id,
+    title: rec.title,
+    artist: (rec["artist-credit"] || []).map((c) => c.name).join(", "),
+    album: release ? release.title : null,
+    year: release && release.date ? release.date.slice(0, 4) : null,
+    releaseId: release ? release.id : null,
+  };
+}
+
+async function fetchCover(releaseId) {
+  const r = await fetch(`https://coverartarchive.org/release/${releaseId}/front-500`, {
+    headers: { "User-Agent": MB_UA },
+  });
+  if (!r.ok) return null;
+  return Buffer.from(await r.arrayBuffer());
+}
+
+function probeJson(file, args) {
+  return new Promise((resolve) => {
+    const proc = spawn("ffprobe", ["-v", "error", ...args, "-of", "json", file], { stdio: ["ignore", "pipe", "ignore"] });
+    let out = "";
+    proc.stdout.on("data", (d) => (out += d));
+    proc.on("close", () => {
+      try {
+        resolve(JSON.parse(out));
+      } catch {
+        resolve({});
+      }
+    });
+    proc.on("error", () => resolve({}));
+  });
+}
+
+async function readTags(file) {
+  const data = await probeJson(file, ["-show_entries", "format_tags"]);
+  const tags = {};
+  for (const [k, v] of Object.entries((data.format && data.format.tags) || {})) tags[k.toLowerCase()] = v;
+  return tags;
+}
+
+async function hasEmbeddedCover(file) {
+  const data = await probeJson(file, ["-show_entries", "stream=codec_type"]);
+  return (data.streams || []).some((st) => st.codec_type === "video");
+}
+
+// Écrit les tags et la pochette sans réencoder l'audio (fichier temporaire puis remplacement)
+function writeTags(file, toSet, coverPath) {
+  return new Promise((resolve, reject) => {
+    const tmp = `${file}.tagging.tmp`;
+    const args = ["-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", file];
+    if (coverPath) args.push("-i", coverPath);
+    args.push("-map", "0:a", "-map_metadata", "0");
+    if (coverPath) {
+      args.push("-map", "1:v", "-disposition:v", "attached_pic",
+        "-metadata:s:v", "title=Cover", "-metadata:s:v", "comment=Cover (front)");
+    }
+    args.push("-c", "copy");
+    for (const [k, v] of Object.entries(toSet)) args.push("-metadata", `${k}=${v}`);
+    args.push("-id3v2_version", "3", "-f", "mp3", tmp);
+    const proc = spawn("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
+    let err = "";
+    proc.stderr.on("data", (d) => (err += d));
+    proc.on("close", (code) => {
+      if (code === 0 && fs.existsSync(tmp)) {
+        fs.renameSync(tmp, file);
+        resolve();
+      } else {
+        if (fs.existsSync(tmp)) fs.unlinkSync(tmp);
+        reject(new Error(`ffmpeg tags : ${err.trim() || code}`));
+      }
+    });
+  });
+}
+
+async function tagRecording(artist, title, file, entry) {
+  const existing = await readTags(file);
+  let info = null;
+  try {
+    info = await findMusicBrainz(artist, title);
+  } catch (e) {
+    console.error(`[tags] ${artist} - ${title} : ${e.message}`);
+  }
+  if (!info) {
+    entry.tags = { status: "introuvable", date: new Date().toISOString() };
+    saveCatalog();
+    return;
+  }
+
+  // Champs : seulement ceux qui sont vides dans le fichier
+  const toSet = {};
+  const wanted = { title: info.title, artist: info.artist, album: info.album, date: info.year };
+  for (const [k, v] of Object.entries(wanted)) if (v && !existing[k]) toSet[k] = v;
+
+  // Pochette : téléchargée une fois, puis embarquée si le fichier n'en a pas
+  fs.mkdirSync(COVERS_DIR, { recursive: true });
+  const coverFile = path.join(COVERS_DIR, `${path.basename(file)}.jpg`);
+  if (!fs.existsSync(coverFile) && info.releaseId) {
+    try {
+      const buf = await fetchCover(info.releaseId);
+      if (buf) fs.writeFileSync(coverFile, buf);
+    } catch (e) {
+      console.error(`[tags] pochette : ${e.message}`);
+    }
+  }
+  const coverPath = fs.existsSync(coverFile) ? coverFile : null;
+  const embedCover = coverPath && !(await hasEmbeddedCover(file));
+
+  if (Object.keys(toSet).length || embedCover) {
+    await writeTags(file, toSet, embedCover ? coverPath : null);
+  }
+  entry.tags = {
+    status: "ok",
+    mbid: info.mbid,
+    album: info.album,
+    year: info.year,
+    cover: !!coverPath,
+    date: new Date().toISOString(),
+  };
+  saveCatalog();
 }
 
 async function grabLoop() {
@@ -1111,6 +1275,13 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === "GET" && url.pathname === "/api/catalog") {
     return send(res, 200, "application/json", JSON.stringify({ ok: true, catalog, grab: grabStatus(), analysis: analyzeState }));
+  }
+  if (req.method === "GET" && url.pathname.startsWith("/covers/")) {
+    const name = path.basename(decodeURIComponent(url.pathname.slice("/covers/".length)));
+    const file = path.join(COVERS_DIR, name);
+    if (!name.endsWith(".jpg") || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
+    res.writeHead(200, { "Content-Type": "image/jpeg", "Cache-Control": "no-cache" });
+    return fs.createReadStream(file).pipe(res);
   }
   if (req.method === "GET" && url.pathname.startsWith("/recordings/")) {
     const name = path.basename(decodeURIComponent(url.pathname.slice("/recordings/".length)));
