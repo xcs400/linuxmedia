@@ -392,10 +392,13 @@ function renderGrabBar() {
   $("grabbar").hidden = libTab !== "catalog";
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
   $("grabbtn").classList.toggle("on", grabStatus.running);
-  $("analyzebtn").disabled = analysisStatus.running;
+  // Pas d'analyse pendant un grab : elle ralentirait l'enregistrement
+  $("analyzebtn").disabled = analysisStatus.running || grabStatus.running;
   $("analyzebtn").textContent = analysisStatus.running
     ? `🔎 Analyse… ${analysisStatus.done}/${analysisStatus.total}`
-    : "🔎 Analyser la qualité";
+    : grabStatus.running
+      ? "🔎 Analyse (après le grab)"
+      : "🔎 Analyser la qualité";
   const info = $("grabinfo");
   if (grabStatus.running && grabStatus.current) {
     const c = grabStatus.current;
