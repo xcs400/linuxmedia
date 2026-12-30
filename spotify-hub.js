@@ -1563,20 +1563,6 @@ const server = http.createServer(async (req, res) => {
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     }
   }
-  // Lecture d'un enregistrement : Spotify (Chromium) doit se taire, sinon on entend deux sources
-  if (req.method === "POST" && url.pathname === "/api/spotify/pause") {
-    try {
-      if (grabState.running) {
-        return send(res, 200, "application/json", JSON.stringify({ ok: true, skipped: "grab en cours" }));
-      }
-      const page = await getSpotifyPage();
-      const np = await readNowPlaying(page);
-      if (np.playing === true) await clickButton(page, PLAYPAUSE);
-      return send(res, 200, "application/json", JSON.stringify({ ok: true, wasPlaying: np.playing === true }));
-    } catch (e) {
-      return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
-    }
-  }
   if (req.method === "GET" && url.pathname === "/api/catalog/version") {
     return send(res, 200, "application/json", JSON.stringify({
       ok: true,
