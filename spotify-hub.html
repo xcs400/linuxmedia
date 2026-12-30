@@ -85,7 +85,15 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   .controls button { min-width: 60px; }
   .controls button.main { min-width: 84px; }
   #title { font-size: 1.15rem; }
-  #libtabs button { font-size: .9rem; padding: 8px 4px; }
+  /* Largeur contrôlée : rien ne doit dépasser la largeur de l'écran */
+  #layout > *, aside, section, section > .card { min-width: 0; width: 100%; max-width: 100%; }
+  #libtabs { width: 100%; }
+  #libtabs button { flex: 1 1 0; min-width: 0; font-size: .9rem; padding: 8px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #liblist { width: 100%; overflow-x: hidden; }
+  #liblist li { min-width: 0; max-width: 100%; }
+  #liblist .meta { flex: 1 1 0; min-width: 0; width: 0; }
+  #liblist .meta .name, #liblist .meta .sub { max-width: 100%; }
+  #liblist img, #liblist .ph { flex: 0 0 42px; }
   #grabbar { flex-direction: column; align-items: stretch; gap: 6px; }
   #grabbar button { width: 100%; }
   #grabinfo, #libstatus, #recinfo { font-size: .9rem; overflow-wrap: anywhere; }
