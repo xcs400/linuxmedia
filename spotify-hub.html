@@ -732,6 +732,8 @@ function playRecording(artist, title) {
   if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
+  // Spotify (Chromium du serveur) se met en pause : sinon on entend le titre en direct en plus
+  fetch("/api/spotify/pause", { method: "POST" }).catch(() => {});
   if (!recWsApplying) {
     recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
   }
