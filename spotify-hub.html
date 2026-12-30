@@ -316,21 +316,71 @@ function playlistItems() {
   return memoOnly ? all.filter((it) => playlistsCache[playlistIdOf(it.href)]) : all;
 }
 
+// Mode « grabbés seulement » : la liste affiche les titres déjà grabbés, lus dans le mini-lecteur.
+// Aucune interaction avec Spotify (pas de navigation, pas de lecture Spotify).
+function grabbedTracksList() {
+  const out = [];
+  if (libTab === "artists") {
+    const g = grabbedArtistSet();
+    for (const artist of Object.keys(catalogCache)) {
+      if (!g.has(normTxt(artist))) continue;
+      for (const title of Object.keys(catalogCache[artist])) {
+        const e = catalogCache[artist][title];
+        if (e.grab && e.fichier) out.push({ artist, title, sub: "" });
+      }
+    }
+    out.sort((a, b) => a.artist.localeCompare(b.artist, "fr") || a.title.localeCompare(b.title, "fr"));
+  } else {
+    // Playlists : titres grabbés des playlists mémorisées, chacun une seule fois
+    const seen = new Set();
+    for (const id of Object.keys(playlistsCache)) {
+      const pl = playlistsCache[id];
+      for (const t of pl.tracks) {
+        const k = trackKey(t.artist, t.title);
+        const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
+        if (e && e.grab && e.fichier && !seen.has(k)) {
+          seen.add(k);
+          out.push({ artist: t.artist, title: t.title, sub: pl.name });
+        }
+      }
+    }
+  }
+  return out.filter((t) => matchFilter(t.title, t.artist, t.sub));
+}
+
+function renderGrabbedList() {
+  const ul = $("liblist");
+  ul.replaceChildren();
+  const tracks = grabbedTracksList();
+  tracks.forEach((t) => {
+    const li = document.createElement("li");
+    const ph = document.createElement("div");
+    ph.className = "ph";
+    ph.textContent = "🎵";
+    const meta = document.createElement("div");
+    meta.className = "meta";
+    const name = document.createElement("span");
+    name.className = "name";
+    const playing = recCurrent && recCurrent.artist === t.artist && recCurrent.title === t.title;
+    name.textContent = (playing ? "▶ " : "") + t.title;
+    const sub = document.createElement("span");
+    sub.className = "sub";
+    sub.textContent = t.sub ? `${t.artist} · ${t.sub}` : t.artist;
+    meta.append(name, sub);
+    li.append(ph, meta);
+    li.onclick = () => playRecording(t.artist, t.title);
+    ul.append(li);
+  });
+  $("libstatus").textContent = `${tracks.length} titre(s) grabbé(s) — lecture dans le mini-lecteur`;
+}
+
 function renderLibrary() {
   renderGrabBar();
   if (libTab === "catalog") return renderCatalog();
+  if (grabOnly) return renderGrabbedList();
   const ul = $("liblist");
   ul.replaceChildren();
   let items = libTab === "artists" ? library.artists : playlistItems();
-  if (grabOnly) {
-    if (libTab === "artists") {
-      const g = grabbedArtistSet();
-      items = items.filter((it) => g.has(normTxt(it.name)));
-    } else {
-      const g = grabbedPlaylistSet();
-      items = items.filter((it) => g.has(playlistIdOf(it.href)));
-    }
-  }
   items = items.filter((it) => matchFilter(it.name, it.subtitle));
   items.forEach((it) => {
     const li = document.createElement("li");
