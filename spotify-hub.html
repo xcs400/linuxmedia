@@ -449,6 +449,21 @@ function updateSelHead() {
     selimg.hidden = false;
   } else {
     selimg.hidden = true;
+    // Pas d'image : afficher un placeholder cliquable pour forcer MusicBrainz
+    const key = grabSel && grabSel.key;
+    if (key && selimg.parentNode) {
+      const ph = placeholderFor(async () => {
+        const titles = catalogCache[key] || {};
+        const ent = Object.values(titles).find((x) => x.grab && x.fichier);
+        if (ent) {
+          failedCovers.delete(key);
+          await fetchTags(key, ent.title);
+          renderLibrary();
+          renderList();
+        }
+      });
+      selimg.parentNode.replaceChild(ph, selimg);
+    }
   }
   $("selname").textContent = grabSel ? grabSel.label : "";
 }
@@ -921,6 +936,17 @@ function renderRecInfo(artist, title) {
     };
     cov.src = `/covers/${encodeURIComponent(coverKey)}.jpg`;
     cov.hidden = false;
+  } else {
+    cov.hidden = true;
+    const ph = placeholderFor(async () => {
+      failedCovers.delete(coverKey);
+      await fetchTags(artist, title);
+      renderRecInfo(artist, title);
+      renderCatalog();
+    });
+    if (!cov.nextSibling || !cov.nextSibling.classList.contains("ph")) {
+      cov.parentNode.insertBefore(ph, cov.nextSibling);
+    }
   }
 }
 
