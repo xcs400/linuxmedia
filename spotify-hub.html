@@ -440,6 +440,8 @@ function updateSelHead() {
     if (failedCovers.has(key)) img = null;
   }
   selimg.removeAttribute("src");
+  // Placeholder 🎤 de l'en-tête : créé une fois, caché si une vraie image s'affiche
+  let ph = selimg.parentNode.querySelector(".ph-selhead");
   if (img) {
     selimg.onerror = () => {
       if (img.includes("/covers/")) failedCovers.add(decodeURIComponent(img.split("/covers/")[1]));
@@ -447,13 +449,12 @@ function updateSelHead() {
     };
     selimg.src = img;
     selimg.hidden = false;
+    if (ph) ph.hidden = true; // vraie image → masquer le 🎤
   } else {
     selimg.hidden = true;
-    selimg.removeAttribute("src");
-    // Pas d'image : afficher un placeholder cliquable pour forcer MusicBrainz
+    // Pas d'image : afficher le placeholder cliquable pour forcer MusicBrainz
     const key = grabSel && grabSel.key;
     if (key) {
-      let ph = selimg.parentNode.querySelector(".ph-selhead");
       if (!ph) {
         ph = placeholderFor(async () => {
           const titles = catalogCache[key] || {};
@@ -470,9 +471,6 @@ function updateSelHead() {
       }
       ph.hidden = false;
     }
-    // Cacher le placeholder si on affiche une vraie image
-    const existingPh = selimg.parentNode.querySelector(".ph-selhead");
-    if (img && existingPh) existingPh.hidden = true;
   }
   $("selname").textContent = grabSel ? grabSel.label : "";
 }
@@ -950,20 +948,21 @@ function renderRecInfo(artist, title) {
   } else {
     cov.hidden = true;
     cov.removeAttribute("src");
-    const phKey = "ph-cover-" + coverKey;
-    let ph = document.getElementById(phKey);
-    if (!ph) {
-      ph = placeholderFor(async () => {
-        failedCovers.delete(coverKey);
-        await fetchTags(artist, title);
-        renderRecInfo(artist, title);
-        renderCatalog();
-      });
-      ph.id = phKey;
-      ph.style.marginLeft = "8px";
-      cov.parentNode.insertBefore(ph, cov.nextSibling);
-    }
-    ph.hidden = false;
+  }
+  // Un seul placeholder 🎤 pour le mini-lecteur : réutilisé, jamais empilé.
+  // Visible seulement si le titre courant n'a pas de pochette.
+  let mph = document.getElementById("ph-rec-cover");
+  if (mph) mph.remove();
+  if (!t.cover) {
+    mph = placeholderFor(async () => {
+      failedCovers.delete(coverKey);
+      await fetchTags(artist, title);
+      renderRecInfo(artist, title);
+      renderCatalog();
+    });
+    mph.id = "ph-rec-cover";
+    mph.style.marginLeft = "8px";
+    cov.parentNode.insertBefore(mph, cov.nextSibling);
   }
 }
 
