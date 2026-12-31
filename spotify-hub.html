@@ -44,12 +44,12 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #refreshlib { padding: 4px 10px; font-size: .95rem; }
 #memobox { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin: 4px 0; cursor: pointer; }
 #libfilter { flex: 1 1 auto; min-width: 0; min-height: 34px; margin-right: 6px; font-size: .95rem; }
-#liblist, #list { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
-#liblist, #list li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
-#liblist, #list li:hover { background: #2a2a2a; }
+:is(#liblist, #list) { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
+:is(#liblist, #list) li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+:is(#liblist, #list) li:hover { background: #2a2a2a; }
 .cat-head input[type="checkbox"], .cat-row input[type="checkbox"] { width: auto; flex: none; padding: 0; margin: 0; }
-#liblist, #list li.cat-artist { display: block; cursor: default; padding: 6px 4px; border-bottom: 1px solid #2a2a2a; }
-#liblist, #list li.cat-artist:hover { background: none; }
+:is(#liblist, #list) li.cat-artist { display: block; cursor: default; padding: 6px 4px; border-bottom: 1px solid #2a2a2a; }
+:is(#liblist, #list) li.cat-artist:hover { background: none; }
 .cat-head { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .cat-head .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 22px; font-size: .9rem; }
@@ -75,11 +75,11 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
 .cat-row .trash { color: #e22134; cursor: pointer; flex: none; font-size: 1.1rem; padding-right: 4px; user-select: none; }
 .cat-row .trash:hover { color: #ff5b5f; transform: scale(1.25); }
-#liblist, #list img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
-#liblist, #list .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
-#liblist, #list .meta { min-width: 0; }
-#liblist, #list .meta .name { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#liblist, #list .meta .sub { display: block; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#liblist, #list) img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
+:is(#liblist, #list) .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
+:is(#liblist, #list) .meta { min-width: 0; }
+:is(#liblist, #list) .meta .name { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(#liblist, #list) .meta .sub { display: block; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Attribut hidden toujours respecté (évite qu'une règle display:flex l'annule) */
 [hidden] { display: none !important; }
@@ -104,15 +104,15 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   #layout > *, aside, section, section > .card { min-width: 0; width: 100%; max-width: 100%; }
   #libtabs { width: 100%; }
   #libtabs button { flex: 1 1 0; min-width: 0; font-size: .9rem; padding: 8px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #liblist, #list { width: 100%; overflow-x: hidden; }
-  #liblist, #list li { min-width: 0; max-width: 100%; }
-  #liblist, #list .meta { flex: 1 1 0; min-width: 0; width: 0; }
-  #liblist, #list .meta .name, #liblist, #list .meta .sub { max-width: 100%; }
-  #liblist, #list img, #liblist, #list .ph { flex: 0 0 42px; }
+  :is(#liblist, #list) { width: 100%; overflow-x: hidden; }
+  :is(#liblist, #list) li { min-width: 0; max-width: 100%; }
+  :is(#liblist, #list) .meta { flex: 1 1 0; min-width: 0; width: 0; }
+  :is(#liblist, #list) .meta .name, :is(#liblist, #list) .meta .sub { max-width: 100%; }
+  :is(#liblist, #list) img, :is(#liblist, #list) .ph { flex: 0 0 42px; }
   #grabbar { flex-direction: column; align-items: stretch; gap: 6px; }
   #grabbar button { width: 100%; }
   #grabinfo, #libstatus, #recinfo { font-size: .9rem; overflow-wrap: anywhere; }
-  #liblist, #list { max-height: 60vh; overscroll-behavior: contain; } /* le défilement de la liste ne fait pas défiler la page */
+  :is(#liblist, #list) { max-height: 60vh; overscroll-behavior: contain; } /* le défilement de la liste ne fait pas défiler la page */
   #list, ul.results { max-height: 45vh; }
   .cat-row { padding: 6px 4px 6px 18px; align-items: flex-start; }
   .cat-row .t { white-space: normal; overflow-wrap: anywhere; }
