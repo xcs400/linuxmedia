@@ -241,6 +241,11 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   #minibox #recseek { display: none !important; }
   #toprow #recvolume { width: 260px; }
 }
+
+/* Live : la barre native du flux (sans durée) est masquée ; la barre pleine largeur montre la progression Spotify */
+#player::-webkit-media-controls-timeline { display: none !important; }
+#player::-webkit-media-controls-timeline-container { display: none !important; }
+body[data-mode^="live"] #minibox #recseek { display: block !important; }
 </style>
 </head>
 <body>
@@ -269,7 +274,7 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
         <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
         <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
       </div>
-      <input type="range" id="recseek" class="m-mp3" min="0" max="1000" step="1" value="0" aria-label="Position dans le morceau">
+      <input type="range" id="recseek" min="0" max="1000" step="1" value="0" aria-label="Position dans le morceau">
       <div id="nowline"><span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
       <div id="recinfo" class="muted m-mp3" hidden></div>
     </div>
@@ -1094,12 +1099,17 @@ function render() {
   if (mode === "mp3") {
     $("title").textContent = recCurrent ? recCurrent.title : "Rien en lecture";
     $("artist").textContent = recCurrent ? recCurrent.artist : "";
+    $("recseek").disabled = false; // barre de position : enregistrement (modifiable)
     // Pochette : celle de l'enregistrement joué (définie par playRecording) ; sans enregistrement, rien
     if (!recCurrent) { $("reccover").hidden = true; }
     showError("");
   } else {
     $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
     $("artist").textContent = state.artist || "";
+    // Live : barre de position = progression du morceau sur Spotify (lecture seule)
+    const seekBar = $("recseek");
+    seekBar.disabled = true;
+    seekBar.value = state.position != null && state.duration ? Math.round((state.position / state.duration) * 1000) : 0;
     // Live : pochette du morceau en cours sur Spotify
     const cov = $("reccover");
     if (state.cover) {

@@ -83,7 +83,15 @@ function readNowPlaying(page) {
       ['[data-testid="cover-art-image"] img', '[data-testid="now-playing-widget-v2"] img']
         .map((sel) => document.querySelector(sel)?.src)
         .find((src) => src && /^https?:/.test(src)) || null;
-    return { title: title || fallback, artist: artist || null, playing, href: link?.href || null, cover };
+    // Position et durée (m:ss ou h:mm:ss) lues dans la barre de lecture Spotify
+    const toSec = (t) => {
+      if (!t) return null;
+      const parts = t.trim().split(":").map(Number);
+      return parts.some(isNaN) ? null : parts.reduce((acc, v) => acc * 60 + v, 0);
+    };
+    const position = toSec(document.querySelector('[data-testid="playback-position"]')?.textContent);
+    const duration = toSec(document.querySelector('[data-testid="playback-duration"]')?.textContent);
+    return { title: title || fallback, artist: artist || null, playing, href: link?.href || null, cover, position, duration };
   });
 }
 
