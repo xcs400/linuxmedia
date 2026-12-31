@@ -738,6 +738,7 @@ function renderGrabBar() {
 }
 
 let recCurrent = null; // { artist, title } : enregistrement en cours dans le mini-lecteur
+let failedCovers = new Set(); // pochettes déjà en 404 : on ne les réessaie jamais
 
 // ================================================================
 // WEBSOCKET CLIENT : synchro du mini-lecteur entre tous les UI
@@ -867,9 +868,13 @@ function renderRecInfo(artist, title) {
   const cov = $("reccover");
   cov.hidden = true;
   cov.removeAttribute("src");
-  if (t.cover) {
-    cov.onerror = () => (cov.hidden = true);
-    cov.src = `/covers/${encodeURIComponent(e.fichier)}.jpg`;
+  const coverKey = e.fichier;
+  if (t.cover && !failedCovers.has(coverKey)) {
+    cov.onerror = () => {
+      failedCovers.add(coverKey);
+      cov.hidden = true;
+    };
+    cov.src = `/covers/${encodeURIComponent(coverKey)}.jpg`;
     cov.hidden = false;
   }
 }
