@@ -157,6 +157,13 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 body:not([data-mode="mp3"]) .m-mp3 { display: none !important; }
 body[data-mode="mp3"] .m-live, body[data-mode="mp3"] .m-spot, body[data-mode="mp3"] .m-grab { display: none !important; }
 body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { display: none !important; }
+/* En mode Live, le filtre de la colonne gauche ne sert à rien :
+   c'est l'input « Filtrer la liste… » de la section qui filtre (playlist ou catalogue) */
+body:not([data-mode="mp3"]) #libhead { display: none !important; }
+/* Live + Grab : une seule colonne, largeur contenue et centrée sur PC (l'aside est quasi vide) */
+body[data-mode="live-grab"] #layout { grid-template-columns: 1fr; max-width: 860px; width: 100%; margin: 0 auto; }
+body[data-mode="live-grab"] aside { display: flex; align-items: center; gap: 8px; }
+body[data-mode="live-grab"] #grabmode { width: auto; margin: 0; flex: none; }
 @media (max-width: 800px) {
   #layout { display: flex; flex-direction: column; gap: 10px; }
   aside { order: 1; }
@@ -801,6 +808,18 @@ function recWsApply(msg) {
       const vbox = $("recvolume");
       if (vbox && mode === "mp3") { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
     }
+    // Mode MP3/Live et vue Grab : appliqués sur tous les clients
+    if (msg.grabView !== undefined && msg.grabView !== grabView) {
+      grabView = msg.grabView;
+      // si le mode ne change pas aussi, on applique la vue Grab directement
+      if (msg.mode === undefined || msg.mode === mode) {
+        applyBodyMode();
+        lastKey = "";
+        renderGrabBar();
+        refreshUI();
+      }
+    }
+    if (msg.mode !== undefined && msg.mode !== mode) setMode(msg.mode, true);
     // Position : on ne recale que sur un événement explicite (seek, changement de titre,
     // reprise de lecture). Pendant une lecture normale, la position du serveur peut
     // être en retard de plusieurs secondes : la recaler provoquait des sauts en arrière.
@@ -1162,7 +1181,13 @@ function renderList() {
     : "Aucune liste ouverte : cherche un titre ou ouvre une playlist dans Chromium.";
 }
 
-$("filter").oninput = () => { lastKey = ""; renderList(); };
+$("filter").oninput = () => {
+  // En mode Grab, le catalogue est filtré par libFilter (matchFilter) :
+  // on y reporte la valeur de l'input « Filtrer la liste… » de la section
+  if (mode === "live" && grabView) libFilter = $("filter").value;
+  lastKey = "";
+  renderList();
+};
 
 async function poll() {
   try {
@@ -1260,7 +1285,7 @@ function applyBodyMode() {
   $("mode-mp3").classList.toggle("active", mode === "mp3");
   $("mode-live").classList.toggle("active", mode === "live");
 }
-function setMode(m) {
+function setMode(m, viaWs) {
   mode = m;
   grabOnly = m === "mp3";
   if (m === "live") { recPlayer.pause(); liveStart(); }
@@ -1269,6 +1294,8 @@ function setMode(m) {
   lastKey = "";
   refreshUI();
   render();
+  // Diffuse le changement de mode aux autres clients (sauf si on applique un msg distant)
+  if (!viaWs && !recWsApplying) recWsSend("mode", { mode: m, grabView });
 }
 $("mode-mp3").onclick = () => setMode("mp3");
 $("mode-live").onclick = () => setMode("live");
@@ -1278,6 +1305,7 @@ $("grabmode").onclick = () => {
   lastKey = "";
   renderGrabBar();
   refreshUI();
+  if (!recWsApplying) recWsSend("mode", { mode, grabView });
 };
 
 loadLibrary();
