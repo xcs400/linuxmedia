@@ -42,14 +42,14 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #libhead { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
 #libstatus { color: var(--muted); font-size: .8rem; }
 #refreshlib { padding: 4px 10px; font-size: .95rem; }
-#memobox, #grabbox { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin: 4px 0; cursor: pointer; }
+#memobox { display: flex; align-items: center; gap: 6px; font-size: .85rem; color: var(--muted); margin: 4px 0; cursor: pointer; }
 #libfilter { flex: 1 1 auto; min-width: 0; min-height: 34px; margin-right: 6px; font-size: .95rem; }
-#liblist { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
-#liblist li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
-#liblist li:hover { background: #2a2a2a; }
+#liblist, #list { list-style: none; margin: 0; padding: 0; max-height: 70vh; overflow: auto; }
+#liblist, #list li { display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: 6px; cursor: pointer; }
+#liblist, #list li:hover { background: #2a2a2a; }
 .cat-head input[type="checkbox"], .cat-row input[type="checkbox"] { width: auto; flex: none; padding: 0; margin: 0; }
-#liblist li.cat-artist { display: block; cursor: default; padding: 6px 4px; border-bottom: 1px solid #2a2a2a; }
-#liblist li.cat-artist:hover { background: none; }
+#liblist, #list li.cat-artist { display: block; cursor: default; padding: 6px 4px; border-bottom: 1px solid #2a2a2a; }
+#liblist, #list li.cat-artist:hover { background: none; }
 .cat-head { display: flex; align-items: center; gap: 8px; font-weight: 600; }
 .cat-head .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cat-row { display: flex; align-items: center; gap: 8px; padding: 3px 8px 3px 22px; font-size: .9rem; }
@@ -75,11 +75,11 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 .cat-row .t.rec { cursor: pointer; color: var(--accent); }
 .cat-row .trash { color: #e22134; cursor: pointer; flex: none; font-size: 1.1rem; padding-right: 4px; user-select: none; }
 .cat-row .trash:hover { color: #ff5b5f; transform: scale(1.25); }
-#liblist img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
-#liblist .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
-#liblist .meta { min-width: 0; }
-#liblist .meta .name { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-#liblist .meta .sub { display: block; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#liblist, #list img { width: 42px; height: 42px; border-radius: 6px; object-fit: cover; flex-shrink: 0; background: #282828; }
+#liblist, #list .ph { width: 42px; height: 42px; border-radius: 6px; background: #282828; flex-shrink: 0; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 1.2rem; }
+#liblist, #list .meta { min-width: 0; }
+#liblist, #list .meta .name { display: block; font-size: .95rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#liblist, #list .meta .sub { display: block; color: var(--muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 /* Attribut hidden toujours respecté (évite qu'une règle display:flex l'annule) */
 [hidden] { display: none !important; }
@@ -104,15 +104,15 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   #layout > *, aside, section, section > .card { min-width: 0; width: 100%; max-width: 100%; }
   #libtabs { width: 100%; }
   #libtabs button { flex: 1 1 0; min-width: 0; font-size: .9rem; padding: 8px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  #liblist { width: 100%; overflow-x: hidden; }
-  #liblist li { min-width: 0; max-width: 100%; }
-  #liblist .meta { flex: 1 1 0; min-width: 0; width: 0; }
-  #liblist .meta .name, #liblist .meta .sub { max-width: 100%; }
-  #liblist img, #liblist .ph { flex: 0 0 42px; }
+  #liblist, #list { width: 100%; overflow-x: hidden; }
+  #liblist, #list li { min-width: 0; max-width: 100%; }
+  #liblist, #list .meta { flex: 1 1 0; min-width: 0; width: 0; }
+  #liblist, #list .meta .name, #liblist, #list .meta .sub { max-width: 100%; }
+  #liblist, #list img, #liblist, #list .ph { flex: 0 0 42px; }
   #grabbar { flex-direction: column; align-items: stretch; gap: 6px; }
   #grabbar button { width: 100%; }
   #grabinfo, #libstatus, #recinfo { font-size: .9rem; overflow-wrap: anywhere; }
-  #liblist { max-height: 60vh; overscroll-behavior: contain; } /* le défilement de la liste ne fait pas défiler la page */
+  #liblist, #list { max-height: 60vh; overscroll-behavior: contain; } /* le défilement de la liste ne fait pas défiler la page */
   #list, ul.results { max-height: 45vh; }
   .cat-row { padding: 6px 4px 6px 18px; align-items: flex-start; }
   .cat-row .t { white-space: normal; overflow-wrap: anywhere; }
@@ -123,67 +123,119 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
   #searchbox, #filter { font-size: 16px; } /* évite le zoom automatique d'iOS */
   #recplayer { height: 44px; }
 }
+
+/* ================= Disposition v2 : barre du haut + MP3 / Live ================= */
+[hidden] { display: none !important; }
+#page { display: flex; flex-direction: column; gap: 12px; }
+#topbar { display: flex; flex-direction: column; gap: 8px; }
+#ctl1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#ctl1 audio { flex: 1 1 320px; min-width: 0; height: 40px; }
+#ctl1 button { min-width: 44px; }
+#ctl1 #reccover { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
+#ctl2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+#modeswitch { display: flex; gap: 6px; }
+#modeswitch button { padding: 6px 12px; border-radius: 999px; }
+#modeswitch button.active { background: var(--accent); color: #000; font-weight: 600; }
+#nowline { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#nowline #title { font-weight: 600; }
+#nowsrc { margin-right: 6px; }
+#selhead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+#selhead img { width: 56px; height: 56px; border-radius: 6px; object-fit: cover; }
+#selname { font-weight: 600; font-size: 1.05rem; }
+#catcontrols { margin-bottom: 6px; }
+#results { list-style: none; margin: 8px 0 0; padding: 0; max-height: 60vh; overflow: auto; }
+#results li { padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+#results li:hover { background: #2a2a2a; }
+#results .name { display: block; }
+#results .muted { font-size: .8rem; }
+#grabmode { width: 100%; margin: 6px 0; }
+#grabmode.on { background: var(--accent); color: #000; }
+/* visibilité selon le mode (attribut data-mode du body) */
+body:not([data-mode="mp3"]) .m-mp3 { display: none !important; }
+body[data-mode="mp3"] .m-live, body[data-mode="mp3"] .m-spot, body[data-mode="mp3"] .m-grab { display: none !important; }
+body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { display: none !important; }
+@media (max-width: 800px) {
+  #layout { display: flex; flex-direction: column; gap: 10px; }
+  aside { order: 1; }
+  section { display: block; order: 2; }
+  #ctl1 audio { flex-basis: 100%; order: 10; }
+  #liblist { display: flex; flex-direction: column; flex-wrap: wrap; height: 236px; max-height: none; overflow-x: auto; overflow-y: hidden; align-content: flex-start; }
+  #liblist li { width: 104px; height: 116px; flex: 0 0 auto; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: 4px; }
+  #liblist img, #liblist .ph { width: 64px; height: 64px; flex: 0 0 64px; }
+  #liblist .meta { width: 100%; }
+}
 </style>
 </head>
 <body>
-<div id="layout">
-  <aside>
-    <div class="card">
+<div id="page">
+  <header id="topbar" class="card">
+    <div id="ctl1">
+      <img id="reccover" alt="Pochette" hidden>
+      <button id="prev" class="m-live" title="Précédent (Spotify)">⏮</button>
+      <button id="recprev" class="m-mp3" title="Morceau précédent">⏮</button>
+      <audio id="recplayer" class="m-mp3" controls hidden></audio>
+      <audio id="player" class="m-live" controls></audio>
+      <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
+      <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
+    </div>
+    <div id="ctl2">
+      <div id="modeswitch">
+        <button id="mode-mp3" class="active">MP3</button>
+        <button id="mode-live">Live (Icecast)</button>
+      </div>
+      <div id="nowline"><span id="nowsrc" class="muted"></span> <span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
+    </div>
+    <div id="recvolume-box" class="m-mp3">
+      <span>🔊</span>
+      <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
+      <span id="recvolume-val">100%</span>
+      <span id="rectime">--:-- / --:--</span>
+    </div>
+    <div id="recinfo" class="muted m-mp3" hidden></div>
+    <div id="error"></div>
+  </header>
+
+  <div id="layout">
+    <aside class="card">
       <div id="libhead">
         <input id="libfilter" type="search" placeholder="🔍 Filtrer…" autocomplete="off" aria-label="Filtrer la liste">
         <button id="refreshlib" title="Rafraîchir depuis Spotify">↻</button>
       </div>
-      <div id="libtabs">
+      <button id="grabmode" class="m-live">Mode Grab : inactif</button>
+      <div id="libtabs" class="m-mp3">
         <button id="tab-artists" class="active">Artistes</button>
         <button id="tab-playlists">Playlists</button>
-        <button id="tab-catalog">Catalogue</button>
       </div>
-      <div id="grabbar" hidden>
-        <button id="grabbtn">● Grab</button>
-        <button id="analyzebtn">🔎 Analyser la qualité</button>
-        <span id="grabinfo" class="muted"></span>
+      <label id="memobox" class="m-mp3" hidden><input type="checkbox" id="memoonly"> Mémorisées seulement (playlists.json)</label>
+      <div class="m-spot">
+        <input id="searchbox" type="search" placeholder="🔍 Rechercher sur Spotify…" autocomplete="off">
+        <div id="searchstatus" class="muted"></div>
+        <ul id="results"></ul>
       </div>
-      <div id="catfilter" hidden>
-        <button data-f="all" class="active">Tous</button>
-        <button data-f="grabbed">Grabbés</button>
-        <button data-f="free">Non grabbés</button>
-        <select id="catplaylist" title="Filtrer par playlist">
-          <option value="">Tous les artistes</option>
-        </select>
-      </div>
-      <label id="grabbox" hidden><input type="checkbox" id="grabonly"> Grabbés seulement</label>
-      <label id="memobox" hidden><input type="checkbox" id="memoonly"> Mémorisées seulement (playlists.json)</label>
-      <div id="libstatus"></div>
-      <ul id="liblist"></ul>
-    </div>
-  </aside>
+      <div id="libstatus" class="m-mp3"></div>
+      <ul id="liblist" class="m-mp3"></ul>
+    </aside>
 
-  <section>
-    <div class="card">
-      <div id="title">Chargement…</div>
-      <div id="artist"></div>
-        <img id="reccover" alt="Pochette" hidden>
-        <div id="recnav" hidden style="display:flex;gap:8px;justify-content:center;margin-top:6px;">
-          <button id="recprev" title="Morceau précédent">⏮</button>
-          <button id="recnext" title="Morceau suivant">⏭</button>
+    <section class="card">
+      <div id="selhead" class="m-mp3"><img id="selimg" alt="" hidden><div id="selname"></div></div>
+      <div id="catcontrols" class="m-grab">
+        <div id="catfilter" hidden>
+          <button data-f="all" class="active">Tous</button>
+          <button data-f="grabbed">Grabbés</button>
+          <button data-f="free">Non grabbés</button>
+          <select id="catplaylist" title="Filtrer par playlist"><option value="">Tous les artistes</option></select>
         </div>
-        <audio id="recplayer" controls hidden></audio>
-        <div id="recvolume-box" style="display:flex;align-items:center;gap:6px;margin-top:6px;">
-          <span style="font-size:.75rem;color:var(--muted);white-space:nowrap;">🔊</span>
-          <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
-          <span id="recvolume-val" style="font-size:.75rem;color:var(--muted);min-width:24px;text-align:right;">100%</span>
-          <span id="rectime" style="font-size:.75rem;color:var(--muted);margin-left:8px;white-space:nowrap;">--:-- / --:--</span>
+        <div id="grabbar" hidden>
+          <button id="grabbtn">● Grab</button>
+          <button id="analyzebtn">🔎 Analyser la qualité</button>
+          <span id="grabinfo" class="muted"></span>
         </div>
-        <div id="recinfo" class="muted" hidden></div>
-      <div id="error"></div>
-    </div>
-
-    <div class="card">
+      </div>
       <input id="filter" placeholder="Filtrer la liste…">
       <div class="muted" id="listinfo" style="margin-top:8px"></div>
       <ul id="list"></ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>
 
 <script>
@@ -226,15 +278,9 @@ $("memoonly").onchange = () => {
 };
 
 // Filtre « grabbés seulement » : artiste si un de ses titres est grabbé, playlist si un de ses titres l'est
-let grabOnly = false;
-$("grabonly").onchange = () => {
-  grabOnly = $("grabonly").checked;
-  lastKey = "";
-  renderLibrary();
-  renderList();
-  render();
-};
-grabOnly = $("grabonly").checked; // synchro avec la case au chargement
+let grabOnly = true; // true = mode MP3 (artistes / playlists avec titres grabbés)
+let mode = "mp3";    // "mp3" | "live"
+let grabView = false; // mode Live : false = recherche + liste Spotify ; true = catalogue
 function grabbedArtistSet() {
   const set = new Set();
   for (const artist of Object.keys(catalogCache))
@@ -259,8 +305,7 @@ const matchFilter = (...parts) => {
 };
 $("libfilter").oninput = () => {
   libFilter = $("libfilter").value;
-  if (libTab === "catalog") renderCatalog();
-  else renderLibrary();
+  refreshUI();
 };
 
 // Playlists : celles du panneau Spotify + celles mémorisées (playlists.json) absentes du panneau
@@ -293,8 +338,15 @@ function selKeyFor(it) {
 function isGrabSel(it) {
   return !!grabSel && grabSel.kind === (libTab === "artists" ? "artist" : "playlist") && grabSel.key === selKeyFor(it);
 }
+function updateSelHead() {
+  const img = grabSel && grabSel.img;
+  $("selimg").src = img || "";
+  $("selimg").hidden = !img;
+  $("selname").textContent = grabSel ? grabSel.label : "";
+}
 function selectGrab(it) {
-  grabSel = { kind: libTab === "artists" ? "artist" : "playlist", key: selKeyFor(it), label: it.name };
+  grabSel = { kind: libTab === "artists" ? "artist" : "playlist", key: selKeyFor(it), label: it.name, img: it.img || fallbackImg(it) };
+  updateSelHead();
   lastKey = "";
   renderLibrary();
   renderList();
@@ -325,6 +377,7 @@ function grabTracksOf(sel) {
 }
 
 function renderMp3List() {
+  updateSelHead();
   const q = $("filter").value.trim().toLowerCase();
   const playingKey = recCurrent ? recCurrent.artist + "\u0000" + recCurrent.title : "";
   const key = "mp3|" + JSON.stringify(grabSel) + "|" + q + "|" + playingKey + "|" + catVer + "|" + plVer;
@@ -373,7 +426,7 @@ function placeholderFor() {
 
 function renderLibrary() {
   renderGrabBar();
-  if (libTab === "catalog") return renderCatalog();
+  if (mode !== "mp3") return;
   const ul = $("liblist");
   ul.replaceChildren();
   let items = libTab === "artists" ? library.artists : playlistItems();
@@ -540,7 +593,7 @@ async function syncCatalog(force = false) {
       renderGrabBar();
       changed = true;
     }
-    if (changed) renderLibrary(); // renderLibrary redessine aussi le Catalogue si besoin
+    if (changed) refreshUI();
   } catch (e) {
     $("libstatus").textContent = "Serveur injoignable";
   }
@@ -581,11 +634,10 @@ document.querySelectorAll("#catfilter button").forEach((b) => {
 });
 
 function renderGrabBar() {
-  document.body.classList.toggle("catalog-mode", libTab === "catalog");
-  $("grabbar").hidden = libTab !== "catalog";
-  $("memobox").hidden = libTab !== "playlists";
-  $("grabbox").hidden = libTab === "catalog";
-  $("catfilter").hidden = libTab !== "catalog";
+  $("memobox").hidden = !(mode === "mp3" && libTab === "playlists");
+  const grabVisible = mode === "live" && grabView;
+  $("grabbar").hidden = !grabVisible;
+  $("catfilter").hidden = !grabVisible;
   $("grabbtn").textContent = grabStatus.running ? "■ Arrêter le grab" : "● Grab";
   $("grabbtn").classList.toggle("on", grabStatus.running);
   // Pas d'analyse pendant un grab : elle ralentirait l'enregistrement
@@ -748,12 +800,12 @@ async function fetchTags(artist, title) {
 }
 
 function playRecording(artist, title) {
+  if (mode !== "mp3") setMode("mp3"); // un enregistrement se lit dans le mode MP3
   const e = catalogCache[artist] && catalogCache[artist][title];
   if (!e || !e.fichier) return;
   recCurrent = { artist, title };
   const rp = $("recplayer");
   rp.hidden = false;
-  $("recnav").hidden = false;
   renderRecInfo(artist, title);
   // aucun tag, ou recherche précédente sans résultat : (re)lance la recherche MusicBrainz
   if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
@@ -845,11 +897,12 @@ async function postCatalog(path) {
 }
 
 function renderCatalog() {
-  const ul = $("liblist");
+  if (!(mode === "live" && grabView)) return; // le catalogue ne s'affiche qu'en mode Live + Grab
+  const ul = $("list");
   ul.replaceChildren();
   const artists = Object.keys(catalogCache).sort((a, b) => a.localeCompare(b, "fr"));
   const total = artists.reduce((n, a) => n + Object.keys(catalogCache[a]).length, 0);
-  $("libstatus").textContent = total
+  $("listinfo").textContent = total
     ? `${artists.length} artistes · ${total} titres joués`
     : "Catalogue vide : les titres joués apparaîtront ici.";
 
@@ -949,7 +1002,7 @@ function renderCatalog() {
   });
   if (plSet) {
     const p = playlistsCache[catPlaylist];
-    $("libstatus").textContent = `Playlist « ${p.name} » : ${shown} titre(s) affiché(s) sur ${p.tracks.length} mémorisé(s)`;
+    $("listinfo").textContent = `Playlist « ${p.name} » : ${shown} titre(s) affiché(s) sur ${p.tracks.length} mémorisé(s)`;
   }
 }
 
@@ -958,34 +1011,36 @@ setInterval(() => syncCatalog(), 2000);
 $("refreshlib").onclick = refreshLibrary;
 function setLibTab(name) {
   libTab = name;
-  ["artists", "playlists", "catalog"].forEach((n) =>
-    $("tab-" + n).classList.toggle("active", n === name)
-  );
-  // ↻ recharge la liste depuis Spotify : utile pour Artistes / Playlists seulement
-  $("refreshlib").hidden = name === "catalog";
-  if (name === "catalog") loadCatalog().then(renderCatalog);
-  else if (name === "playlists") loadPlaylists().then(renderLibrary);
+  ["artists", "playlists"].forEach((n) => $("tab-" + n).classList.toggle("active", n === name));
+  $("refreshlib").hidden = false;
+  if (name === "playlists") loadPlaylists().then(renderLibrary);
   else renderLibrary();
 }
 $("tab-artists").onclick = () => setLibTab("artists");
 $("tab-playlists").onclick = () => setLibTab("playlists");
-$("tab-catalog").onclick = () => setLibTab("catalog");
 
 // ================================================================
 // ÉTAT DU LECTEUR
 // ================================================================
 function render() {
   // Le titre affiché est celui du mini-lecteur (enregistrement) s'il joue, sinon Spotify
-  $("title").textContent = recCurrent
-    ? recCurrent.title
-    : (grabOnly ? "Rien en lecture" : (state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture")));
-  $("artist").textContent = recCurrent ? recCurrent.artist : (grabOnly ? "" : (state.artist || ""));
-  showError(grabOnly ? "" : (state.error || "")); // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
+  if (mode === "mp3") {
+    $("title").textContent = recCurrent ? recCurrent.title : "Rien en lecture";
+    $("artist").textContent = recCurrent ? recCurrent.artist : "";
+    $("nowsrc").textContent = grabSel ? grabSel.label : "";
+    showError("");
+  } else {
+    $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
+    $("artist").textContent = state.artist || "";
+    $("nowsrc").textContent = "";
+    showError(state.error || "");
+  } // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
 }
 
 function renderList() {
-  if (grabOnly) return renderMp3List();
+  if (mode === "mp3") return renderMp3List();
+  if (grabView) return renderCatalog();
   const q = $("filter").value.trim().toLowerCase();
   const key = JSON.stringify(state.tracks) + "|" + q + "|" + state.title;
   if (key === lastKey) return;
@@ -1027,9 +1082,114 @@ async function poll() {
 
 setInterval(poll, 1500);
 poll();
+// ================================================================
+// MODES : MP3 (enregistrements) / Live (flux Icecast + Spotify)
+// ================================================================
+const STREAM = `http://${location.hostname}:__STREAM_PORT__/stream.mp3`;
+const player = $("player");
+
+function liveStart() {
+  if (!player.getAttribute("src")) player.src = STREAM;
+  player.play().catch(() => {});
+}
+function liveStop() {
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+}
+// Flux Icecast : reconnexion si le flux coupe, et relance si le flux ne progresse plus
+player.addEventListener("error", () => {
+  if (mode !== "live") return;
+  setTimeout(() => { if (mode === "live") { player.removeAttribute("src"); liveStart(); } }, 2000);
+});
+let lastT = -1;
+let lastProgress = Date.now();
+setInterval(() => {
+  if (mode !== "live") return;
+  const t = player.currentTime;
+  if (t > lastT) lastProgress = Date.now();
+  lastT = t;
+  if (player.paused) { player.play().catch(() => {}); lastProgress = Date.now(); return; }
+  if (Date.now() - lastProgress > 8000) { player.removeAttribute("src"); liveStart(); lastProgress = Date.now(); }
+}, 2000);
+
+async function doSearch() {
+  const q = $("searchbox").value.trim();
+  if (!q || searching) return;
+  searching = true;
+  $("searchstatus").textContent = "Recherche en cours…";
+  $("results").replaceChildren();
+  try {
+    const r = await fetch(`/api/search?q=${encodeURIComponent(q)}`);
+    const j = await r.json();
+    if (!j.ok) {
+      $("searchstatus").textContent = "Erreur : " + (j.error || "inconnue");
+    } else {
+      $("searchstatus").textContent =
+        j.results.length ? `${j.results.length} résultat(s) pour « ${j.query} »` : `Aucun résultat pour « ${j.query} »`;
+      renderResults(j.results);
+    }
+  } catch (e) {
+    $("searchstatus").textContent = "Serveur injoignable";
+  } finally {
+    searching = false;
+  }
+}
+
+function renderResults(results) {
+  const ul = $("results");
+  ul.replaceChildren();
+  results.forEach((t) => {
+    const li = document.createElement("li");
+    const name = document.createElement("span");
+    name.className = "name";
+    name.textContent = t.title;
+    const artist = document.createElement("span");
+    artist.className = "muted";
+    artist.textContent = t.artist;
+    li.append(name, artist);
+    li.onclick = () => act(`play-href?href=${encodeURIComponent(t.href)}&title=${encodeURIComponent(t.title)}`);
+    ul.append(li);
+  });
+}
+
+$("searchbox").addEventListener("keydown", (e) => {
+  if (e.key === "Enter") doSearch();
+});
+$("prev").onclick = () => act("prev");
+$("next").onclick = () => act("next");
+
+function applyBodyMode() {
+  document.body.dataset.mode = mode === "mp3" ? "mp3" : (grabView ? "live-grab" : "live-spot");
+  $("grabmode").textContent = grabView ? "Mode Grab : actif" : "Mode Grab : inactif";
+  $("grabmode").classList.toggle("on", grabView);
+  $("mode-mp3").classList.toggle("active", mode === "mp3");
+  $("mode-live").classList.toggle("active", mode === "live");
+}
+function setMode(m) {
+  mode = m;
+  grabOnly = m === "mp3";
+  if (m === "live") { recPlayer.pause(); liveStart(); }
+  else liveStop();
+  applyBodyMode();
+  lastKey = "";
+  refreshUI();
+  render();
+}
+$("mode-mp3").onclick = () => setMode("mp3");
+$("mode-live").onclick = () => setMode("live");
+$("grabmode").onclick = () => {
+  grabView = !grabView;
+  applyBodyMode();
+  lastKey = "";
+  renderGrabBar();
+  refreshUI();
+};
+
 loadLibrary();
 loadPlaylists();
 syncCatalog(true);
+setMode("mp3");
 </script>
 </body>
 </html>
