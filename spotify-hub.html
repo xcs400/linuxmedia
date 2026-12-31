@@ -256,7 +256,7 @@ body[data-mode^="live"] #minibox #recseek { display: block !important; }
         <button id="mode-mp3" class="active">MP3</button>
         <button id="mode-live">Live</button>
       </div>
-      <div id="recvolume-box" class="m-mp3">
+      <div id="recvolume-box">
         <span>🔊</span>
         <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
         <span id="recvolume-val">100%</span>
@@ -797,7 +797,7 @@ function recWsApply(msg) {
     if (msg.volume !== undefined && Math.abs(Number(msg.volume) - recPlayer.volume) > 0.001) {
       recPlayer.volume = Number(msg.volume);
       const vbox = $("recvolume");
-      if (vbox) { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
+      if (vbox && mode === "mp3") { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
     }
     // Position : on ne recale que sur un événement explicite (seek, changement de titre,
     // reprise de lecture). Pendant une lecture normale, la position du serveur peut
@@ -931,11 +931,12 @@ const rp = $("recplayer");
 rp.addEventListener("play", () => { if (!recWsApplying) recWsSend("play"); });
 rp.addEventListener("pause", () => { if (!recWsApplying) recWsSend("pause"); });
 rp.addEventListener("volumechange", () => {
+  if (mode !== "mp3") return; // en Live, le curseur règle seulement le flux local
   const v = rp.volume;
-  $("recvolume").value = v;
-  $("recvolume-val").textContent = Math.round(v * 100) + "%";
+  showVolume(v);
   if (!recWsApplying) recWsSend("volume", { volume: v });
 });
+player.addEventListener("volumechange", () => { if (mode === "live") showVolume(player.volume); });
 rp.addEventListener("timeupdate", () => {
   const t = rp.currentTime;
   const d = rp.duration;
@@ -950,9 +951,15 @@ rp.addEventListener("seeked", () => {
 
 // Contrôle volume manuel : l'event volumechange du lecteur envoie le message WS
 // (on évite ici l'envoi en double — le slider ne fait que changer rp.volume)
+// Curseur de volume : agit sur le lecteur du mode courant (MP3 ou flux Live), jamais sur Spotify
+function showVolume(v) {
+  $("recvolume").value = v;
+  $("recvolume-val").textContent = Math.round(v * 100) + "%";
+}
 $("recvolume").oninput = (ev) => {
-  rp.volume = Number(ev.target.value);
-  $("recvolume-val").textContent = Math.round(rp.volume * 100) + "%";
+  const el = mode === "live" ? player : rp;
+  el.volume = Number(ev.target.value);
+  $("recvolume-val").textContent = Math.round(el.volume * 100) + "%";
 };
 
 // Connexion WebSocket synchro
@@ -1245,6 +1252,7 @@ $("prev").onclick = () => act("prev");
 $("next").onclick = () => act("next");
 
 function applyBodyMode() {
+  showVolume(mode === "live" ? player.volume : recPlayer.volume);
   document.body.dataset.mode = mode === "mp3" ? "mp3" : (grabView ? "live-grab" : "live-spot");
   $("grabmode").textContent = grabView ? "Mode Grab : actif" : "Mode Grab : inactif";
   $("grabmode").classList.toggle("on", grabView);

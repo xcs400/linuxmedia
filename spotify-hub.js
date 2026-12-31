@@ -762,12 +762,35 @@ async function grabLoop() {
   grabState.current = null;
 }
 
+// Volume de Spotify (Chromium du serveur) : réglé par un clic sur sa barre de volume.
+// Ne sert qu'au démarrage d'un grab (le volume de Spotify ne suit pas le lecteur local).
+async function setSpotifyVolume(target) {
+  const page = await getSpotifyPage();
+  const bar = await page.evaluate(() => {
+    const b = document.querySelector('[data-testid="volume-bar"]');
+    if (!b) return null;
+    const r = b.getBoundingClientRect();
+    return { x: r.left, y: r.top + r.height / 2, w: r.width };
+  });
+  if (!bar || !bar.w) throw new Error("barre de volume Spotify introuvable");
+  await page.mouse.click(bar.x + bar.w * (target / 100), bar.y);
+  await new Promise((r) => setTimeout(r, 300));
+  const now = await page.evaluate(() => {
+    const sl = document.querySelector('[data-testid="volume-bar"] [role="slider"]');
+    return sl ? Number(sl.getAttribute("aria-valuenow")) : null;
+  });
+  console.log(`[volume Spotify] réglé à ${target}% (lu : ${now ?? "?"}%)`);
+  return now;
+}
+
 function startGrab() {
   if (grabState.running) return;
   grabState.running = true;
   grabState.stop = false;
   grabState.error = null;
-  grabPromise = grabLoop();
+  grabPromise = setSpotifyVolume(80)
+    .catch((e) => console.error("[volume Spotify]", e.message))
+    .then(() => grabLoop());
 }
 
 async function stopGrab() {
