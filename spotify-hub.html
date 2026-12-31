@@ -231,9 +231,16 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   #minibox #recinfo { grid-column: 2; grid-row: 4; }
 }
 
-/* Barre de position du lecteur natif masquée (la barre pleine largeur la remplace) — Chromium */
-#recplayer::-webkit-media-controls-timeline { display: none !important; }
-#recplayer::-webkit-media-controls-timeline-container { display: none !important; }
+/* Mobile : la barre pleine largeur remplace la barre du lecteur natif (Chromium) */
+@media (max-width: 800px) {
+  #recplayer::-webkit-media-controls-timeline { display: none !important; }
+  #recplayer::-webkit-media-controls-timeline-container { display: none !important; }
+}
+/* Grand écran : barre du lecteur natif visible, volume plus long, barre pleine largeur masquée */
+@media (min-width: 801px) {
+  #minibox #recseek { display: none !important; }
+  #toprow #recvolume { width: 260px; }
+}
 </style>
 </head>
 <body>
