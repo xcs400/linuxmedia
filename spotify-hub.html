@@ -527,10 +527,15 @@ function fallbackImg(it) {
   const pl = playlistsCache[playlistIdOf(it.href)];
   return (pl && pl.cover) || null;
 }
-function placeholderFor() {
+function placeholderFor(onClick) {
   const ph = document.createElement("div");
   ph.className = "ph";
   ph.textContent = libTab === "artists" ? "🎤" : "🎵";
+  if (onClick) {
+    ph.style.cursor = "pointer";
+    ph.title = "Forcer la recherche de la pochette (MusicBrainz)";
+    ph.onclick = (ev) => { ev.stopPropagation(); onClick(); };
+  }
   return ph;
 }
 
@@ -564,11 +569,28 @@ function renderLibrary() {
       img.alt = "";
       img.onerror = () => {
         if (coverKey) failedCovers.add(coverKey);
-        img.replaceWith(placeholderFor());
+        const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
+        const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+        img.replaceWith(placeholderFor(async () => {
+          if (e) {
+            failedCovers.delete(coverKey);
+            await fetchTags(key, e.title);
+            renderLibrary();
+            renderList();
+          }
+        }));
       };
       li.append(img);
     } else {
-      li.append(placeholderFor());
+      const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
+      const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+      li.append(placeholderFor(async () => {
+        if (e) {
+          await fetchTags(key, e.title);
+          renderLibrary();
+          renderList();
+        }
+      }));
     }
     const meta = document.createElement("div");
     meta.className = "meta";
