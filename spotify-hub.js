@@ -577,10 +577,17 @@ const normTxt = (str) =>
 const luceneEsc = (str) => String(str).replace(/["\\]/g, "\\$&");
 
 async function mbJson(url) {
-  await sleep(1100); // MusicBrainz : une requête par seconde
-  const r = await fetch(url, { headers: { "User-Agent": MB_UA, Accept: "application/json" } });
-  if (!r.ok) throw new Error(`MusicBrainz ${r.status}`);
-  return r.json();
+  // 503 = « serveur occupé, réessayez » : on réessaie avec backoff (3 essais)
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    await sleep(1100); // MusicBrainz : une requête par seconde maximum
+    const r = await fetch(url, { headers: { "User-Agent": MB_UA, Accept: "application/json" } });
+    if (r.ok) return r.json();
+    lastErr = new Error(`MusicBrainz ${r.status}`);
+    if (r.status !== 503) break; // 404/400… : erreur définitive, pas la peine de réessayer
+    await sleep(4000 * attempt); // backoff : 4 s, 8 s (throttling IP)
+  }
+  throw lastErr;
 }
 
 async function findMusicBrainz(artist, title) {
@@ -694,7 +701,11 @@ async function tagRecording(artist, title, file, entry) {
   try {
     info = await findMusicBrainz(srcArtist, srcTitle);
   } catch (e) {
+    // Erreur réseau / 503 : ne PAS marquer « introuvable » — à retenter plus tard
     console.error(`[tags] ${artist} - ${title} : ${e.message}`);
+    entry.tags = { status: "erreur", message: e.message, cover: false, date: new Date().toISOString() };
+    saveCatalog();
+    return;
   }
   if (!info) {
     const tagged = !!(existing.title && existing.artist);
@@ -1805,7 +1816,9 @@ let recState = {
   playing: false,
   volume: 1.0,
   currentTime: 0,
-  duration: 0
+  duration: 0,
+  mode: "mp3",      // mode de l'UI : "mp3" | "live"
+  grabView: false   // mode Live : false = vue Spotify ; true = vue catalogue Grab
 };
 let wsClients = new Set();
 let timeMaster = null; // ws du client « maître » de la position : le dernier
@@ -1847,6 +1860,12 @@ function handleRecMessage(ws, msg) {
     case "volume":
       recState.volume = msg.volume != null ? Number(msg.volume) : 1;
       console.log(`[ws] volume : ${(recState.volume * 100).toFixed(0)}% (${wsClients.size} connecté(s))`);
+      broadcastRecState(ws, msg.type);
+      break;
+    case "mode":
+      recState.mode = msg.mode === "live" ? "live" : "mp3";
+      recState.grabView = !!msg.grabView;
+      console.log(`[ws] mode : ${recState.mode}${recState.grabView ? " + grab" : ""} (${wsClients.size} connecté(s))`);
       broadcastRecState(ws, msg.type);
       break;
     case "seek":

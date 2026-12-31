@@ -861,6 +861,10 @@ function renderRecInfo(artist, title) {
   const t = e.tags || {};
   const lignes = []; // le titre est déjà affiché au-dessus
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
+  if (!t.status) lignes.push("Tags : recherche sur MusicBrainz…");
+  else if (t.status === "erreur") lignes.push(`Tags : indisponibles pour l'instant (${t.message || "MusicBrainz occupé"}) — nouvelle tentative dans quelques minutes`);
+  else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
+  else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
   $("recinfo").textContent = lignes.join("\n");
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
@@ -892,7 +896,11 @@ function playRecording(artist, title) {
   rp.hidden = false;
   renderRecInfo(artist, title);
   // aucun tag, ou recherche précédente sans résultat : (re)lance la recherche MusicBrainz
-  if (!e.tags || e.tags.status === "introuvable") fetchTags(artist, title);
+  // Relance la recherche MusicBrainz seulement si le dernier essai est assez ancien :
+  // erreur (503/réseau) → 5 min ; réellement introuvable → 7 jours ; ok → jamais.
+  // Relancer à chaque lecture déclenchait un throttling IP permanent chez MusicBrainz.
+  const tagsDelay = (st) => st === "erreur" ? 5 * 60 * 1000 : st === "introuvable" ? 7 * 24 * 60 * 60 * 1000 : Infinity;
+  if (!e.tags || (e.tags.status && Date.now() - Date.parse(e.tags.date) > tagsDelay(e.tags.status))) fetchTags(artist, title);
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   if (!recWsApplying) {
