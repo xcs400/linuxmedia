@@ -217,6 +217,19 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   #minibox #nowline { grid-column: 2; grid-row: 2; }
   #minibox #recinfo { grid-column: 2; grid-row: 3; }
 }
+
+/* Barre de position pleine largeur ; le lecteur natif ne zoome plus */
+#playerwrap:hover audio { transform: none; box-shadow: none; }
+#minibox #recseek { grid-column: 1 / -1; grid-row: 2; width: 100%; height: 26px; margin: 0; accent-color: var(--accent); cursor: pointer; }
+#minibox #reccover { grid-row: 3 / span 2; }
+#minibox #nowline { grid-column: 2; grid-row: 3; }
+#minibox #recinfo { grid-column: 2; grid-row: 4; }
+@media (max-width: 800px) {
+  #minibox #recseek { grid-column: 1 / -1; grid-row: 2; }
+  #minibox #reccover { grid-row: 3 / span 2; }
+  #minibox #nowline { grid-column: 2; grid-row: 3; }
+  #minibox #recinfo { grid-column: 2; grid-row: 4; }
+}
 </style>
 </head>
 <body>
@@ -245,6 +258,7 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
         <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
         <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
       </div>
+      <input type="range" id="recseek" class="m-mp3" min="0" max="1000" step="1" value="0" aria-label="Position dans le morceau">
       <div id="nowline"><span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
       <div id="recinfo" class="muted m-mp3" hidden></div>
     </div>
@@ -880,6 +894,18 @@ function playNextRecording() {
     refreshUI();
   }
 }
+// Barre de position pleine largeur : suit le lecteur, et déplace la lecture au relâché
+const recSeek = $("recseek");
+let recSeeking = false;
+recSeek.addEventListener("input", () => { recSeeking = true; });
+recSeek.addEventListener("change", () => {
+  if (recPlayer.duration) recPlayer.currentTime = (Number(recSeek.value) / 1000) * recPlayer.duration;
+  recSeeking = false;
+});
+recPlayer.addEventListener("timeupdate", () => {
+  if (!recSeeking && recPlayer.duration) recSeek.value = Math.round((recPlayer.currentTime / recPlayer.duration) * 1000);
+});
+recPlayer.addEventListener("ended", () => { recSeek.value = 0; });
 $("recplayer").addEventListener("ended", playNextRecording);
 
 // Revient au grabbé précédent dans la liste
