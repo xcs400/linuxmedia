@@ -861,10 +861,7 @@ function renderRecInfo(artist, title) {
   const t = e.tags || {};
   const lignes = []; // le titre est déjà affiché au-dessus
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
-  if (!t.status) lignes.push("Tags : recherche sur MusicBrainz…");
-  else if (t.status === "erreur") lignes.push(`Tags : indisponibles pour l'instant (${t.message || "MusicBrainz occupé"}) — nouvelle tentative dans quelques minutes`);
-  else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
-  else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
+  
   $("recinfo").textContent = lignes.join("\n");
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
