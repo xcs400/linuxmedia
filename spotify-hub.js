@@ -581,12 +581,14 @@ async function mbJson(url) {
   let lastErr = null;
   for (let attempt = 1; attempt <= 3; attempt++) {
     await sleep(1100); // MusicBrainz : une requête par seconde maximum
+    console.log(`[mb] tentative ${attempt}/3 : ${url}`);
     const r = await fetch(url, { headers: { "User-Agent": MB_UA, Accept: "application/json" } });
     if (r.ok) return r.json();
     lastErr = new Error(`MusicBrainz ${r.status}`);
     if (r.status !== 503) break; // 404/400… : erreur définitive, pas la peine de réessayer
     await sleep(4000 * attempt); // backoff : 4 s, 8 s (throttling IP)
   }
+  console.error(`[mb] échec après 3 tentatives : ${url} (${lastErr.message})`);
   throw lastErr;
 }
 
@@ -613,6 +615,9 @@ async function findMusicBrainz(artist, title) {
     const releases = rec.releases || [];
     const release =
       releases.find((rl) => rl["release-group"]?.["primary-type"] === "Album") || releases[0] || null;
+    console.log(
+      `[mb] trouvé : ${artist} - ${title} → mbid=${rec.id} | album=${release ? release.title : "–"} | année=${release && release.date ? release.date.slice(0,4) : "–"}`
+    );
     return {
       mbid: rec.id,
       title: rec.title,
@@ -622,6 +627,7 @@ async function findMusicBrainz(artist, title) {
       releaseId: release ? release.id : null,
     };
   }
+  console.log(`[mb] non trouvé sur MusicBrainz : ${artist} - ${title}`);
   return null;
 }
 
@@ -693,6 +699,7 @@ function writeTags(file, toSet, coverPath) {
 const taggingNow = new Set();
 
 async function tagRecording(artist, title, file, entry) {
+  console.log(`[tags] début : ${artist} - ${title} (fichier ${file})`);
   const existing = await readTags(file);
   // Si le fichier a déjà un titre et un artiste, on cherche avec ceux-là (plus fiables)
   const srcArtist = existing.artist || artist;
@@ -1725,10 +1732,13 @@ const server = http.createServer(async (req, res) => {
     const file = path.join(RECORD_DIR, path.basename(entry.fichier));
     if (!fs.existsSync(file)) return send(res, 404, "application/json", JSON.stringify({ ok: false, error: "Fichier absent" }));
     taggingNow.add(key);
+    console.log(`[api/tags] requête : ${artist} - ${title}`);
     try {
       await tagRecording(artist, title, file, entry);
+      console.log(`[api/tags] terminé : ${artist} - ${title} → ${entry.tags.status}`);
       return send(res, 200, "application/json", JSON.stringify({ ok: true, tags: entry.tags }));
     } catch (e) {
+      console.error(`[api/tags] erreur : ${artist} - ${title} : ${e.message}`);
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     } finally {
       taggingNow.delete(key);
@@ -1777,6 +1787,7 @@ const server = http.createServer(async (req, res) => {
     saveCatalog();
     blacklist.add(blKey(artist, title));
     saveBlacklist();
+    console.log(`[delete] retiré définitivement : ${artist} - ${title}${entry.fichier ? " (fichier supprimé)" : " (jamais grabé)"}`);
     return send(res, 200, "application/json", JSON.stringify({ ok: true }));
   }
   if (req.method === "POST" && url.pathname.startsWith("/api/")) {
