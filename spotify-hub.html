@@ -432,9 +432,24 @@ function isGrabSel(it) {
   return !!grabSel && grabSel.kind === (libTab === "artists" ? "artist" : "playlist") && grabSel.key === selKeyFor(it);
 }
 function updateSelHead() {
-  const img = grabSel && grabSel.img;
-  $("selimg").src = img || "";
-  $("selimg").hidden = !img;
+  const selimg = $("selimg");
+  let img = grabSel && grabSel.img;
+  // Pochette /covers/ déjà en 404 : ne pas la redemander
+  if (img && img.includes("/covers/")) {
+    const key = decodeURIComponent(img.split("/covers/")[1]);
+    if (failedCovers.has(key)) img = null;
+  }
+  selimg.removeAttribute("src");
+  if (img) {
+    selimg.onerror = () => {
+      if (img.includes("/covers/")) failedCovers.add(decodeURIComponent(img.split("/covers/")[1]));
+      selimg.hidden = true;
+    };
+    selimg.src = img;
+    selimg.hidden = false;
+  } else {
+    selimg.hidden = true;
+  }
   $("selname").textContent = grabSel ? grabSel.label : "";
 }
 function selectGrab(it) {
@@ -504,7 +519,9 @@ function renderMp3List() {
 function fallbackImg(it) {
   if (libTab === "artists") {
     const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
-    const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+    const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier && x.tags && x.tags.cover);
+    // Pochette proposée seulement si le serveur l'a confirmée (tags.cover) :
+    // sinon renderLibrary redemanderait en boucle un /covers/… inexistant (404)
     return e ? `/covers/${encodeURIComponent(e.fichier)}.jpg` : null;
   }
   const pl = playlistsCache[playlistIdOf(it.href)];
@@ -537,12 +554,18 @@ function renderLibrary() {
   items.forEach((it) => {
     const li = document.createElement("li");
     const src = it.img || fallbackImg(it);
-    if (src) {
+    // Pochettes /covers/ : une 404 est mémorisée — plus jamais redemandée
+    // (renderLibrary tourne toutes les 2 s via syncCatalog, sinon boucle de 404)
+    const coverKey = src && src.includes("/covers/") ? decodeURIComponent(src.split("/covers/")[1]) : null;
+    if (src && (!coverKey || !failedCovers.has(coverKey))) {
       const img = document.createElement("img");
       img.src = src;
       img.loading = "lazy";
       img.alt = "";
-      img.onerror = () => img.replaceWith(placeholderFor());
+      img.onerror = () => {
+        if (coverKey) failedCovers.add(coverKey);
+        img.replaceWith(placeholderFor());
+      };
       li.append(img);
     } else {
       li.append(placeholderFor());
