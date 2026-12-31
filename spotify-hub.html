@@ -470,6 +470,9 @@ function updateSelHead() {
       }
       ph.hidden = false;
     }
+    // Cacher le placeholder si on affiche une vraie image
+    const existingPh = selimg.parentNode.querySelector(".ph-selhead");
+    if (img && existingPh) existingPh.hidden = true;
   }
   $("selname").textContent = grabSel ? grabSel.label : "";
 }
