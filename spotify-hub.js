@@ -78,7 +78,12 @@ function readNowPlaying(page) {
     const link =
       document.querySelector('[data-testid="now-playing-widget-v2"] a[href*="/track/"]') ||
       document.querySelector('[data-testid="context-item-info-title"]')?.closest("a");
-    return { title: title || fallback, artist: artist || null, playing, href: link?.href || null };
+    // Pochette du morceau en cours (barre de lecture Spotify)
+    const cover =
+      ['[data-testid="cover-art-image"] img', '[data-testid="now-playing-widget-v2"] img']
+        .map((sel) => document.querySelector(sel)?.src)
+        .find((src) => src && /^https?:/.test(src)) || null;
+    return { title: title || fallback, artist: artist || null, playing, href: link?.href || null, cover };
   });
 }
 

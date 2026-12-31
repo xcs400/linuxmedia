@@ -258,7 +258,7 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
       </div>
     </div>
     <div id="minibox">
-      <img id="reccover" class="m-mp3" alt="Pochette" hidden>
+      <img id="reccover" alt="Pochette" hidden>
       <div id="ctl1">
         <button id="prev" class="m-live" title="Précédent (Spotify)">⏮</button>
         <button id="recprev" class="m-mp3" title="Morceau précédent">⏮</button>
@@ -1094,10 +1094,20 @@ function render() {
   if (mode === "mp3") {
     $("title").textContent = recCurrent ? recCurrent.title : "Rien en lecture";
     $("artist").textContent = recCurrent ? recCurrent.artist : "";
+    // Pochette : celle de l'enregistrement joué (définie par playRecording) ; sans enregistrement, rien
+    if (!recCurrent) { $("reccover").hidden = true; }
     showError("");
   } else {
     $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
     $("artist").textContent = state.artist || "";
+    // Live : pochette du morceau en cours sur Spotify
+    const cov = $("reccover");
+    if (state.cover) {
+      if (cov.getAttribute("src") !== state.cover) cov.src = state.cover;
+      cov.hidden = false;
+    } else {
+      cov.hidden = true;
+    }
     showError(state.error || "");
   } // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
