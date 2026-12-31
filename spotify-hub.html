@@ -201,6 +201,22 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   #ctl1 #reccover { display: none; }
   #toprow #recvolume { width: 90px; }
 }
+
+/* Disposition demandée : L1 MP3/Live + volume ; L2 ⏮ lecteur ⏭ sur une ligne ; L3 pochette + titre/album */
+#minibox { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 8px 12px; align-items: center; }
+#minibox #ctl1 { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; min-width: 0; }
+#minibox #ctl1 button { flex: 0 0 auto; }
+#minibox #playerwrap { flex: 1 1 0; min-width: 0; }
+#minibox #reccover { grid-column: 1; grid-row: 2 / span 2; width: 96px; height: 96px; border-radius: 8px; object-fit: cover; align-self: start; }
+#minibox #nowline { grid-column: 2; grid-row: 2; align-self: end; min-width: 0; }
+#minibox #recinfo { grid-column: 2; grid-row: 3; align-self: start; min-width: 0; }
+@media (max-width: 800px) {
+  #minibox { grid-template-columns: 72px minmax(0, 1fr); }
+  #minibox #reccover { width: 72px; height: 72px; }
+  #minibox #ctl1 { grid-column: 1 / -1; grid-row: 1; }
+  #minibox #nowline { grid-column: 2; grid-row: 2; }
+  #minibox #recinfo { grid-column: 2; grid-row: 3; }
+}
 </style>
 </head>
 <body>
