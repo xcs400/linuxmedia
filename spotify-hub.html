@@ -178,7 +178,7 @@ body[data-mode="live-grab"] #grabmode { width: auto; margin: 0; flex: none; }
 
 /* Mobile : artistes / playlists en défilement horizontal, 2 rangées (image + nom) */
 @media (max-width: 800px) {
-  #liblist { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 104px; gap: 6px 8px; height: auto; max-height: none; overflow-x: auto; overflow-y: hidden; align-items: start; padding-bottom: 6px; }
+  #liblist { display: grid; grid-auto-flow: column; grid-template-rows: repeat(2, auto); grid-auto-columns: 104px; gap: 6px 8px; height: auto; max-height: none; overflow-x: auto; overflow-y: hidden; align-items: start; padding-bottom: 6px; overscroll-behavior: auto; } /* auto : balayage vertical → la page défile ; horizontal → la liste (fini le contain qui bloquait) */
   #liblist li { display: flex; flex-direction: column; align-items: flex-start; width: 104px; box-sizing: border-box; padding: 4px; margin: 0; }
   #liblist img, #liblist .ph { width: 64px !important; height: 64px !important; flex: none !important; }
   #liblist .meta { flex: none !important; width: 100% !important; min-width: 0; }
