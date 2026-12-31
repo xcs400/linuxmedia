@@ -946,14 +946,21 @@ function renderRecInfo(artist, title) {
     cov.src = `/covers/${encodeURIComponent(coverKey)}.jpg`;
     cov.hidden = false;
   } else {
-    cov.hidden = true;
-    cov.removeAttribute("src");
+    // Pochette du titre absente : repli sur l'image de l'ARTISTE (bibliothèque Spotify)
+    const artistImg = (library.artists.find((a) => normTxt(a.name) === normTxt(artist)) || {}).img;
+    if (artistImg) {
+      cov.src = artistImg;
+      cov.hidden = false;
+    } else {
+      cov.hidden = true;
+      cov.removeAttribute("src");
+    }
   }
   // Un seul placeholder 🎤 pour le mini-lecteur : réutilisé, jamais empilé.
-  // Visible seulement si le titre courant n'a pas de pochette.
+  // Visible seulement si le titre n'a NI pochette NI image d'artiste.
   let mph = document.getElementById("ph-rec-cover");
   if (mph) mph.remove();
-  if (!t.cover) {
+  if (!t.cover && !cov.getAttribute("src")) {
     mph = placeholderFor(async () => {
       failedCovers.delete(coverKey);
       await fetchTags(artist, title);
