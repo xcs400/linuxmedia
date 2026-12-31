@@ -202,10 +202,9 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
         <span id="recvolume-val">100%</span>
         <span id="rectime">--:-- / --:--</span>
       </div>
-      <div id="nowline"><span id="nowsrc" class="muted"></span> <span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
+      <div id="nowline"><span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
       <div id="recinfo" class="muted m-mp3" hidden></div>
     </div>
-    <div id="error"></div>
   </header>
 
   <div id="layout">
@@ -257,7 +256,7 @@ let state = { tracks: [] };
 let lastKey = "";
 let libTab = "artists";
 
-function showError(msg) { $("error").textContent = msg || ""; }
+function showError(msg) { if (msg) console.warn(msg); } // messages d'erreur : console, pas d'affichage
 
 async function act(path) {
   try {
@@ -789,7 +788,6 @@ function renderRecInfo(artist, title) {
   if (!e.tags) lignes.push("Tags : recherche sur MusicBrainz…");
   else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
   else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
-  lignes.push(`Analyse : ${analysisText(e.analyse)}`);
   $("recinfo").textContent = lignes.join("\n");
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
@@ -1040,12 +1038,10 @@ function render() {
   if (mode === "mp3") {
     $("title").textContent = recCurrent ? recCurrent.title : "Rien en lecture";
     $("artist").textContent = recCurrent ? recCurrent.artist : "";
-    $("nowsrc").textContent = grabSel ? grabSel.label : "";
     showError("");
   } else {
     $("title").textContent = state.title || (state.error ? "Erreur : " + state.error : "Rien en lecture");
     $("artist").textContent = state.artist || "";
-    $("nowsrc").textContent = "";
     showError(state.error || "");
   } // toujours : efface aussi les messages périmés (ex. « Serveur injoignable »)
   renderList();
