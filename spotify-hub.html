@@ -131,9 +131,13 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #ctl1 { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #ctl1 audio { flex: 1 1 320px; min-width: 0; height: 40px; }
 #ctl1 button { min-width: 44px; }
-#ctl1 #reccover { width: 48px; height: 48px; border-radius: 6px; object-fit: cover; }
-#ctl2 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-#modeswitch { display: flex; gap: 6px; }
+#minibox { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto auto auto; gap: 6px 14px; align-items: center; }
+#reccover { grid-column: 1; grid-row: 1 / span 3; width: 110px; height: 110px; border-radius: 8px; object-fit: cover; align-self: start; }
+#minibox #ctl1 { grid-column: 2; grid-row: 1; }
+#minibox #recvolume-box { grid-column: 2; grid-row: 2; }
+#minibox #nowline { grid-column: 2; grid-row: 3; }
+#minibox #recinfo { grid-column: 1 / span 2; grid-row: 4; }
+#modeswitch { display: flex; gap: 6px; margin-bottom: 8px; }
 #modeswitch button { padding: 6px 12px; border-radius: 999px; }
 #modeswitch button.active { background: var(--accent); color: #000; font-weight: 600; }
 #nowline { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -159,6 +163,7 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   aside { order: 1; }
   section { display: block; order: 2; }
   #ctl1 audio { flex-basis: 100%; order: 10; }
+  #reccover { width: 72px; height: 72px; }
   #liblist { display: flex; flex-direction: column; flex-wrap: wrap; height: 236px; max-height: none; overflow-x: auto; overflow-y: hidden; align-content: flex-start; }
   #liblist li { width: 104px; height: 116px; flex: 0 0 auto; flex-direction: column; align-items: flex-start; box-sizing: border-box; padding: 4px; }
   #liblist img, #liblist .ph { width: 64px; height: 64px; flex: 0 0 64px; }
@@ -177,29 +182,29 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
 <body>
 <div id="page">
   <header id="topbar" class="card">
-    <div id="ctl1">
-      <img id="reccover" alt="Pochette" hidden>
-      <button id="prev" class="m-live" title="Précédent (Spotify)">⏮</button>
-      <button id="recprev" class="m-mp3" title="Morceau précédent">⏮</button>
-      <audio id="recplayer" class="m-mp3" controls hidden></audio>
-      <audio id="player" class="m-live" controls></audio>
-      <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
-      <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
+    <div id="modeswitch">
+      <button id="mode-mp3" class="active">MP3</button>
+      <button id="mode-live">Live (Icecast)</button>
     </div>
-    <div id="ctl2">
-      <div id="modeswitch">
-        <button id="mode-mp3" class="active">MP3</button>
-        <button id="mode-live">Live (Icecast)</button>
+    <div id="minibox">
+      <img id="reccover" alt="Pochette" hidden>
+      <div id="ctl1">
+        <button id="prev" class="m-live" title="Précédent (Spotify)">⏮</button>
+        <button id="recprev" class="m-mp3" title="Morceau précédent">⏮</button>
+        <audio id="recplayer" class="m-mp3" controls hidden></audio>
+        <audio id="player" class="m-live" controls></audio>
+        <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
+        <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
+      </div>
+      <div id="recvolume-box" class="m-mp3">
+        <span>🔊</span>
+        <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
+        <span id="recvolume-val">100%</span>
+        <span id="rectime">--:-- / --:--</span>
       </div>
       <div id="nowline"><span id="nowsrc" class="muted"></span> <span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
+      <div id="recinfo" class="muted m-mp3" hidden></div>
     </div>
-    <div id="recvolume-box" class="m-mp3">
-      <span>🔊</span>
-      <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
-      <span id="recvolume-val">100%</span>
-      <span id="rectime">--:-- / --:--</span>
-    </div>
-    <div id="recinfo" class="muted m-mp3" hidden></div>
     <div id="error"></div>
   </header>
 
@@ -411,7 +416,7 @@ function renderMp3List() {
     li.onclick = () => playRecording(t.artist, t.title);
     ul.append(li);
   });
-  $("listinfo").textContent = `${grabSel.label} : ${tracks.length} titre(s) grabbé(s) — lecture dans le mini-lecteur`;
+  $("listinfo").textContent = `${grabSel.label} : ${tracks.length} titre(s)`;
 }
 
 // Pochette de repli quand Spotify n'en fournit pas :
