@@ -558,7 +558,9 @@ function placeholderFor(onClick) {
   if (onClick) {
     ph.style.cursor = "pointer";
     ph.title = "Forcer la recherche de la pochette (MusicBrainz)";
-    ph.onclick = (ev) => { ev.stopPropagation(); onClick(); };
+    // Pas de stopPropagation : le clic remonte au <li> (sélection de l'artiste)
+    // et lance aussi la recherche MusicBrainz en tâche de fond
+    ph.onclick = () => onClick();
   }
   return ph;
 }
