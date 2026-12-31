@@ -866,6 +866,7 @@ function renderRecInfo(artist, title) {
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
   cov.hidden = true;
+  cov.removeAttribute("src");
   if (t.cover) {
     cov.onerror = () => (cov.hidden = true);
     cov.src = `/covers/${encodeURIComponent(e.fichier)}.jpg`;
