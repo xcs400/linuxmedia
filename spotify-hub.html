@@ -63,7 +63,6 @@ h2 { font-size: 1rem; margin: 0 0 10px; }
 #recvolume-box { font-size: .75rem; color: var(--muted); }
 #recvolume { width: 90px; margin: 0 4px; }
 #recvolume-val { min-width: 28px; text-align: right; }
-#rectime { margin-left: 10px; }
 #grabbtn.on { background: #e22134; color: #fff; }
 #grabinfo { font-size: .85rem; }
 #recplayer { width: 100%; }
@@ -177,30 +176,58 @@ body[data-mode="live-spot"] .m-grab, body[data-mode="live-grab"] .m-spot { displ
   #liblist img, #liblist .ph { width: 64px !important; height: 64px !important; flex: none !important; }
   #liblist .meta { flex: none !important; width: 100% !important; min-width: 0; }
 }
+
+/* Mini-lecteur compact : une ligne de commandes, lecteur qui s'agrandit au survol */
+#toprow { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+#toprow #recvolume-box { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#toprow #recvolume { width: 120px; }
+#toprow #recvolume-val { font-size: .75rem; min-width: 34px; }
+#minibox { grid-template-rows: auto auto auto; }
+#ctl1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#ctl1 button { min-width: 40px; padding: 6px 8px; }
+#playerwrap { position: relative; flex: 1 1 auto; min-width: 140px; }
+#playerwrap audio { display: block; width: 100%; height: 36px; transform-origin: center center; transition: transform .15s ease; position: relative; }
+#playerwrap:hover { z-index: 20; }
+#playerwrap:hover audio { transform: scale(1.35); box-shadow: 0 6px 18px rgba(0,0,0,.6); border-radius: 999px; }
+#minibox #nowline { grid-row: 2; }
+#minibox #recinfo { grid-row: 3; }
+@media (max-width: 800px) {
+  #minibox { grid-template-columns: 72px minmax(0, 1fr); }
+  #reccover { width: 72px; height: 72px; grid-row: 1 / span 2; }
+  #minibox #ctl1 { grid-column: 2; grid-row: 1; }
+  #minibox #nowline { grid-column: 2; grid-row: 2; }
+  #minibox #recinfo { grid-column: 1 / span 2; grid-row: 3; }
+  #ctl1 audio { order: 0; }
+  #ctl1 #reccover { display: none; }
+  #toprow #recvolume { width: 90px; }
+}
 </style>
 </head>
 <body>
 <div id="page">
   <header id="topbar" class="card">
-    <div id="modeswitch">
-      <button id="mode-mp3" class="active">MP3</button>
-      <button id="mode-live">Live (Icecast)</button>
+    <div id="toprow">
+      <div id="modeswitch">
+        <button id="mode-mp3" class="active">MP3</button>
+        <button id="mode-live">Live</button>
+      </div>
+      <div id="recvolume-box" class="m-mp3">
+        <span>🔊</span>
+        <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
+        <span id="recvolume-val">100%</span>
+      </div>
     </div>
     <div id="minibox">
       <img id="reccover" alt="Pochette" hidden>
       <div id="ctl1">
         <button id="prev" class="m-live" title="Précédent (Spotify)">⏮</button>
         <button id="recprev" class="m-mp3" title="Morceau précédent">⏮</button>
-        <audio id="recplayer" class="m-mp3" controls hidden></audio>
-        <audio id="player" class="m-live" controls></audio>
+        <div id="playerwrap">
+          <audio id="recplayer" class="m-mp3" controls hidden></audio>
+          <audio id="player" class="m-live" controls></audio>
+        </div>
         <button id="recnext" class="m-mp3" title="Morceau suivant">⏭</button>
         <button id="next" class="m-live" title="Suivant (Spotify)">⏭</button>
-      </div>
-      <div id="recvolume-box" class="m-mp3">
-        <span>🔊</span>
-        <input type="range" id="recvolume" min="0" max="1" step="0.05" value="1">
-        <span id="recvolume-val">100%</span>
-        <span id="rectime">--:-- / --:--</span>
       </div>
       <div id="nowline"><span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
       <div id="recinfo" class="muted m-mp3" hidden></div>
@@ -785,9 +812,6 @@ function renderRecInfo(artist, title) {
   const t = e.tags || {};
   const lignes = [`${artist} - ${title}`];
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
-  if (!e.tags) lignes.push("Tags : recherche sur MusicBrainz…");
-  else if (t.status === "introuvable") lignes.push("Tags : non trouvés sur MusicBrainz");
-  else if (t.status === "fichier-tagué") lignes.push("Tags : déjà présents dans le fichier (MusicBrainz sans résultat)");
   $("recinfo").textContent = lignes.join("\n");
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
   const cov = $("reccover");
@@ -875,7 +899,6 @@ rp.addEventListener("volumechange", () => {
 rp.addEventListener("timeupdate", () => {
   const t = rp.currentTime;
   const d = rp.duration;
-  $("rectime").textContent = recTimeFmt(t) + " / " + recTimeFmt(d);
   if (!recWsApplying && (!rp.dataset.wsT || Date.now() - Number(rp.dataset.wsT) > 1000)) {
     rp.dataset.wsT = Date.now();
     recWsSend("time", { currentTime: t, duration: d });
