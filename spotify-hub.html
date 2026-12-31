@@ -826,7 +826,7 @@ function renderRecInfo(artist, title) {
   if (!e) return;
   $("recinfo").hidden = false;
   const t = e.tags || {};
-  const lignes = [`${artist} - ${title}`];
+  const lignes = []; // le titre est déjà affiché au-dessus
   if (t.album) lignes.push(`Album : ${t.album}${t.year ? " (" + t.year + ")" : ""}`);
   $("recinfo").textContent = lignes.join("\n");
   // La pochette est cherchée dans le cache, puis dans le fichier lui-même (tag embarqué)
