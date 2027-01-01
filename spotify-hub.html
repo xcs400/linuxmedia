@@ -707,7 +707,8 @@ function renderLibrary() {
       items = artistRepresentatives(items, grabbedArtistSet());
     } else {
       const g = grabbedPlaylistSet();
-      items = items.filter((it) => g.has(playlistIdOf(it.href)));
+      // « Mes coups de cœur » reste toujours visible, même sans titre grabbé
+      items = items.filter((it) => g.has(playlistIdOf(it.href)) || playlistIdOf(it.href) === "likes");
     }
   }
   // Le filtre cherche dans le nom d'artiste, son sous-titre, ET les titres :
