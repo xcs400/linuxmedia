@@ -7,14 +7,14 @@
 # Écoute : http://IP_DU_SERVEUR:8090/stream.mp3  (VLC, navigateur, autant de clients que voulu)
 #
 # Usage : bash ~/linuxmedia/stream-icecast.sh        (Ctrl+C pour arrêter)
-# Variables facultatives : STREAM_SOURCE (output.monitor), STREAM_BITRATE (192k), STREAM_TEST=1 (bip de test)
+# Variables facultatives : STREAM_SOURCE (output.monitor), STREAM_BITRATE (320k), STREAM_TEST=1 (bip de test)
 
 set -u
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PORT=8090
 SOURCE="${STREAM_SOURCE:-output.monitor}"
-BITRATE="${STREAM_BITRATE:-192k}"
+BITRATE="${STREAM_BITRATE:-320k}"
 CONF="$DIR/icecast.xml"
 LOGDIR="$HOME/.cache/icecast"
 ICE_LOG="$HOME/.cache/icecast-daemon.log"
