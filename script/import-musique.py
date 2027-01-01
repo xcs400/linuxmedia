@@ -440,6 +440,25 @@ def process(state, limit=None):
                     if not titre:
                         raise SMBError("titre vide (tags et nom inutilisables)")
                     ext = os.path.splitext(e["nom_original"])[1].lower() or ".mp3"
+                    # DÉJÀ IMPORTÉ ? Le partage contient parfois le même album
+                    # sous un chemin renommé (ex. dossier avec/sans préfixe
+                    # « 02- »). La mémoire étant indexée par chemin source, ces
+                    # fichiers repassaient « pending » et étaient recopiés en
+                    # « (2) ». Même nom plat + même taille = même fichier :
+                    # on réutilise l'import existant, pas de copie.
+                    direct = os.path.join(FLAT_DIR, base + ext)
+                    if e["taille"] and os.path.exists(direct) \
+                            and os.path.getsize(direct) == e["taille"]:
+                        os.remove(tmp)
+                        e.update({"artiste": artiste, "titre": titre,
+                                  "nouveau_nom": base + ext,
+                                  "destination": direct,
+                                  "statut": "done", "erreur": None,
+                                  "note": "déjà importé (chemin source renommé)"})
+                        used.add(base + ext)
+                        done_ids.add(e["id"])
+                        ok += 1
+                        continue
                     nom = unique_name(base, ext, used)
                     dest = os.path.join(FLAT_DIR, nom)
                     shutil.move(tmp, dest)
@@ -450,6 +469,19 @@ def process(state, limit=None):
                     art = e["dossier_artiste"] or "Inconnu"
                     alb = e["album"] or ""
                     base = ("%s - %s" % (art, clean_tag(alb))).strip() if alb else art
+                    direct = os.path.join(FLATMEDIA_DIR, base + ".jpg")
+                    # même dédoublonnage que pour l'audio (dossier renommé)
+                    if e["taille"] and os.path.exists(direct) \
+                            and os.path.getsize(direct) == e["taille"]:
+                        os.remove(tmp)
+                        e.update({"artiste": art, "nouveau_nom": base + ".jpg",
+                                  "destination": direct, "statut": "done",
+                                  "erreur": None,
+                                  "note": "déjà importé (chemin source renommé)"})
+                        used.add(base + ".jpg")
+                        done_ids.add(e["id"])
+                        ok += 1
+                        continue
                     nom = unique_name(base, ".jpg", used)
                     dest = os.path.join(FLATMEDIA_DIR, nom)
                     shutil.move(tmp, dest)
@@ -533,49 +565,120 @@ def fix_names(state):
     print("Noms corrigés : %d   (échecs : %d)" % (fixed, err))
 
 
+# ---------------------------------------------------------------- hub
+# Le serveur du hub (spotify-hub.js) surveille /config/recordings : il y
+# importerait un fichier à MOITIÉ copié par publish() (contrôle d'intégrité
+# → déplacement en badformat/). On l'arrête donc avant de publier, et on
+# le relance après (spotify-hub.sh est idempotent : il réutilise Chromium
+# et le flux Icecast s'ils tournent encore).
+HUB_SH = os.path.join(os.path.dirname(SCRIPT_DIR), "spotify-hub.sh")
+HUB_LOG = os.path.expanduser("~/.cache/spotify-hub-restart.log")
+
+def hub_running():
+    """True si le serveur du hub (node spotify-hub.js) tourne."""
+    try:
+        out = subprocess.run(["pgrep", "-f", r"node .*spotify-hub\.js"],
+                             capture_output=True, text=True)
+        return bool(out.stdout.strip())
+    except OSError:
+        return False
+
+def stop_hub():
+    """Arrête le serveur du hub ET sa boucle de relance (sinon elle le
+    remettrait en route en 2 s). SIGINT partout : ffmpeg finalise le MP3
+    en cours (« incomplet »), le hub le récupérera au redémarrage."""
+    subprocess.run(["pkill", "-f", r"bash .*spotify-hub\.sh"], capture_output=True)
+    subprocess.run(["pkill", "-INT", "-f", r"node .*spotify-hub\.js"],
+                   capture_output=True)
+    # ffmpeg de grab rendu orphelin par la mort du serveur : celui-là a
+    # « -c copy » et le flux en ENTREE, contrairement au diffuseur Icecast
+    subprocess.run(["pkill", "-INT", "-f", r"ffmpeg .*-c copy.*stream\.mp3"],
+                   capture_output=True)
+    for _ in range(10):          # on attend sa mort (max 5 s)
+        if not hub_running():
+            return True
+        time.sleep(0.5)
+    return False
+
+def start_hub():
+    """Relance spotify-hub.sh (idempotent), détaché du présent script."""
+    if not os.path.exists(HUB_SH):
+        print("! %s introuvable : relance le hub à la main" % HUB_SH)
+        return
+    os.makedirs(os.path.dirname(HUB_LOG), exist_ok=True)
+    log = open(HUB_LOG, "a")
+    subprocess.Popen(["bash", HUB_SH], stdout=log, stderr=log,
+                     stdin=subprocess.DEVNULL, start_new_session=True)
+    print("hub relancé : bash %s (log : %s)" % (HUB_SH, HUB_LOG))
+
 def publish(state, verbose=True):
     """Copie les .mp3/.m4a de FLAT_DIR vers RECORD_DIR (appli de lecture),
     SANS ÉCRASER un fichier déjà présent. Statut mémorisé dans le JSON
-    (champs "publie" / "destination_pub"), donc relançable."""
+    (champs "publie" / "destination_pub"), donc relançable.
+    Le serveur du hub est arrêté le temps de la copie (reprise auto ensuite)."""
     os.makedirs(RECORD_DIR, exist_ok=True)
     entries = [e for e in state["fichiers"].values()
                if e["statut"] == "done" and e["type"] == "audio"
                and e.get("nouveau_nom")]
     entries.sort(key=lambda x: x.get("destination") or "")
     copie = deja_pub = doublon = non_publiable = 0
-    for i, e in enumerate(entries, 1):
+
+    # Y a-t-il vraiment des fichiers à copier ? (sinon on ne touche pas au hub)
+    todo = 0
+    for e in entries:
         conv = bool(e.get("converti") and e.get("destination_mp3")
                     and os.path.exists(e["destination_mp3"]))
         pub_nom = e["nouveau_nom_mp3"] if conv else e["nouveau_nom"]
         pub_src = e["destination_mp3"] if conv else e.get("destination")
-        ext = os.path.splitext(pub_nom)[1].lower()
-        if ext not in PUBLISH_EXTS:
-            non_publiable += 1        # format illisible par le navigateur
+        if os.path.splitext(pub_nom)[1].lower() not in PUBLISH_EXTS:
             continue
         dst = os.path.join(RECORD_DIR, pub_nom)
-        if e.get("publie") and os.path.exists(dst):
-            deja_pub += 1
+        if os.path.exists(dst) or not pub_src or not os.path.exists(pub_src):
             continue
-        if not pub_src or not os.path.exists(pub_src):
-            continue                   # fichier absent de flat
-        if os.path.exists(dst):
-            # n'écrase pas : un fichier du même nom existe déjà
+        todo += 1
+    hub_stopped = False
+    if todo and hub_running():
+        print("arrêt du serveur hub pour publier (%d fichier(s) à copier)…" % todo)
+        hub_stopped = stop_hub()
+        if not hub_stopped:
+            print("! le hub ne s'arrête pas : publication quand même")
+    try:
+        for i, e in enumerate(entries, 1):
+            conv = bool(e.get("converti") and e.get("destination_mp3")
+                        and os.path.exists(e["destination_mp3"]))
+            pub_nom = e["nouveau_nom_mp3"] if conv else e["nouveau_nom"]
+            pub_src = e["destination_mp3"] if conv else e.get("destination")
+            ext = os.path.splitext(pub_nom)[1].lower()
+            if ext not in PUBLISH_EXTS:
+                non_publiable += 1    # format illisible par le navigateur
+                continue
+            dst = os.path.join(RECORD_DIR, pub_nom)
+            if e.get("publie") and os.path.exists(dst):
+                deja_pub += 1
+                continue
+            if not pub_src or not os.path.exists(pub_src):
+                continue               # fichier absent de flat
+            if os.path.exists(dst):
+                # n'écrase pas : un fichier du même nom existe déjà
+                e["publie"] = True
+                e["publication_note"] = "déjà présent (non écrasé)"
+                doublon += 1
+                continue
+            if verbose:
+                print("\r%d/%d  publie : %s" % (i, len(entries),
+                                                 pub_nom[:90]), end="")
+                sys.stdout.flush()
+            shutil.copy2(pub_src, dst)
             e["publie"] = True
-            e["publication_note"] = "déjà présent (non écrasé)"
-            doublon += 1
-            continue
-        if verbose:
-            print("\r%d/%d  publie : %s" % (i, len(entries),
-                                             pub_nom[:90]), end="")
-            sys.stdout.flush()
-        shutil.copy2(pub_src, dst)
-        e["publie"] = True
-        e["destination_pub"] = dst
-        e.pop("publication_note", None)
-        copie += 1
-        if i % 20 == 0:
-            save_state(state)
-    save_state(state)
+            e["destination_pub"] = dst
+            e.pop("publication_note", None)
+            copie += 1
+            if i % 20 == 0:
+                save_state(state)
+    finally:
+        save_state(state)
+        if hub_stopped:
+            start_hub()
     if verbose:
         print("\n== PUBLICATION vers %s ==" % RECORD_DIR)
         print("  Copiés cette exécution      : %d" % copie)

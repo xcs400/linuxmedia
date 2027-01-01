@@ -2,3 +2,6 @@ __pycache__/
 node_modules/
 .env
 spotify-library-cache.json
+.cache/
+script/import-run.log
+script/import-run.pid

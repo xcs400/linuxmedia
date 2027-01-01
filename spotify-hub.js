@@ -578,7 +578,18 @@ const normTxt = (str) =>
 
 const luceneEsc = (str) => String(str).replace(/["\\]/g, "\\$&");
 
-async function mbJson(url) {
+// File d'attente globale : MusicBrainz autorise 1 req/s PAR IP. Deux recherches
+// en parallèle (2 clics, 2 UI) violaient la limite → 503 en cascade, même pour
+// des requêtes différentes. Tous les appels mbJson passent l'un après l'autre.
+let mbQueue = Promise.resolve();
+function mbJson(url) {
+  const run = () => mbJsonOnce(url);
+  const p = mbQueue.then(run, run);
+  mbQueue = p.then(() => {}, () => {});
+  return p;
+}
+
+async function mbJsonOnce(url) {
   // 503 = « serveur occupé, réessayez » : on réessaie avec backoff (3 essais)
   let lastErr = null;
   for (let attempt = 1; attempt <= 3; attempt++) {

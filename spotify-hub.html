@@ -294,7 +294,7 @@ body[data-mode^="live"] #minibox #recseek { display: block !important; }
   <div id="layout">
     <aside class="card">
       <div id="libhead">
-        <input id="libfilter" type="search" placeholder="🔍 Filtrer…" autocomplete="off" aria-label="Filtrer la liste">
+        <input id="libfilter" type="search" placeholder="🔍 Artiste ou titre…" autocomplete="off" aria-label="Filtrer par artiste ou titre">
       </div>
       <button id="grabmode" class="m-live">Mode Grab : inactif</button>
       <div id="libtabs" class="m-mp3">
@@ -378,23 +378,64 @@ $("memoonly").onchange = () => {
 let grabOnly = true; // true = mode MP3 (artistes / playlists avec titres grabbés)
 let mode = "mp3";    // "mp3" | "live"
 let grabView = false; // mode Live : false = recherche + liste Spotify ; true = catalogue
-// Regroupement des noms composés : « A », « A, B », « A, C » = un seul artiste principal « A »
-const firstSeg = (name) => (name || "").split(",")[0].trim();
+// Regroupement des noms composés : « A », « A, B », « A, C », « A feat. B »,
+// « A feat. B, C »… = un seul artiste principal « A ».
+// Séparateurs : virgule, point-virgule et « feat. » (insensible à la casse,
+// le point obligatoire pour ne pas confondre avec un mot comme « Feather »).
+const firstSeg = (name) =>
+  ((name || "").split(/[,;]/)[0].split(/\bfeat\.\s/i)[0]).trim();
 const groupKeyOf = (name) => normTxt(firstSeg(name));
 
+// Index du catalogue : construit UNE seule fois par version du catalogue.
+// 3000+ artistes × 7000 titres : les scans O(N) répétés à chaque rendu
+// gelait l'UI plusieurs secondes (clic artiste, synchro toutes les 2 s…).
+let libIdx = { cat: null };
+function catalogIndex() {
+  if (libIdx.cat === catalogCache) return libIdx;
+  const byGroup = new Map();      // groupKey → [noms d'artists triés]
+  const entryByNorm = new Map();  // normTxt(artiste) → { key, title } d'un titre grabbé
+  const coverByGroup = new Map(); // groupKey → fichier de la 1re pochette confirmée
+  const titlesByGroup = new Map(); // groupKey → titres grabbés (recherche texte)
+  const grabbed = new Set();
+  for (const artist of Object.keys(catalogCache)) {
+    const titles = catalogCache[artist];
+    const gk = groupKeyOf(artist);
+    let hasGrab = false;
+    for (const title of Object.keys(titles)) {
+      const e = titles[title];
+      if (!(e.grab && e.fichier)) continue;
+      hasGrab = true;
+      const nk = normTxt(artist);
+      if (!entryByNorm.has(nk)) entryByNorm.set(nk, { key: artist, title });
+      const t = titlesByGroup.get(gk) || "";
+      titlesByGroup.set(gk, t + " " + normTxt(title));
+      if (e.tags && e.tags.cover && !coverByGroup.has(gk)) coverByGroup.set(gk, e.fichier);
+    }
+    if (hasGrab) {
+      grabbed.add(gk);
+      if (!byGroup.has(gk)) byGroup.set(gk, []);
+      byGroup.get(gk).push(artist);
+    }
+  }
+  for (const names of byGroup.values()) names.sort((a, b) => a.localeCompare(b, "fr"));
+  libIdx = { cat: catalogCache, grabbed, byGroup, entryByNorm, coverByGroup,
+             titlesByGroup };
+  return libIdx;
+}
+
 function grabbedArtistSet() {
-  const set = new Set();
-  for (const artist of Object.keys(catalogCache))
-    if (Object.values(catalogCache[artist]).some((e) => e.grab && e.fichier)) set.add(groupKeyOf(artist));
-  return set;
+  return catalogIndex().grabbed;
 }
 
 // Un seul représentant par artiste principal : le nom sans virgule, de préférence avec une image
 function artistRepresentatives(items, allowed) {
   const best = new Map();
+  const imgByGroup = new Map(); // 1re image du groupe : un seul passage, pas de find par représentant
   const score = (x) => (firstSeg(x.name) === x.name.trim() ? 2 : 0) + (x.img ? 1 : 0);
   for (const it of items) {
     const k = groupKeyOf(it.name);
+    if (!k) continue;
+    if (it.img && !imgByGroup.has(k)) imgByGroup.set(k, it.img);
     if (!allowed.has(k)) continue;
     const cur = best.get(k);
     if (!cur || score(it) > score(cur)) best.set(k, it);
@@ -403,7 +444,7 @@ function artistRepresentatives(items, allowed) {
   return [...best.entries()].map(([k, it]) => ({
     ...it,
     name: firstSeg(it.name),
-    img: it.img || (items.find((x) => groupKeyOf(x.name) === k && x.img) || {}).img || null,
+    img: it.img || imgByGroup.get(k) || null,
   }));
 }
 function grabbedPlaylistSet() {
@@ -418,8 +459,11 @@ function grabbedPlaylistSet() {
   return set;
 }
 const normTxt = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+// Le filtre est normalisé une fois par changement, pas à chaque appel
+let filterQ = { raw: null, q: "" };
 const matchFilter = (...parts) => {
-  const q = normTxt(libFilter.trim());
+  if (filterQ.raw !== libFilter) filterQ = { raw: libFilter, q: normTxt(libFilter.trim()) };
+  const q = filterQ.q;
   return !q || parts.some((p) => normTxt(p).includes(q));
 };
 $("libfilter").oninput = () => {
@@ -503,8 +547,17 @@ function selectGrab(it) {
   }
   updateSelHead();
   lastKey = "";
-  renderLibrary();
+  markLibSelection(); // surbrillance seulement : ne reconstruit pas la colonne entière
   renderList();
+}
+
+// Sélection : bascule juste la classe .sel sur les <li> existants.
+// (renderLibrary reconstruit 3000+ lignes ; au clic, ça gelait l'UI plusieurs secondes.)
+function markLibSelection() {
+  if (mode !== "mp3" || !grabOnly) return;
+  for (const li of $("liblist").children) {
+    if (li._item) li.classList.toggle("sel", isGrabSel(li._item));
+  }
 }
 
 // Titres grabbés de la sélection (dans l'ordre de l'artiste ou de la playlist)
@@ -513,10 +566,7 @@ function grabTracksOf(sel) {
   if (!sel) return out;
   if (sel.kind === "artist") {
     // sel.key : nom d'artiste (ou de groupe) — la file de lecture passe le nom du titre joué
-    const gk = groupKeyOf(sel.key);
-    const keys = Object.keys(catalogCache)
-      .filter((k) => groupKeyOf(k) === gk)
-      .sort((a, b) => a.localeCompare(b, "fr"));
+    const keys = catalogIndex().byGroup.get(groupKeyOf(sel.key)) || []; // triés à la construction de l'index
     for (const artist of keys) {
       const titles = catalogCache[artist];
       Object.keys(titles)
@@ -597,12 +647,8 @@ function fallbackImg(it) {
   if (libTab === "artists") {
     // Pochette proposée seulement si le serveur l'a confirmée (tags.cover) :
     // sinon renderLibrary redemanderait en boucle un /covers/… inexistant (404)
-    for (const k of Object.keys(catalogCache)) {
-      if (groupKeyOf(k) !== groupKeyOf(it.name)) continue;
-      const e = Object.values(catalogCache[k]).find((x) => x.grab && x.fichier && x.tags && x.tags.cover);
-      if (e) return `/covers/${encodeURIComponent(e.fichier)}.jpg`;
-    }
-    return null;
+    const f = catalogIndex().coverByGroup.get(groupKeyOf(it.name));
+    return f ? `/covers/${encodeURIComponent(f)}.jpg` : null;
   }
   const pl = playlistsCache[playlistIdOf(it.href)];
   return (pl && pl.cover) || null;
@@ -651,9 +697,22 @@ function renderLibrary() {
       items = items.filter((it) => g.has(playlistIdOf(it.href)));
     }
   }
-  items = items.filter((it) => matchFilter(it.name, it.subtitle));
+  // Le filtre cherche dans le nom d'artiste, son sous-titre, ET les titres :
+  // un nom de morceau fait remonter l'artiste (ou la playlist) qui le contient.
+  const q = normTxt(libFilter.trim());
+  if (q) {
+    const idx = catalogIndex();
+    items = items.filter((it) => {
+      if (normTxt(it.name).includes(q) || normTxt(it.subtitle || "").includes(q)) return true;
+      if (libTab === "artists")
+        return (idx.titlesByGroup.get(groupKeyOf(it.name)) || "").includes(q);
+      const p = playlistsCache[playlistIdOf(it.href)];
+      return !!(p && p.tracks.some((t) => (normTxt(t.title) + " " + normTxt(t.artist)).includes(q)));
+    });
+  }
   items.forEach((it) => {
     const li = document.createElement("li");
+    li._item = it; // markLibSelection() : surbrillance sans tout redessiner
     const src = it.img || fallbackImg(it);
     // Pochettes /covers/ : une 404 est mémorisée — plus jamais redemandée
     // (renderLibrary tourne toutes les 2 s via syncCatalog, sinon boucle de 404)
@@ -665,25 +724,23 @@ function renderLibrary() {
       img.alt = "";
       img.onerror = () => {
         if (coverKey) failedCovers.add(coverKey);
-        const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
-        const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+        const ent = catalogIndex().entryByNorm.get(normTxt(it.name));
         img.replaceWith(placeholderFor(async () => {
-          if (e) {
+          if (ent) {
             failedCovers.delete(coverKey);
-            await fetchTags(key, e.title);
-            renderLibrary();
+            await fetchTags(ent.key, ent.title);
+            renderLibrary(true);
             renderList();
           }
         }));
       };
       li.append(img);
     } else {
-      const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
-      const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier);
+      const ent = catalogIndex().entryByNorm.get(normTxt(it.name));
       li.append(placeholderFor(async () => {
-        if (e) {
-          await fetchTags(key, e.title);
-          renderLibrary();
+        if (ent) {
+          await fetchTags(ent.key, ent.title);
+          renderLibrary(true);
           renderList();
         }
       }));
