@@ -496,8 +496,11 @@ function playlistItems() {
       href: p.href,
       img: p.cover || null,
     }));
-  const all = [...library.playlists, ...extra];
-  return memoOnly ? all.filter((it) => playlistsCache[playlistIdOf(it.href)]) : all;
+  let all = [...library.playlists, ...extra];
+  if (memoOnly) all = all.filter((it) => playlistsCache[playlistIdOf(it.href)]);
+  // « Mes coups de cœur » toujours en premier, le reste dans l'ordre d'origine
+  const likes = all.filter((it) => playlistIdOf(it.href) === "likes");
+  return [...likes, ...all.filter((it) => playlistIdOf(it.href) !== "likes")];
 }
 
 // Mode « grabbés seulement » : à gauche on choisit un artiste ou une playlist ; la liste
