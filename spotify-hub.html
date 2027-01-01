@@ -257,6 +257,13 @@ body[data-mode^="live"] #minibox #recseek { display: block !important; }
 /* Séparateur entre artistes d'un même groupe (liste des titres) */
 #list li.sep { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 6px 0 4px; border-bottom: 1px solid #333; font-weight: 600; color: var(--muted); cursor: default; }
 #list li.sep img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+/* Notation : boutons ❤ 👎 ✖ et compteurs */
+#ratebar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+#ratebar button { padding: 4px 10px; border-radius: 999px; font-size: .95rem; }
+#ratebar button.on { background: var(--accent); color: #000; }
+#ratecount { font-size: .8rem; margin-left: 6px; }
+#minibox #ratebar { grid-column: 2; grid-row: 5; }
 </style>
 </head>
 <body>
@@ -288,6 +295,12 @@ body[data-mode^="live"] #minibox #recseek { display: block !important; }
       <input type="range" id="recseek" min="0" max="1000" step="1" value="0" aria-label="Position dans le morceau">
       <div id="nowline"><span id="artist" class="muted"></span> <span id="title">Chargement…</span></div>
       <div id="recinfo" class="muted m-mp3" hidden></div>
+      <div id="ratebar" class="m-mp3">
+        <button id="rate-heart" title="J'aime">❤️</button>
+        <button id="rate-bof" title="Bof">👎</button>
+        <button id="rate-ban" title="Bannir : ne plus lire ce titre">✖</button>
+        <span id="ratecount" class="muted"></span>
+      </div>
     </div>
   </header>
 
@@ -573,7 +586,7 @@ function grabTracksOf(sel) {
         .sort((a, b) => a.localeCompare(b, "fr"))
         .forEach((title) => {
           const e = titles[title];
-          if (e.grab && e.fichier) out.push({ artist, title });
+          if (e.grab && e.fichier && !isBanned(artist, title)) out.push({ artist, title });
         });
     }
   } else {
@@ -581,7 +594,7 @@ function grabTracksOf(sel) {
     if (pl) {
       pl.tracks.forEach((t) => {
         const e = catalogCache[t.artist] && catalogCache[t.artist][t.title];
-        if (e && e.grab && e.fichier) out.push({ artist: t.artist, title: t.title });
+        if (e && e.grab && e.fichier && !isBanned(t.artist, t.title)) out.push({ artist: t.artist, title: t.title });
       });
     }
   }
@@ -852,6 +865,11 @@ async function syncCatalog(force = false) {
       const j = await (await fetch("/api/catalog", { cache: "no-store" })).json();
       catalogCache = j.catalog || {};
       catVer = v.catalog;
+      changed = true;
+    }
+    if (force || v.ratings !== ratVer) {
+      ratVer = v.ratings;
+      await loadRatings();
       changed = true;
     }
     if (force || v.playlists !== plVer) {
@@ -1151,6 +1169,7 @@ function playRecording(artist, title, origin) {
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   if (!recWsApplying) {
     recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration, origin: recOrigin });
+    sendRatingEvent(artist, title, "started");
   }
   refreshUI();
 }
@@ -1189,6 +1208,9 @@ recPlayer.addEventListener("timeupdate", () => {
   if (!recSeeking && recPlayer.duration) recSeek.value = Math.round((recPlayer.currentTime / recPlayer.duration) * 1000);
 });
 recPlayer.addEventListener("ended", () => { recSeek.value = 0; });
+$("recplayer").addEventListener("ended", () => {
+  if (recCurrent) sendRatingEvent(recCurrent.artist, recCurrent.title, "finished");
+});
 $("recplayer").addEventListener("ended", playNextRecording);
 
 // Revient au titre précédent (boucle : premier -> dernier)
@@ -1229,6 +1251,7 @@ $("recnext").onclick = () => playNextRecording();
 function refreshUI() {
   renderLibrary();
   renderList();
+  renderRatings();
 }
 
 // ================================================================
@@ -1494,6 +1517,58 @@ async function poll() {
 setInterval(poll, 1500);
 poll();
 // ================================================================
+// ================================================================
+// NOTATION DES TITRES (❤ / 👎 / ✖) et compteurs démarré / terminé
+// ================================================================
+let ratingsCache = {};
+let ratVer = null;
+const rateKey = (a, t) => a + "\u0000" + t;
+function isBanned(a, t) {
+  const e = ratingsCache[rateKey(a, t)];
+  return !!(e && e.vote === "ban");
+}
+async function loadRatings() {
+  try {
+    const j = await (await fetch("/api/ratings", { cache: "no-store" })).json();
+    ratingsCache = j.ratings || {};
+  } catch (e) { /* le serveur répondra au prochain appel */ }
+  renderRatings();
+}
+function renderRatings() {
+  const cur = recCurrent ? ratingsCache[rateKey(recCurrent.artist, recCurrent.title)] || {} : {};
+  [["rate-heart", "heart"], ["rate-bof", "bof"], ["rate-ban", "ban"]].forEach(([id, v]) =>
+    $(id).classList.toggle("on", cur.vote === v)
+  );
+  $("ratecount").textContent = recCurrent
+    ? `écoutes : ${cur.started || 0} · terminées : ${cur.finished || 0}`
+    : "";
+}
+async function voteCurrent(v) {
+  if (!recCurrent) return;
+  const k = rateKey(recCurrent.artist, recCurrent.title);
+  const cur = ratingsCache[k] || {};
+  const next = cur.vote === v ? "" : v;
+  const q = `?artist=${encodeURIComponent(recCurrent.artist)}&title=${encodeURIComponent(recCurrent.title)}&vote=${next}`;
+  try {
+    const j = await (await fetch("/api/rating/vote" + q, { method: "POST" })).json();
+    if (j.ok) ratingsCache[k] = j.entry;
+  } catch (e) { /* ignoré : nouvelle tentative au prochain vote */ }
+  renderRatings();
+  if (next === "ban") playNextRecording(); // un titre banni ne se lit plus : on passe au suivant
+  else { lastKey = ""; refreshUI(); }
+}
+function sendRatingEvent(artist, title, type) {
+  if (!artist || !title) return;
+  const q = `?artist=${encodeURIComponent(artist)}&title=${encodeURIComponent(title)}&type=${type}`;
+  fetch("/api/rating/event" + q, { method: "POST" })
+    .then((r) => r.json())
+    .then((j) => { if (j.ok) { ratingsCache[rateKey(artist, title)] = j.entry; renderRatings(); } })
+    .catch(() => {});
+}
+$("rate-heart").onclick = () => voteCurrent("heart");
+$("rate-bof").onclick = () => voteCurrent("bof");
+$("rate-ban").onclick = () => voteCurrent("ban");
+
 // MODES : MP3 (enregistrements) / Live (flux Icecast + Spotify)
 // (STREAM et player sont déclarés en tête de script)
 // ================================================================
@@ -1605,6 +1680,7 @@ $("grabmode").onclick = () => {
 loadLibrary();
 loadPlaylists();
 syncCatalog(true);
+loadRatings();
 setMode("mp3");
 </script>
 </body>

@@ -1588,6 +1588,33 @@ function send(res, code, type, body) {
   res.end(body);
 }
 
+// ================================================================
+// NOTATION DES TITRES : vote (heart / bof / ban) et compteurs démarré / terminé
+// Fichier ratings.json (même dossier que le catalogue) :
+//   { "<artiste>\u0000<titre>": { vote: "heart" | "bof" | "ban" | null, started: n, finished: n } }
+// ================================================================
+const RATINGS_FILE = process.env.RATINGS_FILE || path.join(CATALOG_DIR, "ratings.json");
+let ratings = {};
+try {
+  const d = JSON.parse(fs.readFileSync(RATINGS_FILE, "utf8"));
+  if (d && typeof d === "object" && !Array.isArray(d)) ratings = d;
+} catch {
+  ratings = {};
+}
+let ratingsVersion = 0;
+function saveRatings() {
+  fs.mkdirSync(path.dirname(RATINGS_FILE), { recursive: true });
+  const tmp = RATINGS_FILE + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(ratings, null, 2));
+  fs.renameSync(tmp, RATINGS_FILE);
+  ratingsVersion++;
+}
+function ratingEntry(artist, title) {
+  const k = blKey(artist, title);
+  if (!ratings[k]) ratings[k] = { vote: null, started: 0, finished: 0 };
+  return ratings[k];
+}
+
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
 
@@ -1640,11 +1667,39 @@ const server = http.createServer(async (req, res) => {
       return send(res, 500, "application/json", JSON.stringify({ ok: false, error: e.message }));
     }
   }
+  if (req.method === "GET" && url.pathname === "/api/ratings") {
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, ratings }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/rating/vote") {
+    const artist = url.searchParams.get("artist");
+    const title = url.searchParams.get("title");
+    const vote = url.searchParams.get("vote") || "";
+    if (!artist || !title || !["heart", "bof", "ban", ""].includes(vote)) {
+      return send(res, 400, "application/json", JSON.stringify({ ok: false, error: "paramètres invalides" }));
+    }
+    const e = ratingEntry(artist, title);
+    e.vote = vote || null;
+    saveRatings();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, entry: e }));
+  }
+  if (req.method === "POST" && url.pathname === "/api/rating/event") {
+    const artist = url.searchParams.get("artist");
+    const title = url.searchParams.get("title");
+    const type = url.searchParams.get("type");
+    if (!artist || !title || !["started", "finished"].includes(type)) {
+      return send(res, 400, "application/json", JSON.stringify({ ok: false, error: "paramètres invalides" }));
+    }
+    const e = ratingEntry(artist, title);
+    e[type] += 1;
+    saveRatings();
+    return send(res, 200, "application/json", JSON.stringify({ ok: true, entry: e }));
+  }
   if (req.method === "GET" && url.pathname === "/api/catalog/version") {
     return send(res, 200, "application/json", JSON.stringify({
       ok: true,
       catalog: catalogVersion,
       playlists: playlistsVersion,
+      ratings: ratingsVersion,
       grab: grabStatus(),
       analysis: analyzeState,
     }));
