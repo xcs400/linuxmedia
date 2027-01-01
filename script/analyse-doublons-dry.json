@@ -1,0 +1,7362 @@
+[
+ {
+  "artiste": "49ers",
+  "titre": "Die Walkure",
+  "garder": "49ers - Die Walkure.m4a",
+  "supprimer": [
+   "49ers - Die Walkure.mp3"
+  ],
+  "fichiers": {
+   "49ers - Die Walkure.m4a": {
+    "codec": "aac",
+    "bitrate": 262454,
+    "duree": 216.711837,
+    "hf17": -47.0,
+    "hf15": -41.6,
+    "cover": false,
+    "taille": 7109623,
+    "score": 9.33,
+    "reference_catalogue": true
+   },
+   "49ers - Die Walkure.mp3": {
+    "codec": "mp3",
+    "bitrate": 320125,
+    "duree": 216.642177,
+    "hf17": -46.8,
+    "hf15": -41.4,
+    "cover": false,
+    "taille": 8669083,
+    "score": 9.4,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Afro Cuban All Stars",
+  "titre": "Alto Songo",
+  "garder": "Afro Cuban All Stars - Alto Songo.m4a",
+  "supprimer": [
+   "Afro Cuban All Stars - Alto Songo.mp3"
+  ],
+  "fichiers": {
+   "Afro Cuban All Stars - Alto Songo.m4a": {
+    "codec": "aac",
+    "bitrate": 264420,
+    "duree": 403.028753,
+    "hf17": -51.4,
+    "hf15": -45.7,
+    "cover": false,
+    "taille": 13321117,
+    "score": 7.87,
+    "reference_catalogue": false
+   },
+   "Afro Cuban All Stars - Alto Songo.mp3": {
+    "codec": "mp3",
+    "bitrate": 321514,
+    "duree": 406.070567,
+    "hf17": -56.1,
+    "hf15": -50.3,
+    "cover": true,
+    "taille": 16319681,
+    "score": 7.3,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Ann Lee",
+  "titre": "2 times",
+  "garder": "Ann Lee - 2 times.m4a",
+  "supprimer": [
+   "Ann Lee - 2 times.mp3"
+  ],
+  "fichiers": {
+   "Ann Lee - 2 times.m4a": {
+    "codec": "aac",
+    "bitrate": 266911,
+    "duree": 227.300136,
+    "hf17": -51.4,
+    "hf15": -45.6,
+    "cover": false,
+    "taille": 7583636,
+    "score": 7.87,
+    "reference_catalogue": true
+   },
+   "Ann Lee - 2 times.mp3": {
+    "codec": "mp3",
+    "bitrate": 320107,
+    "duree": 227.230476,
+    "hf17": -51.3,
+    "hf15": -45.5,
+    "cover": false,
+    "taille": 9092265,
+    "score": 7.9,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Box",
+  "garder": "Asian Dub Foundation - Box.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Box.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Box.m4a": {
+    "codec": "aac",
+    "bitrate": 263674,
+    "duree": 369.824218,
+    "hf17": -48.6,
+    "hf15": -43.0,
+    "cover": true,
+    "taille": 12189149,
+    "score": 9.8,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Box.mp3": {
+    "codec": "mp3",
+    "bitrate": 320070,
+    "duree": 369.754558,
+    "hf17": -48.4,
+    "hf15": -42.9,
+    "cover": false,
+    "taille": 14793441,
+    "score": 8.87,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Debris",
+  "garder": "Asian Dub Foundation - Debris.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Debris.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Debris.m4a": {
+    "codec": "aac",
+    "bitrate": 264428,
+    "duree": 258.182676,
+    "hf17": -48.7,
+    "hf15": -44.0,
+    "cover": true,
+    "taille": 8533854,
+    "score": 9.77,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Debris.mp3": {
+    "codec": "mp3",
+    "bitrate": 320093,
+    "duree": 258.113016,
+    "hf17": -48.6,
+    "hf15": -43.9,
+    "cover": false,
+    "taille": 10327549,
+    "score": 8.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Jericho",
+  "garder": "Asian Dub Foundation - Jericho.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Jericho.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Jericho.m4a": {
+    "codec": "aac",
+    "bitrate": 262184,
+    "duree": 422.858594,
+    "hf17": -53.0,
+    "hf15": -47.0,
+    "cover": true,
+    "taille": 13858363,
+    "score": 8.33,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Jericho.mp3": {
+    "codec": "mp3",
+    "bitrate": 320057,
+    "duree": 422.788934,
+    "hf17": -52.9,
+    "hf15": -46.9,
+    "cover": false,
+    "taille": 16914592,
+    "score": 7.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Journey",
+  "garder": "Asian Dub Foundation - Journey.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Journey.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Journey.m4a": {
+    "codec": "aac",
+    "bitrate": 263087,
+    "duree": 426.480907,
+    "hf17": -51.4,
+    "hf15": -45.9,
+    "cover": true,
+    "taille": 14025232,
+    "score": 8.87,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Journey.mp3": {
+    "codec": "mp3",
+    "bitrate": 320063,
+    "duree": 426.411247,
+    "hf17": -51.3,
+    "hf15": -45.8,
+    "cover": false,
+    "taille": 17059818,
+    "score": 7.9,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "PKNB",
+  "garder": "Asian Dub Foundation - PKNB.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - PKNB.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - PKNB.m4a": {
+    "codec": "aac",
+    "bitrate": 267440,
+    "duree": 387.610703,
+    "hf17": -46.0,
+    "hf15": -40.9,
+    "cover": true,
+    "taille": 12957858,
+    "score": 10.67,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - PKNB.mp3": {
+    "codec": "mp3",
+    "bitrate": 320069,
+    "duree": 387.541043,
+    "hf17": -46.0,
+    "hf15": -40.9,
+    "cover": false,
+    "taille": 15505022,
+    "score": 9.67,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Rebel warrior",
+  "garder": "Asian Dub Foundation - Rebel warrior.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Rebel warrior.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Rebel warrior.m4a": {
+    "codec": "aac",
+    "bitrate": 264045,
+    "duree": 387.564263,
+    "hf17": -53.2,
+    "hf15": -47.2,
+    "cover": true,
+    "taille": 12791811,
+    "score": 8.27,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Rebel warrior.mp3": {
+    "codec": "mp3",
+    "bitrate": 320065,
+    "duree": 387.494603,
+    "hf17": -53.2,
+    "hf15": -47.1,
+    "cover": false,
+    "taille": 15502941,
+    "score": 7.27,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Return to Jericho",
+  "garder": "Asian Dub Foundation - Return to Jericho.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Return to Jericho.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Return to Jericho.m4a": {
+    "codec": "aac",
+    "bitrate": 260090,
+    "duree": 267.470658,
+    "hf17": -49.9,
+    "hf15": -44.5,
+    "cover": true,
+    "taille": 8695812,
+    "score": 9.37,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Return to Jericho.mp3": {
+    "codec": "mp3",
+    "bitrate": 320105,
+    "duree": 267.400998,
+    "hf17": -49.8,
+    "hf15": -44.4,
+    "cover": false,
+    "taille": 10699561,
+    "score": 8.4,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Strong culture",
+  "garder": "Asian Dub Foundation - Strong culture.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Strong culture.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Strong culture.m4a": {
+    "codec": "aac",
+    "bitrate": 263893,
+    "duree": 404.32907,
+    "hf17": -46.4,
+    "hf15": -40.8,
+    "cover": true,
+    "taille": 13337488,
+    "score": 10.53,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Strong culture.mp3": {
+    "codec": "mp3",
+    "bitrate": 320066,
+    "duree": 404.25941,
+    "hf17": -46.3,
+    "hf15": -40.7,
+    "cover": false,
+    "taille": 16173751,
+    "score": 9.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "TH9",
+  "garder": "Asian Dub Foundation - TH9.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - TH9.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - TH9.m4a": {
+    "codec": "aac",
+    "bitrate": 266786,
+    "duree": 325.566984,
+    "hf17": -47.8,
+    "hf15": -42.1,
+    "cover": true,
+    "taille": 10857091,
+    "score": 10.07,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - TH9.mp3": {
+    "codec": "mp3",
+    "bitrate": 320085,
+    "duree": 325.497324,
+    "hf17": -47.7,
+    "hf15": -41.9,
+    "cover": false,
+    "taille": 13023373,
+    "score": 9.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Thacid9",
+  "garder": "Asian Dub Foundation - Thacid9.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Thacid9.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Thacid9.m4a": {
+    "codec": "aac",
+    "bitrate": 263820,
+    "duree": 332.207891,
+    "hf17": -43.0,
+    "hf15": -37.5,
+    "cover": true,
+    "taille": 10955408,
+    "score": 11.67,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Thacid9.mp3": {
+    "codec": "mp3",
+    "bitrate": 320078,
+    "duree": 332.138231,
+    "hf17": -42.9,
+    "hf15": -37.4,
+    "cover": false,
+    "taille": 13288808,
+    "score": 10.7,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Tu Meri",
+  "garder": "Asian Dub Foundation - Tu Meri.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Tu Meri.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Tu Meri.m4a": {
+    "codec": "aac",
+    "bitrate": 262653,
+    "duree": 297.331519,
+    "hf17": -44.7,
+    "hf15": -39.4,
+    "cover": true,
+    "taille": 9761908,
+    "score": 11.1,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Tu Meri.mp3": {
+    "codec": "mp3",
+    "bitrate": 320090,
+    "duree": 297.261859,
+    "hf17": -44.6,
+    "hf15": -39.3,
+    "cover": false,
+    "taille": 11893843,
+    "score": 10.13,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Asian Dub Foundation",
+  "titre": "Witness",
+  "garder": "Asian Dub Foundation - Witness.m4a",
+  "supprimer": [
+   "Asian Dub Foundation - Witness.mp3"
+  ],
+  "fichiers": {
+   "Asian Dub Foundation - Witness.m4a": {
+    "codec": "aac",
+    "bitrate": 266479,
+    "duree": 291.89805,
+    "hf17": -57.7,
+    "hf15": -52.6,
+    "cover": true,
+    "taille": 9723114,
+    "score": 6.77,
+    "reference_catalogue": true
+   },
+   "Asian Dub Foundation - Witness.mp3": {
+    "codec": "mp3",
+    "bitrate": 320092,
+    "duree": 291.82839,
+    "hf17": -57.6,
+    "hf15": -52.5,
+    "cover": false,
+    "taille": 11676502,
+    "score": 5.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Axel Bauer",
+  "titre": "Eteins la lumière",
+  "garder": "Axel Bauer - Eteins la lumière.m4a",
+  "supprimer": [
+   "Axel Bauer - Eteins la lumière.mp3"
+  ],
+  "fichiers": {
+   "Axel Bauer - Eteins la lumière.m4a": {
+    "codec": "aac",
+    "bitrate": 264111,
+    "duree": 258.461315,
+    "hf17": -44.5,
+    "hf15": -38.9,
+    "cover": false,
+    "taille": 8532824,
+    "score": 10.17,
+    "reference_catalogue": false
+   },
+   "Axel Bauer - Eteins la lumière.mp3": {
+    "codec": "mp3",
+    "bitrate": 194027,
+    "duree": 259.32,
+    "hf17": -53.7,
+    "hf15": -49.1,
+    "cover": true,
+    "taille": 6289405,
+    "score": 6.13,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Bass Bumpers",
+  "titre": "Move to the rythm",
+  "garder": "Bass Bumpers - Move to the rythm.m4a",
+  "supprimer": [
+   "Bass Bumpers - Move to the rythm.mp3"
+  ],
+  "fichiers": {
+   "Bass Bumpers - Move to the rythm.m4a": {
+    "codec": "aac",
+    "bitrate": 260198,
+    "duree": 205.00898,
+    "hf17": -53.1,
+    "hf15": -47.5,
+    "cover": false,
+    "taille": 6667882,
+    "score": 7.3,
+    "reference_catalogue": true
+   },
+   "Bass Bumpers - Move to the rythm.mp3": {
+    "codec": "mp3",
+    "bitrate": 320133,
+    "duree": 204.93932,
+    "hf17": -53.0,
+    "hf15": -47.4,
+    "cover": false,
+    "taille": 8200981,
+    "score": 7.33,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Bill Haley & the Comets",
+  "titre": "Rock around the clock",
+  "garder": "Bill Haley & the Comets - Rock around the clock.m4a",
+  "supprimer": [
+   "Bill Haley & the Comets - Rock around the clock.mp3"
+  ],
+  "fichiers": {
+   "Bill Haley & the Comets - Rock around the clock.m4a": {
+    "codec": "aac",
+    "bitrate": 261228,
+    "duree": 137.299592,
+    "hf17": -64.4,
+    "hf15": -58.0,
+    "cover": false,
+    "taille": 4483315,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Bill Haley & the Comets - Rock around the clock.mp3": {
+    "codec": "mp3",
+    "bitrate": 320200,
+    "duree": 137.229932,
+    "hf17": -64.3,
+    "hf15": -57.9,
+    "cover": false,
+    "taille": 5492632,
+    "score": 5.0,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Bill Haley & the Comets",
+  "titre": "See you later Alligator",
+  "garder": "Bill Haley & the Comets - See you later Alligator.m4a",
+  "supprimer": [
+   "Bill Haley & the Comets - See you later Alligator.mp3"
+  ],
+  "fichiers": {
+   "Bill Haley & the Comets - See you later Alligator.m4a": {
+    "codec": "aac",
+    "bitrate": 263262,
+    "duree": 137.531791,
+    "hf17": -63.3,
+    "hf15": -56.8,
+    "cover": false,
+    "taille": 4525864,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Bill Haley & the Comets - See you later Alligator.mp3": {
+    "codec": "mp3",
+    "bitrate": 320206,
+    "duree": 137.462132,
+    "hf17": -63.2,
+    "hf15": -56.7,
+    "cover": false,
+    "taille": 5502040,
+    "score": 5.0,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Blue Boy",
+  "titre": "Remember me",
+  "garder": "Blue Boy - Remember me.m4a",
+  "supprimer": [
+   "Blue Boy - Remember me.mp3"
+  ],
+  "fichiers": {
+   "Blue Boy - Remember me.m4a": {
+    "codec": "aac",
+    "bitrate": 265585,
+    "duree": 228.368254,
+    "hf17": -53.1,
+    "hf15": -47.8,
+    "cover": false,
+    "taille": 7581411,
+    "score": 7.3,
+    "reference_catalogue": true
+   },
+   "Blue Boy - Remember me.mp3": {
+    "codec": "mp3",
+    "bitrate": 320110,
+    "duree": 228.298594,
+    "hf17": -53.0,
+    "hf15": -47.7,
+    "cover": false,
+    "taille": 9135111,
+    "score": 7.33,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Black diamond bay",
+  "garder": "Bob Dylan - Black diamond bay.m4a",
+  "supprimer": [
+   "Bob Dylan - Black diamond bay.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Black diamond bay.m4a": {
+    "codec": "aac",
+    "bitrate": 263837,
+    "duree": 450.165261,
+    "hf17": -52.6,
+    "hf15": -46.7,
+    "cover": true,
+    "taille": 14846299,
+    "score": 8.47,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Black diamond bay.mp3": {
+    "codec": "mp3",
+    "bitrate": 320065,
+    "duree": 450.095601,
+    "hf17": -52.5,
+    "hf15": -46.5,
+    "cover": false,
+    "taille": 18007516,
+    "score": 7.5,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Hurricane",
+  "garder": "Bob Dylan - Hurricane.m4a",
+  "supprimer": [
+   "Bob Dylan - Hurricane.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Hurricane.m4a": {
+    "codec": "aac",
+    "bitrate": 264952,
+    "duree": 512.812698,
+    "hf17": -48.3,
+    "hf15": -42.4,
+    "cover": true,
+    "taille": 16983896,
+    "score": 9.9,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Hurricane.mp3": {
+    "codec": "mp3",
+    "bitrate": 320054,
+    "duree": 512.743039,
+    "hf17": -48.1,
+    "hf15": -42.3,
+    "cover": false,
+    "taille": 20513198,
+    "score": 8.97,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Isis",
+  "garder": "Bob Dylan - Isis.m4a",
+  "supprimer": [
+   "Bob Dylan - Isis.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Isis.m4a": {
+    "codec": "aac",
+    "bitrate": 263958,
+    "duree": 419.050522,
+    "hf17": -48.4,
+    "hf15": -42.5,
+    "cover": true,
+    "taille": 13826488,
+    "score": 9.87,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Isis.mp3": {
+    "codec": "mp3",
+    "bitrate": 320073,
+    "duree": 418.980862,
+    "hf17": -48.3,
+    "hf15": -42.3,
+    "cover": false,
+    "taille": 16763064,
+    "score": 8.9,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Joey",
+  "garder": "Bob Dylan - Joey.m4a",
+  "supprimer": [
+   "Bob Dylan - Joey.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Joey.m4a": {
+    "codec": "aac",
+    "bitrate": 264416,
+    "duree": 665.6,
+    "hf17": -53.2,
+    "hf15": -47.4,
+    "cover": true,
+    "taille": 21999422,
+    "score": 8.27,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Joey.mp3": {
+    "codec": "mp3",
+    "bitrate": 320042,
+    "duree": 665.53034,
+    "hf17": -53.0,
+    "hf15": -47.3,
+    "cover": false,
+    "taille": 26624777,
+    "score": 7.33,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Mozambique",
+  "garder": "Bob Dylan - Mozambique.m4a",
+  "supprimer": [
+   "Bob Dylan - Mozambique.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Mozambique.m4a": {
+    "codec": "aac",
+    "bitrate": 262853,
+    "duree": 181.789025,
+    "hf17": -51.9,
+    "hf15": -46.1,
+    "cover": true,
+    "taille": 5972986,
+    "score": 8.7,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Mozambique.mp3": {
+    "codec": "mp3",
+    "bitrate": 320153,
+    "duree": 181.719365,
+    "hf17": -51.7,
+    "hf15": -45.9,
+    "cover": false,
+    "taille": 7272262,
+    "score": 7.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Oh sister",
+  "garder": "Bob Dylan - Oh sister.m4a",
+  "supprimer": [
+   "Bob Dylan - Oh sister.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Oh sister.m4a": {
+    "codec": "aac",
+    "bitrate": 261917,
+    "duree": 243.368345,
+    "hf17": -51.0,
+    "hf15": -45.2,
+    "cover": true,
+    "taille": 7967810,
+    "score": 9.0,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Oh sister.mp3": {
+    "codec": "mp3",
+    "bitrate": 320102,
+    "duree": 243.298685,
+    "hf17": -50.8,
+    "hf15": -45.1,
+    "cover": false,
+    "taille": 9735051,
+    "score": 8.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "One more cup of coffee",
+  "garder": "Bob Dylan - One more cup of coffee.m4a",
+  "supprimer": [
+   "Bob Dylan - One more cup of coffee.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - One more cup of coffee.m4a": {
+    "codec": "aac",
+    "bitrate": 261841,
+    "duree": 227.114376,
+    "hf17": -54.5,
+    "hf15": -48.7,
+    "cover": true,
+    "taille": 7433502,
+    "score": 7.83,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - One more cup of coffee.mp3": {
+    "codec": "mp3",
+    "bitrate": 320118,
+    "duree": 227.044717,
+    "hf17": -54.4,
+    "hf15": -48.5,
+    "cover": false,
+    "taille": 9085138,
+    "score": 6.87,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Romance in Durango",
+  "garder": "Bob Dylan - Romance in Durango.m4a",
+  "supprimer": [
+   "Bob Dylan - Romance in Durango.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Romance in Durango.m4a": {
+    "codec": "aac",
+    "bitrate": 264952,
+    "duree": 344.421587,
+    "hf17": -48.9,
+    "hf15": -43.5,
+    "cover": true,
+    "taille": 11406937,
+    "score": 9.7,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Romance in Durango.mp3": {
+    "codec": "mp3",
+    "bitrate": 320085,
+    "duree": 344.351927,
+    "hf17": -48.7,
+    "hf15": -43.4,
+    "cover": false,
+    "taille": 13777770,
+    "score": 8.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Dylan",
+  "titre": "Sara",
+  "garder": "Bob Dylan - Sara.m4a",
+  "supprimer": [
+   "Bob Dylan - Sara.mp3"
+  ],
+  "fichiers": {
+   "Bob Dylan - Sara.m4a": {
+    "codec": "aac",
+    "bitrate": 262800,
+    "duree": 331.557732,
+    "hf17": -53.7,
+    "hf15": -48.0,
+    "cover": true,
+    "taille": 10891700,
+    "score": 8.1,
+    "reference_catalogue": true
+   },
+   "Bob Dylan - Sara.mp3": {
+    "codec": "mp3",
+    "bitrate": 320074,
+    "duree": 331.488073,
+    "hf17": -53.6,
+    "hf15": -47.9,
+    "cover": false,
+    "taille": 13262619,
+    "score": 7.13,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Bob Marley",
+  "titre": "Stir it up",
+  "garder": "Bob Marley - Stir it up.m4a",
+  "supprimer": [
+   "Bob Marley - Stir it up.mp3"
+  ],
+  "fichiers": {
+   "Bob Marley - Stir it up.m4a": {
+    "codec": "aac",
+    "bitrate": 265091,
+    "duree": 320.597914,
+    "hf17": -53.3,
+    "hf15": -47.6,
+    "cover": true,
+    "taille": 10623457,
+    "score": 8.23,
+    "reference_catalogue": true
+   },
+   "Bob Marley - Stir it up.mp3": {
+    "codec": "mp3",
+    "bitrate": 320092,
+    "duree": 320.528254,
+    "hf17": -53.1,
+    "hf15": -47.5,
+    "cover": false,
+    "taille": 12824837,
+    "score": 7.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Bourrées de complexes",
+  "garder": "Boris Vian - Bourrées de complexes.m4a",
+  "supprimer": [
+   "Boris Vian - Bourrées de complexes.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Bourrées de complexes.m4a": {
+    "codec": "aac",
+    "bitrate": 278114,
+    "duree": 131.123084,
+    "hf17": -47.8,
+    "hf15": -41.9,
+    "cover": true,
+    "taille": 4558408,
+    "score": 10.07,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Bourrées de complexes.mp3": {
+    "codec": "mp3",
+    "bitrate": 320186,
+    "duree": 131.053424,
+    "hf17": -47.8,
+    "hf15": -41.8,
+    "cover": false,
+    "taille": 5245186,
+    "score": 9.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Cinématographe",
+  "garder": "Boris Vian - Cinématographe.m4a",
+  "supprimer": [
+   "Boris Vian - Cinématographe.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Cinématographe.m4a": {
+    "codec": "aac",
+    "bitrate": 273155,
+    "duree": 158.84771,
+    "hf17": -52.3,
+    "hf15": -46.5,
+    "cover": true,
+    "taille": 5423772,
+    "score": 8.57,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Cinématographe.mp3": {
+    "codec": "mp3",
+    "bitrate": 320187,
+    "duree": 158.77805,
+    "hf17": -52.3,
+    "hf15": -46.4,
+    "cover": false,
+    "taille": 6354842,
+    "score": 7.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Complainte du progrès",
+  "garder": "Boris Vian - Complainte du progrès.m4a",
+  "supprimer": [
+   "Boris Vian - Complainte du progrès.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Complainte du progrès.m4a": {
+    "codec": "aac",
+    "bitrate": 272561,
+    "duree": 164.374059,
+    "hf17": -49.6,
+    "hf15": -43.8,
+    "cover": true,
+    "taille": 5600246,
+    "score": 9.47,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Complainte du progrès.mp3": {
+    "codec": "mp3",
+    "bitrate": 320155,
+    "duree": 164.304399,
+    "hf17": -49.5,
+    "hf15": -43.8,
+    "cover": false,
+    "taille": 6575375,
+    "score": 8.5,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Fais moi mal Johnny",
+  "garder": "Boris Vian - Fais moi mal Johnny.m4a",
+  "supprimer": [
+   "Boris Vian - Fais moi mal Johnny.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Fais moi mal Johnny.m4a": {
+    "codec": "aac",
+    "bitrate": 273215,
+    "duree": 143.10458,
+    "hf17": -53.1,
+    "hf15": -46.8,
+    "cover": true,
+    "taille": 4887293,
+    "score": 8.3,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Fais moi mal Johnny.mp3": {
+    "codec": "mp3",
+    "bitrate": 320187,
+    "duree": 143.034921,
+    "hf17": -53.1,
+    "hf15": -46.8,
+    "cover": false,
+    "taille": 5724756,
+    "score": 7.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Je bois",
+  "garder": "Boris Vian - Je bois.m4a",
+  "supprimer": [
+   "Boris Vian - Je bois.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Je bois.m4a": {
+    "codec": "aac",
+    "bitrate": 275611,
+    "duree": 212.485805,
+    "hf17": -52.8,
+    "hf15": -47.2,
+    "cover": true,
+    "taille": 7320443,
+    "score": 8.4,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Je bois.mp3": {
+    "codec": "mp3",
+    "bitrate": 320126,
+    "duree": 212.416145,
+    "hf17": -52.8,
+    "hf15": -47.1,
+    "cover": false,
+    "taille": 8499993,
+    "score": 7.4,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Je suis snob",
+  "garder": "Boris Vian - Je suis snob.m4a",
+  "supprimer": [
+   "Boris Vian - Je suis snob.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Je suis snob.m4a": {
+    "codec": "aac",
+    "bitrate": 273627,
+    "duree": 171.618685,
+    "hf17": -50.9,
+    "hf15": -45.2,
+    "cover": true,
+    "taille": 5869958,
+    "score": 9.03,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Je suis snob.mp3": {
+    "codec": "mp3",
+    "bitrate": 320180,
+    "duree": 171.549025,
+    "hf17": -50.9,
+    "hf15": -45.1,
+    "cover": false,
+    "taille": 6865823,
+    "score": 8.03,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Juste le temps de vivre",
+  "garder": "Boris Vian - Juste le temps de vivre.m4a",
+  "supprimer": [
+   "Boris Vian - Juste le temps de vivre.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Juste le temps de vivre.m4a": {
+    "codec": "aac",
+    "bitrate": 263640,
+    "duree": 91.509841,
+    "hf17": -51.7,
+    "hf15": -45.8,
+    "cover": true,
+    "taille": 3015718,
+    "score": 8.77,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Juste le temps de vivre.mp3": {
+    "codec": "mp3",
+    "bitrate": 320302,
+    "duree": 91.440181,
+    "hf17": -51.7,
+    "hf15": -45.7,
+    "cover": false,
+    "taille": 3661064,
+    "score": 7.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "La java des bombes atomiques",
+  "garder": "Boris Vian - La java des bombes atomiques.m4a",
+  "supprimer": [
+   "Boris Vian - La java des bombes atomiques.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - La java des bombes atomiques.m4a": {
+    "codec": "aac",
+    "bitrate": 259037,
+    "duree": 155.782676,
+    "hf17": -57.3,
+    "hf15": -51.3,
+    "cover": true,
+    "taille": 5044193,
+    "score": 6.9,
+    "reference_catalogue": true
+   },
+   "Boris Vian - La java des bombes atomiques.mp3": {
+    "codec": "mp3",
+    "bitrate": 320156,
+    "duree": 155.713016,
+    "hf17": -57.2,
+    "hf15": -51.2,
+    "cover": false,
+    "taille": 6231574,
+    "score": 5.93,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "La java martienne",
+  "garder": "Boris Vian - La java martienne.m4a",
+  "supprimer": [
+   "Boris Vian - La java martienne.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - La java martienne.m4a": {
+    "codec": "aac",
+    "bitrate": 270859,
+    "duree": 185.736417,
+    "hf17": -64.0,
+    "hf15": -57.8,
+    "cover": true,
+    "taille": 6288565,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Boris Vian - La java martienne.mp3": {
+    "codec": "mp3",
+    "bitrate": 320145,
+    "duree": 185.666757,
+    "hf17": -64.0,
+    "hf15": -57.8,
+    "cover": false,
+    "taille": 7430039,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Le déserteur",
+  "garder": "Boris Vian - Le déserteur.m4a",
+  "supprimer": [
+   "Boris Vian - Le déserteur.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Le déserteur.m4a": {
+    "codec": "aac",
+    "bitrate": 276761,
+    "duree": 209.97805,
+    "hf17": -58.4,
+    "hf15": -52.8,
+    "cover": true,
+    "taille": 7264221,
+    "score": 6.53,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Le déserteur.mp3": {
+    "codec": "mp3",
+    "bitrate": 320130,
+    "duree": 209.90839,
+    "hf17": -58.4,
+    "hf15": -52.7,
+    "cover": false,
+    "taille": 8399747,
+    "score": 5.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Le petit commerce",
+  "garder": "Boris Vian - Le petit commerce.m4a",
+  "supprimer": [
+   "Boris Vian - Le petit commerce.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Le petit commerce.m4a": {
+    "codec": "aac",
+    "bitrate": 275895,
+    "duree": 185.736417,
+    "hf17": -50.5,
+    "hf15": -44.5,
+    "cover": true,
+    "taille": 6405481,
+    "score": 9.17,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Le petit commerce.mp3": {
+    "codec": "mp3",
+    "bitrate": 320145,
+    "duree": 185.666757,
+    "hf17": -50.4,
+    "hf15": -44.5,
+    "cover": false,
+    "taille": 7430037,
+    "score": 8.2,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Les joyeux bouchers",
+  "garder": "Boris Vian - Les joyeux bouchers.m4a",
+  "supprimer": [
+   "Boris Vian - Les joyeux bouchers.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Les joyeux bouchers.m4a": {
+    "codec": "aac",
+    "bitrate": 270448,
+    "duree": 129.544127,
+    "hf17": -55.9,
+    "hf15": -49.9,
+    "cover": true,
+    "taille": 4379374,
+    "score": 7.37,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Les joyeux bouchers.mp3": {
+    "codec": "mp3",
+    "bitrate": 320214,
+    "duree": 129.474467,
+    "hf17": -55.9,
+    "hf15": -49.9,
+    "cover": false,
+    "taille": 5182455,
+    "score": 6.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "Musique la java des bombes atomiques",
+  "garder": "Boris Vian - Musique la java des bombes atomiques.m4a",
+  "supprimer": [
+   "Boris Vian - Musique la java des bombes atomiques.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - Musique la java des bombes atomiques.m4a": {
+    "codec": "aac",
+    "bitrate": 266029,
+    "duree": 153.274921,
+    "hf17": -62.4,
+    "hf15": -56.1,
+    "cover": true,
+    "taille": 5096947,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Boris Vian - Musique la java des bombes atomiques.mp3": {
+    "codec": "mp3",
+    "bitrate": 320158,
+    "duree": 153.205261,
+    "hf17": -62.4,
+    "hf15": -56.0,
+    "cover": false,
+    "taille": 6131238,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Boris Vian",
+  "titre": "On est pas là pour se faire eng",
+  "garder": "Boris Vian - On est pas là pour se faire eng.m4a",
+  "supprimer": [
+   "Boris Vian - On est pas là pour se faire eng.mp3"
+  ],
+  "fichiers": {
+   "Boris Vian - On est pas là pour se faire eng.m4a": {
+    "codec": "aac",
+    "bitrate": 275906,
+    "duree": 181.603265,
+    "hf17": -50.0,
+    "hf15": -44.2,
+    "cover": true,
+    "taille": 6263197,
+    "score": 9.33,
+    "reference_catalogue": true
+   },
+   "Boris Vian - On est pas là pour se faire eng.mp3": {
+    "codec": "mp3",
+    "bitrate": 320162,
+    "duree": 181.533605,
+    "hf17": -49.9,
+    "hf15": -44.2,
+    "cover": false,
+    "taille": 7265024,
+    "score": 8.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Carl Perkins",
+  "titre": "Good rocking tonight",
+  "garder": "Carl Perkins - Good rocking tonight.m4a",
+  "supprimer": [
+   "Carl Perkins - Good rocking tonight.mp3"
+  ],
+  "fichiers": {
+   "Carl Perkins - Good rocking tonight.m4a": {
+    "codec": "aac",
+    "bitrate": 260740,
+    "duree": 141.246984,
+    "hf17": -53.0,
+    "hf15": -46.7,
+    "cover": false,
+    "taille": 4603602,
+    "score": 7.33,
+    "reference_catalogue": true
+   },
+   "Carl Perkins - Good rocking tonight.mp3": {
+    "codec": "mp3",
+    "bitrate": 320187,
+    "duree": 141.177324,
+    "hf17": -52.9,
+    "hf15": -46.5,
+    "cover": false,
+    "taille": 5650400,
+    "score": 7.37,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Ahi na'ma'",
+  "garder": "Celia Cruz - Ahi na'ma'.m4a",
+  "supprimer": [
+   "Celia Cruz - Ahi na'ma'.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Ahi na'ma'.m4a": {
+    "codec": "aac",
+    "bitrate": 260670,
+    "duree": 156.757914,
+    "hf17": -54.4,
+    "hf15": -48.5,
+    "cover": true,
+    "taille": 5107772,
+    "score": 7.87,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Ahi na'ma'.mp3": {
+    "codec": "mp3",
+    "bitrate": 320186,
+    "duree": 156.688254,
+    "hf17": -54.3,
+    "hf15": -48.5,
+    "cover": false,
+    "taille": 6271192,
+    "score": 6.9,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Bombolalle",
+  "garder": "Celia Cruz - Bombolalle.m4a",
+  "supprimer": [
+   "Celia Cruz - Bombolalle.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Bombolalle.m4a": {
+    "codec": "aac",
+    "bitrate": 260249,
+    "duree": 141.479184,
+    "hf17": -42.0,
+    "hf15": -36.7,
+    "cover": true,
+    "taille": 4602478,
+    "score": 12.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Bombolalle.mp3": {
+    "codec": "mp3",
+    "bitrate": 320201,
+    "duree": 141.409524,
+    "hf17": -41.8,
+    "hf15": -36.5,
+    "cover": false,
+    "taille": 5659943,
+    "score": 11.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Crocante habanero",
+  "garder": "Celia Cruz - Crocante habanero.m4a",
+  "supprimer": [
+   "Celia Cruz - Crocante habanero.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Crocante habanero.m4a": {
+    "codec": "aac",
+    "bitrate": 261676,
+    "duree": 146.355374,
+    "hf17": -60.3,
+    "hf15": -54.3,
+    "cover": true,
+    "taille": 4787222,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Crocante habanero.mp3": {
+    "codec": "mp3",
+    "bitrate": 320156,
+    "duree": 146.285714,
+    "hf17": -60.2,
+    "hf15": -54.2,
+    "cover": false,
+    "taille": 5854289,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "El Congo",
+  "garder": "Celia Cruz - El Congo.m4a",
+  "supprimer": [
+   "Celia Cruz - El Congo.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - El Congo.m4a": {
+    "codec": "aac",
+    "bitrate": 260127,
+    "duree": 152.206803,
+    "hf17": -55.3,
+    "hf15": -49.3,
+    "cover": true,
+    "taille": 4949156,
+    "score": 7.57,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - El Congo.mp3": {
+    "codec": "mp3",
+    "bitrate": 320151,
+    "duree": 152.137143,
+    "hf17": -55.2,
+    "hf15": -49.2,
+    "cover": false,
+    "taille": 6088368,
+    "score": 6.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "En Venezuela",
+  "garder": "Celia Cruz - En Venezuela.m4a",
+  "supprimer": [
+   "Celia Cruz - En Venezuela.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - En Venezuela.m4a": {
+    "codec": "aac",
+    "bitrate": 265501,
+    "duree": 152.346122,
+    "hf17": -63.1,
+    "hf15": -56.6,
+    "cover": true,
+    "taille": 5056007,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - En Venezuela.mp3": {
+    "codec": "mp3",
+    "bitrate": 320186,
+    "duree": 152.276463,
+    "hf17": -63.1,
+    "hf15": -56.5,
+    "cover": false,
+    "taille": 6094610,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "La Clave de oro",
+  "garder": "Celia Cruz - La Clave de oro.m4a",
+  "supprimer": [
+   "Celia Cruz - La Clave de oro.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - La Clave de oro.m4a": {
+    "codec": "aac",
+    "bitrate": 259632,
+    "duree": 168.97161,
+    "hf17": -52.2,
+    "hf15": -46.7,
+    "cover": true,
+    "taille": 5483805,
+    "score": 8.6,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - La Clave de oro.mp3": {
+    "codec": "mp3",
+    "bitrate": 320146,
+    "duree": 168.90195,
+    "hf17": -52.1,
+    "hf15": -46.5,
+    "cover": false,
+    "taille": 6759175,
+    "score": 7.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Magica luna",
+  "garder": "Celia Cruz - Magica luna.m4a",
+  "supprimer": [
+   "Celia Cruz - Magica luna.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Magica luna.m4a": {
+    "codec": "aac",
+    "bitrate": 260220,
+    "duree": 124.807256,
+    "hf17": -61.7,
+    "hf15": -55.3,
+    "cover": true,
+    "taille": 4059681,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Magica luna.mp3": {
+    "codec": "mp3",
+    "bitrate": 320242,
+    "duree": 124.737596,
+    "hf17": -61.6,
+    "hf15": -55.2,
+    "cover": false,
+    "taille": 4993282,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Mal agradecido",
+  "garder": "Celia Cruz - Mal agradecido.m4a",
+  "supprimer": [
+   "Celia Cruz - Mal agradecido.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Mal agradecido.m4a": {
+    "codec": "aac",
+    "bitrate": 261558,
+    "duree": 171.990204,
+    "hf17": -71.5,
+    "hf15": -64.8,
+    "cover": true,
+    "taille": 5623179,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Mal agradecido.mp3": {
+    "codec": "mp3",
+    "bitrate": 320165,
+    "duree": 171.920544,
+    "hf17": -71.5,
+    "hf15": -64.8,
+    "cover": false,
+    "taille": 6880377,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Marcianita",
+  "garder": "Celia Cruz - Marcianita.m4a",
+  "supprimer": [
+   "Celia Cruz - Marcianita.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Marcianita.m4a": {
+    "codec": "aac",
+    "bitrate": 261114,
+    "duree": 160.008707,
+    "hf17": -64.5,
+    "hf15": -58.2,
+    "cover": true,
+    "taille": 5222569,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Marcianita.mp3": {
+    "codec": "mp3",
+    "bitrate": 320159,
+    "duree": 159.939048,
+    "hf17": -64.5,
+    "hf15": -58.1,
+    "cover": false,
+    "taille": 6400760,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Mexico, que grande eres",
+  "garder": "Celia Cruz - Mexico, que grande eres.m4a",
+  "supprimer": [
+   "Celia Cruz - Mexico, que grande eres.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Mexico, que grande eres.m4a": {
+    "codec": "aac",
+    "bitrate": 264128,
+    "duree": 171.340045,
+    "hf17": -69.9,
+    "hf15": -63.2,
+    "cover": true,
+    "taille": 5656968,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Mexico, que grande eres.mp3": {
+    "codec": "mp3",
+    "bitrate": 320160,
+    "duree": 171.270385,
+    "hf17": -69.9,
+    "hf15": -63.2,
+    "cover": false,
+    "taille": 6854262,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Mis anhelos",
+  "garder": "Celia Cruz - Mis anhelos.m4a",
+  "supprimer": [
+   "Celia Cruz - Mis anhelos.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Mis anhelos.m4a": {
+    "codec": "aac",
+    "bitrate": 268702,
+    "duree": 148.25941,
+    "hf17": -62.0,
+    "hf15": -55.4,
+    "cover": true,
+    "taille": 4979713,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Mis anhelos.mp3": {
+    "codec": "mp3",
+    "bitrate": 320160,
+    "duree": 148.189751,
+    "hf17": -61.9,
+    "hf15": -55.4,
+    "cover": false,
+    "taille": 5930560,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Oyeme Aggayu",
+  "garder": "Celia Cruz - Oyeme Aggayu.m4a",
+  "supprimer": [
+   "Celia Cruz - Oyeme Aggayu.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Oyeme Aggayu.m4a": {
+    "codec": "aac",
+    "bitrate": 262181,
+    "duree": 167.392653,
+    "hf17": -64.2,
+    "hf15": -58.1,
+    "cover": true,
+    "taille": 5485902,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Oyeme Aggayu.mp3": {
+    "codec": "mp3",
+    "bitrate": 320169,
+    "duree": 167.322993,
+    "hf17": -64.2,
+    "hf15": -58.0,
+    "cover": false,
+    "taille": 6696467,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Pregones de San Cristobal",
+  "garder": "Celia Cruz - Pregones de San Cristobal.m4a",
+  "supprimer": [
+   "Celia Cruz - Pregones de San Cristobal.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Pregones de San Cristobal.m4a": {
+    "codec": "aac",
+    "bitrate": 259501,
+    "duree": 142.175782,
+    "hf17": -60.5,
+    "hf15": -54.3,
+    "cover": true,
+    "taille": 4611852,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Pregones de San Cristobal.mp3": {
+    "codec": "mp3",
+    "bitrate": 320163,
+    "duree": 142.106122,
+    "hf17": -60.4,
+    "hf15": -54.2,
+    "cover": false,
+    "taille": 5687144,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Quizas, quizas, quizas",
+  "garder": "Celia Cruz - Quizas, quizas, quizas.m4a",
+  "supprimer": [
+   "Celia Cruz - Quizas, quizas, quizas.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Quizas, quizas, quizas.m4a": {
+    "codec": "aac",
+    "bitrate": 260544,
+    "duree": 149.048889,
+    "hf17": -65.2,
+    "hf15": -58.7,
+    "cover": true,
+    "taille": 4854234,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Quizas, quizas, quizas.mp3": {
+    "codec": "mp3",
+    "bitrate": 320203,
+    "duree": 148.979229,
+    "hf17": -65.2,
+    "hf15": -58.6,
+    "cover": false,
+    "taille": 5962961,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Resurge el Omelenko",
+  "garder": "Celia Cruz - Resurge el Omelenko.m4a",
+  "supprimer": [
+   "Celia Cruz - Resurge el Omelenko.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Resurge el Omelenko.m4a": {
+    "codec": "aac",
+    "bitrate": 261858,
+    "duree": 166.278095,
+    "hf17": -62.2,
+    "hf15": -55.7,
+    "cover": true,
+    "taille": 5442676,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Resurge el Omelenko.mp3": {
+    "codec": "mp3",
+    "bitrate": 320154,
+    "duree": 166.208435,
+    "hf17": -62.1,
+    "hf15": -55.7,
+    "cover": false,
+    "taille": 6651548,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Retozon",
+  "garder": "Celia Cruz - Retozon.m4a",
+  "supprimer": [
+   "Celia Cruz - Retozon.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Retozon.m4a": {
+    "codec": "aac",
+    "bitrate": 260284,
+    "duree": 172.593923,
+    "hf17": -64.1,
+    "hf15": -57.5,
+    "cover": true,
+    "taille": 5615436,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Retozon.mp3": {
+    "codec": "mp3",
+    "bitrate": 320160,
+    "duree": 172.524263,
+    "hf17": -64.1,
+    "hf15": -57.5,
+    "cover": false,
+    "taille": 6904434,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Sabroso Guaguanco",
+  "garder": "Celia Cruz - Sabroso Guaguanco.m4a",
+  "supprimer": [
+   "Celia Cruz - Sabroso Guaguanco.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Sabroso Guaguanco.m4a": {
+    "codec": "aac",
+    "bitrate": 266695,
+    "duree": 154.993197,
+    "hf17": -68.6,
+    "hf15": -61.9,
+    "cover": true,
+    "taille": 5167004,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Sabroso Guaguanco.mp3": {
+    "codec": "mp3",
+    "bitrate": 320165,
+    "duree": 154.923537,
+    "hf17": -68.6,
+    "hf15": -61.9,
+    "cover": false,
+    "taille": 6200145,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Sueños de luna",
+  "garder": "Celia Cruz - Sueños de luna.m4a",
+  "supprimer": [
+   "Celia Cruz - Sueños de luna.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Sueños de luna.m4a": {
+    "codec": "aac",
+    "bitrate": 262702,
+    "duree": 166.649615,
+    "hf17": -66.0,
+    "hf15": -59.5,
+    "cover": true,
+    "taille": 5472404,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Sueños de luna.mp3": {
+    "codec": "mp3",
+    "bitrate": 320143,
+    "duree": 166.579955,
+    "hf17": -66.0,
+    "hf15": -59.5,
+    "cover": false,
+    "taille": 6666188,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Taina",
+  "garder": "Celia Cruz - Taina.m4a",
+  "supprimer": [
+   "Celia Cruz - Taina.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Taina.m4a": {
+    "codec": "aac",
+    "bitrate": 264795,
+    "duree": 147.423492,
+    "hf17": -61.4,
+    "hf15": -55.1,
+    "cover": true,
+    "taille": 4879629,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Taina.mp3": {
+    "codec": "mp3",
+    "bitrate": 320160,
+    "duree": 147.353832,
+    "hf17": -61.4,
+    "hf15": -55.1,
+    "cover": false,
+    "taille": 5897115,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Celia Cruz",
+  "titre": "Y mi negro esta cansao",
+  "garder": "Celia Cruz - Y mi negro esta cansao.m4a",
+  "supprimer": [
+   "Celia Cruz - Y mi negro esta cansao.mp3"
+  ],
+  "fichiers": {
+   "Celia Cruz - Y mi negro esta cansao.m4a": {
+    "codec": "aac",
+    "bitrate": 260492,
+    "duree": 156.572154,
+    "hf17": -58.5,
+    "hf15": -52.4,
+    "cover": true,
+    "taille": 5098237,
+    "score": 6.5,
+    "reference_catalogue": true
+   },
+   "Celia Cruz - Y mi negro esta cansao.mp3": {
+    "codec": "mp3",
+    "bitrate": 320193,
+    "duree": 156.502494,
+    "hf17": -58.4,
+    "hf15": -52.4,
+    "cover": false,
+    "taille": 6263890,
+    "score": 5.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Cher",
+  "titre": "Love and understanding",
+  "garder": "Cher - Love and understanding.m4a",
+  "supprimer": [
+   "Cher - Love and understanding.mp3"
+  ],
+  "fichiers": {
+   "Cher - Love and understanding.m4a": {
+    "codec": "aac",
+    "bitrate": 264385,
+    "duree": 282.470748,
+    "hf17": -45.5,
+    "hf15": -39.9,
+    "cover": false,
+    "taille": 9335132,
+    "score": 9.83,
+    "reference_catalogue": true
+   },
+   "Cher - Love and understanding.mp3": {
+    "codec": "mp3",
+    "bitrate": 320091,
+    "duree": 282.401088,
+    "hf17": -45.4,
+    "hf15": -39.8,
+    "cover": false,
+    "taille": 11299274,
+    "score": 9.87,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Chuck Berry",
+  "titre": "Johnny B. Goode",
+  "garder": "Chuck Berry - Johnny B. Goode.m4a",
+  "supprimer": [
+   "Chuck Berry - Johnny B. Goode.mp3"
+  ],
+  "fichiers": {
+   "Chuck Berry - Johnny B. Goode.m4a": {
+    "codec": "aac",
+    "bitrate": 272870,
+    "duree": 158.151111,
+    "hf17": -58.8,
+    "hf15": -53.2,
+    "cover": false,
+    "taille": 5394347,
+    "score": 5.4,
+    "reference_catalogue": true
+   },
+   "Chuck Berry - Johnny B. Goode.mp3": {
+    "codec": "mp3",
+    "bitrate": 320161,
+    "duree": 158.081451,
+    "hf17": -58.8,
+    "hf15": -53.1,
+    "cover": false,
+    "taille": 6326443,
+    "score": 5.4,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Clicky clacky",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Clicky clacky.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Clicky clacky.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Clicky clacky.m4a": {
+    "codec": "aac",
+    "bitrate": 260236,
+    "duree": 250.380771,
+    "hf17": -66.2,
+    "hf15": -60.4,
+    "cover": true,
+    "taille": 8144775,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Clicky clacky.mp3": {
+    "codec": "mp3",
+    "bitrate": 320118,
+    "duree": 250.311111,
+    "hf17": -66.1,
+    "hf15": -60.3,
+    "cover": false,
+    "taille": 10016149,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Goshakabuchi",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Goshakabuchi.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Goshakabuchi.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Goshakabuchi.m4a": {
+    "codec": "aac",
+    "bitrate": 262950,
+    "duree": 655.42966,
+    "hf17": -66.4,
+    "hf15": -60.8,
+    "cover": true,
+    "taille": 21543211,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Goshakabuchi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320035,
+    "duree": 655.36,
+    "hf17": -66.3,
+    "hf15": -60.6,
+    "cover": false,
+    "taille": 26217291,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Hey Da Ba Doom",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Hey Da Ba Doom.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Hey Da Ba Doom.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Hey Da Ba Doom.m4a": {
+    "codec": "aac",
+    "bitrate": 262498,
+    "duree": 433.679093,
+    "hf17": -62.1,
+    "hf15": -56.5,
+    "cover": true,
+    "taille": 14230001,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Hey Da Ba Doom.mp3": {
+    "codec": "mp3",
+    "bitrate": 320070,
+    "duree": 433.609433,
+    "hf17": -61.9,
+    "hf15": -56.3,
+    "cover": false,
+    "taille": 17348202,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Inner organs",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Inner organs.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Inner organs.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Inner organs.m4a": {
+    "codec": "aac",
+    "bitrate": 263433,
+    "duree": 557.99873,
+    "hf17": -59.5,
+    "hf15": -53.8,
+    "cover": true,
+    "taille": 18374464,
+    "score": 6.17,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Inner organs.mp3": {
+    "codec": "mp3",
+    "bitrate": 320053,
+    "duree": 557.92907,
+    "hf17": -59.4,
+    "hf15": -53.8,
+    "cover": false,
+    "taille": 22320866,
+    "score": 5.2,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Lullaby",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Lullaby.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Lullaby.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Lullaby.m4a": {
+    "codec": "aac",
+    "bitrate": 258947,
+    "duree": 214.111202,
+    "hf17": -79.5,
+    "hf15": -74.1,
+    "cover": true,
+    "taille": 6930457,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Lullaby.mp3": {
+    "codec": "mp3",
+    "bitrate": 320116,
+    "duree": 214.041542,
+    "hf17": -79.5,
+    "hf15": -74.1,
+    "cover": false,
+    "taille": 8564783,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Travel by night",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Travel by night.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Travel by night.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Travel by night.m4a": {
+    "codec": "aac",
+    "bitrate": 256279,
+    "duree": 355.242086,
+    "hf17": -67.6,
+    "hf15": -61.8,
+    "cover": true,
+    "taille": 11380164,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Travel by night.mp3": {
+    "codec": "mp3",
+    "bitrate": 320078,
+    "duree": 355.172426,
+    "hf17": -67.5,
+    "hf15": -61.6,
+    "cover": false,
+    "taille": 14210374,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Collin Walcott Don Cherry Nana Vasconcelos",
+  "titre": "Trayra boia",
+  "garder": "Collin Walcott Don Cherry Nana Vasconcelos - Trayra boia.m4a",
+  "supprimer": [
+   "Collin Walcott Don Cherry Nana Vasconcelos - Trayra boia.mp3"
+  ],
+  "fichiers": {
+   "Collin Walcott Don Cherry Nana Vasconcelos - Trayra boia.m4a": {
+    "codec": "aac",
+    "bitrate": 262465,
+    "duree": 319.436916,
+    "hf17": -76.9,
+    "hf15": -70.8,
+    "cover": true,
+    "taille": 10480162,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Collin Walcott Don Cherry Nana Vasconcelos - Trayra boia.mp3": {
+    "codec": "mp3",
+    "bitrate": 320078,
+    "duree": 319.367256,
+    "hf17": -76.7,
+    "hf15": -70.7,
+    "cover": false,
+    "taille": 12777837,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Cunnie Williams",
+  "titre": "Saturday",
+  "garder": "Cunnie Williams - Saturday.m4a",
+  "supprimer": [
+   "Cunnie Williams - Saturday.mp3"
+  ],
+  "fichiers": {
+   "Cunnie Williams - Saturday.m4a": {
+    "codec": "aac",
+    "bitrate": 261335,
+    "duree": 208.074014,
+    "hf17": -47.2,
+    "hf15": -41.9,
+    "cover": false,
+    "taille": 6797145,
+    "score": 9.27,
+    "reference_catalogue": true
+   },
+   "Cunnie Williams - Saturday.mp3": {
+    "codec": "mp3",
+    "bitrate": 320102,
+    "duree": 211.069388,
+    "hf17": -56.5,
+    "hf15": -51.2,
+    "cover": false,
+    "taille": 8445470,
+    "score": 6.17,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Don't worry",
+  "garder": "Curtis Mayfield - Don't worry.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Don't worry.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Don't worry.m4a": {
+    "codec": "aac",
+    "bitrate": 260767,
+    "duree": 426.898866,
+    "hf17": -57.8,
+    "hf15": -51.7,
+    "cover": true,
+    "taille": 13915177,
+    "score": 6.73,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Don't worry.mp3": {
+    "codec": "mp3",
+    "bitrate": 320063,
+    "duree": 426.829206,
+    "hf17": -57.7,
+    "hf15": -51.6,
+    "cover": false,
+    "taille": 17076554,
+    "score": 5.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Eddie you should know better",
+  "garder": "Curtis Mayfield - Eddie you should know better.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Eddie you should know better.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Eddie you should know better.m4a": {
+    "codec": "aac",
+    "bitrate": 260870,
+    "duree": 138.08907,
+    "hf17": -50.8,
+    "hf15": -45.3,
+    "cover": true,
+    "taille": 4502916,
+    "score": 9.07,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Eddie you should know better.mp3": {
+    "codec": "mp3",
+    "bitrate": 320197,
+    "duree": 138.01941,
+    "hf17": -50.7,
+    "hf15": -45.2,
+    "cover": false,
+    "taille": 5524177,
+    "score": 8.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Freddies's dead",
+  "garder": "Curtis Mayfield - Freddies's dead.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Freddies's dead.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Freddies's dead.m4a": {
+    "codec": "aac",
+    "bitrate": 261593,
+    "duree": 326.495782,
+    "hf17": -52.4,
+    "hf15": -46.7,
+    "cover": true,
+    "taille": 10676139,
+    "score": 8.53,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Freddies's dead.mp3": {
+    "codec": "mp3",
+    "bitrate": 320071,
+    "duree": 326.426122,
+    "hf17": -52.2,
+    "hf15": -46.5,
+    "cover": false,
+    "taille": 13059968,
+    "score": 7.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Get down",
+  "garder": "Curtis Mayfield - Get down.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Get down.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Get down.m4a": {
+    "codec": "aac",
+    "bitrate": 262455,
+    "duree": 340.845714,
+    "hf17": -56.4,
+    "hf15": -50.2,
+    "cover": true,
+    "taille": 11182096,
+    "score": 7.2,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Get down.mp3": {
+    "codec": "mp3",
+    "bitrate": 320084,
+    "duree": 340.776054,
+    "hf17": -56.3,
+    "hf15": -50.0,
+    "cover": false,
+    "taille": 13634654,
+    "score": 6.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Give it up",
+  "garder": "Curtis Mayfield - Give it up.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Give it up.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Give it up.m4a": {
+    "codec": "aac",
+    "bitrate": 261051,
+    "duree": 221.820227,
+    "hf17": -62.8,
+    "hf15": -56.3,
+    "cover": true,
+    "taille": 7238301,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Give it up.mp3": {
+    "codec": "mp3",
+    "bitrate": 320109,
+    "duree": 221.750567,
+    "hf17": -62.7,
+    "hf15": -56.2,
+    "cover": false,
+    "taille": 8873056,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Give me your love",
+  "garder": "Curtis Mayfield - Give me your love.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Give me your love.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Give me your love.m4a": {
+    "codec": "aac",
+    "bitrate": 261809,
+    "duree": 257.021678,
+    "hf17": -52.3,
+    "hf15": -46.5,
+    "cover": true,
+    "taille": 8411329,
+    "score": 8.57,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Give me your love.mp3": {
+    "codec": "mp3",
+    "bitrate": 320109,
+    "duree": 256.952018,
+    "hf17": -52.1,
+    "hf15": -46.4,
+    "cover": false,
+    "taille": 10281587,
+    "score": 7.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Little child runnin'wild",
+  "garder": "Curtis Mayfield - Little child runnin'wild.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Little child runnin'wild.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Little child runnin'wild.m4a": {
+    "codec": "aac",
+    "bitrate": 260981,
+    "duree": 323.755828,
+    "hf17": -58.5,
+    "hf15": -52.7,
+    "cover": true,
+    "taille": 10561773,
+    "score": 6.5,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Little child runnin'wild.mp3": {
+    "codec": "mp3",
+    "bitrate": 320095,
+    "duree": 323.686168,
+    "hf17": -58.4,
+    "hf15": -52.5,
+    "cover": false,
+    "taille": 12951307,
+    "score": 5.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Move on up",
+  "garder": "Curtis Mayfield - Move on up.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Move on up.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Move on up.m4a": {
+    "codec": "aac",
+    "bitrate": 264083,
+    "duree": 528.695147,
+    "hf17": -61.5,
+    "hf15": -55.1,
+    "cover": true,
+    "taille": 17452468,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Move on up.mp3": {
+    "codec": "mp3",
+    "bitrate": 320052,
+    "duree": 528.625488,
+    "hf17": -61.4,
+    "hf15": -55.0,
+    "cover": false,
+    "taille": 21148516,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "No thing on me",
+  "garder": "Curtis Mayfield - No thing on me.m4a",
+  "supprimer": [
+   "Curtis Mayfield - No thing on me.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - No thing on me.m4a": {
+    "codec": "aac",
+    "bitrate": 260667,
+    "duree": 294.312925,
+    "hf17": -54.2,
+    "hf15": -48.4,
+    "cover": true,
+    "taille": 9589727,
+    "score": 7.93,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - No thing on me.mp3": {
+    "codec": "mp3",
+    "bitrate": 320079,
+    "duree": 294.243265,
+    "hf17": -54.0,
+    "hf15": -48.2,
+    "cover": false,
+    "taille": 11772653,
+    "score": 7.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "People get ready",
+  "garder": "Curtis Mayfield - People get ready.m4a",
+  "supprimer": [
+   "Curtis Mayfield - People get ready.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - People get ready.m4a": {
+    "codec": "aac",
+    "bitrate": 260802,
+    "duree": 236.588118,
+    "hf17": -64.9,
+    "hf15": -58.8,
+    "cover": true,
+    "taille": 7712853,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - People get ready.mp3": {
+    "codec": "mp3",
+    "bitrate": 320126,
+    "duree": 236.518458,
+    "hf17": -64.8,
+    "hf15": -58.6,
+    "cover": false,
+    "taille": 9464478,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Pusherman",
+  "garder": "Curtis Mayfield - Pusherman.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Pusherman.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Pusherman.m4a": {
+    "codec": "aac",
+    "bitrate": 261276,
+    "duree": 303.043628,
+    "hf17": -59.4,
+    "hf15": -53.5,
+    "cover": true,
+    "taille": 9897272,
+    "score": 6.2,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Pusherman.mp3": {
+    "codec": "mp3",
+    "bitrate": 320098,
+    "duree": 302.973968,
+    "hf17": -59.3,
+    "hf15": -53.4,
+    "cover": false,
+    "taille": 12122688,
+    "score": 5.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Right on for the darkness",
+  "garder": "Curtis Mayfield - Right on for the darkness.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Right on for the darkness.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Right on for the darkness.m4a": {
+    "codec": "aac",
+    "bitrate": 263259,
+    "duree": 449.886621,
+    "hf17": -52.3,
+    "hf15": -46.4,
+    "cover": true,
+    "taille": 14804626,
+    "score": 8.57,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Right on for the darkness.mp3": {
+    "codec": "mp3",
+    "bitrate": 320060,
+    "duree": 449.816961,
+    "hf17": -52.2,
+    "hf15": -46.3,
+    "cover": false,
+    "taille": 17996078,
+    "score": 7.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "Superfly",
+  "garder": "Curtis Mayfield - Superfly.m4a",
+  "supprimer": [
+   "Curtis Mayfield - Superfly.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - Superfly.m4a": {
+    "codec": "aac",
+    "bitrate": 261581,
+    "duree": 234.405442,
+    "hf17": -46.2,
+    "hf15": -40.9,
+    "cover": true,
+    "taille": 7664522,
+    "score": 10.6,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - Superfly.mp3": {
+    "codec": "mp3",
+    "bitrate": 320111,
+    "duree": 234.335782,
+    "hf17": -46.0,
+    "hf15": -40.7,
+    "cover": false,
+    "taille": 9376697,
+    "score": 9.67,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Curtis Mayfield",
+  "titre": "You're so good to me",
+  "garder": "Curtis Mayfield - You're so good to me.m4a",
+  "supprimer": [
+   "Curtis Mayfield - You're so good to me.mp3"
+  ],
+  "fichiers": {
+   "Curtis Mayfield - You're so good to me.m4a": {
+    "codec": "aac",
+    "bitrate": 263429,
+    "duree": 414.96381,
+    "hf17": -61.5,
+    "hf15": -55.6,
+    "cover": true,
+    "taille": 13664230,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Curtis Mayfield - You're so good to me.mp3": {
+    "codec": "mp3",
+    "bitrate": 320063,
+    "duree": 414.89415,
+    "hf17": -61.4,
+    "hf15": -55.4,
+    "cover": false,
+    "taille": 16599039,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Big up",
+  "garder": "Diam's - Big up.m4a",
+  "supprimer": [
+   "Diam's - Big up.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Big up.m4a": {
+    "codec": "aac",
+    "bitrate": 263843,
+    "duree": 332.67229,
+    "hf17": -44.6,
+    "hf15": -38.8,
+    "cover": false,
+    "taille": 10971671,
+    "score": 10.13,
+    "reference_catalogue": true
+   },
+   "Diam's - Big up.mp3": {
+    "codec": "mp3",
+    "bitrate": 320082,
+    "duree": 332.60263,
+    "hf17": -44.5,
+    "hf15": -38.7,
+    "cover": false,
+    "taille": 13307536,
+    "score": 10.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Car tu portes mon nom",
+  "garder": "Diam's - Car tu portes mon nom.m4a",
+  "supprimer": [
+   "Diam's - Car tu portes mon nom.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Car tu portes mon nom.m4a": {
+    "codec": "aac",
+    "bitrate": 264761,
+    "duree": 340.659955,
+    "hf17": -49.2,
+    "hf15": -43.6,
+    "cover": false,
+    "taille": 11274213,
+    "score": 8.6,
+    "reference_catalogue": true
+   },
+   "Diam's - Car tu portes mon nom.mp3": {
+    "codec": "mp3",
+    "bitrate": 320086,
+    "duree": 340.590295,
+    "hf17": -49.1,
+    "hf15": -43.5,
+    "cover": false,
+    "taille": 13627278,
+    "score": 8.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Cause à effet",
+  "garder": "Diam's - Cause à effet.m4a",
+  "supprimer": [
+   "Diam's - Cause à effet.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Cause à effet.m4a": {
+    "codec": "aac",
+    "bitrate": 263065,
+    "duree": 319.808435,
+    "hf17": -43.7,
+    "hf15": -38.3,
+    "cover": false,
+    "taille": 10516317,
+    "score": 10.43,
+    "reference_catalogue": true
+   },
+   "Diam's - Cause à effet.mp3": {
+    "codec": "mp3",
+    "bitrate": 320071,
+    "duree": 319.738776,
+    "hf17": -43.5,
+    "hf15": -38.1,
+    "cover": false,
+    "taille": 12792426,
+    "score": 10.5,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Confession nocturne",
+  "garder": "Diam's - Confession nocturne.m4a",
+  "supprimer": [
+   "Diam's - Confession nocturne.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Confession nocturne.m4a": {
+    "codec": "aac",
+    "bitrate": 264254,
+    "duree": 360.211156,
+    "hf17": -45.3,
+    "hf15": -39.8,
+    "cover": false,
+    "taille": 11898446,
+    "score": 9.9,
+    "reference_catalogue": true
+   },
+   "Diam's - Confession nocturne.mp3": {
+    "codec": "mp3",
+    "bitrate": 320071,
+    "duree": 360.141497,
+    "hf17": -45.2,
+    "hf15": -39.7,
+    "cover": false,
+    "taille": 14408864,
+    "score": 9.93,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Dans ma bulle",
+  "garder": "Diam's - Dans ma bulle.m4a",
+  "supprimer": [
+   "Diam's - Dans ma bulle.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Dans ma bulle.m4a": {
+    "codec": "aac",
+    "bitrate": 255424,
+    "duree": 315.582404,
+    "hf17": -43.3,
+    "hf15": -37.7,
+    "cover": false,
+    "taille": 10075923,
+    "score": 10.57,
+    "reference_catalogue": true
+   },
+   "Diam's - Dans ma bulle.mp3": {
+    "codec": "mp3",
+    "bitrate": 320092,
+    "duree": 315.512744,
+    "hf17": -43.2,
+    "hf15": -37.6,
+    "cover": false,
+    "taille": 12624170,
+    "score": 10.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Feuille blanche",
+  "garder": "Diam's - Feuille blanche.m4a",
+  "supprimer": [
+   "Diam's - Feuille blanche.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Feuille blanche.m4a": {
+    "codec": "aac",
+    "bitrate": 263862,
+    "duree": 320.040635,
+    "hf17": -46.8,
+    "hf15": -41.2,
+    "cover": false,
+    "taille": 10555845,
+    "score": 9.4,
+    "reference_catalogue": true
+   },
+   "Diam's - Feuille blanche.mp3": {
+    "codec": "mp3",
+    "bitrate": 320074,
+    "duree": 319.970975,
+    "hf17": -46.7,
+    "hf15": -41.1,
+    "cover": false,
+    "taille": 12801804,
+    "score": 9.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Introduction",
+  "garder": "Diam's - Introduction.m4a",
+  "supprimer": [
+   "Diam's - Introduction.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Introduction.m4a": {
+    "codec": "aac",
+    "bitrate": 263226,
+    "duree": 71.215601,
+    "hf17": -59.2,
+    "hf15": -53.6,
+    "cover": false,
+    "taille": 2343232,
+    "score": 5.27,
+    "reference_catalogue": true
+   },
+   "Diam's - Introduction.mp3": {
+    "codec": "mp3",
+    "bitrate": 320373,
+    "duree": 71.145941,
+    "hf17": -59.1,
+    "hf15": -53.5,
+    "cover": false,
+    "taille": 2849157,
+    "score": 5.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Jeune demoiselle",
+  "garder": "Diam's - Jeune demoiselle.m4a",
+  "supprimer": [
+   "Diam's - Jeune demoiselle.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Jeune demoiselle.m4a": {
+    "codec": "aac",
+    "bitrate": 260180,
+    "duree": 282.052789,
+    "hf17": -45.5,
+    "hf15": -39.9,
+    "cover": false,
+    "taille": 9173071,
+    "score": 9.83,
+    "reference_catalogue": true
+   },
+   "Diam's - Jeune demoiselle.mp3": {
+    "codec": "mp3",
+    "bitrate": 320090,
+    "duree": 281.983129,
+    "hf17": -45.4,
+    "hf15": -39.8,
+    "cover": false,
+    "taille": 11282530,
+    "score": 9.87,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "La boulette",
+  "garder": "Diam's - La boulette.m4a",
+  "supprimer": [
+   "Diam's - La boulette.mp3"
+  ],
+  "fichiers": {
+   "Diam's - La boulette.m4a": {
+    "codec": "aac",
+    "bitrate": 262171,
+    "duree": 231.526168,
+    "hf17": -42.3,
+    "hf15": -36.8,
+    "cover": false,
+    "taille": 7587439,
+    "score": 10.9,
+    "reference_catalogue": true
+   },
+   "Diam's - La boulette.mp3": {
+    "codec": "mp3",
+    "bitrate": 320118,
+    "duree": 231.456508,
+    "hf17": -42.1,
+    "hf15": -36.7,
+    "cover": false,
+    "taille": 9261683,
+    "score": 10.97,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Ma France à moi",
+  "garder": "Diam's - Ma France à moi.m4a",
+  "supprimer": [
+   "Diam's - Ma France à moi.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Ma France à moi.m4a": {
+    "codec": "aac",
+    "bitrate": 259921,
+    "duree": 273.368526,
+    "hf17": -40.4,
+    "hf15": -35.5,
+    "cover": false,
+    "taille": 8881790,
+    "score": 11.53,
+    "reference_catalogue": true
+   },
+   "Diam's - Ma France à moi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320107,
+    "duree": 273.298866,
+    "hf17": -40.3,
+    "hf15": -35.4,
+    "cover": false,
+    "taille": 10935634,
+    "score": 11.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Marine",
+  "garder": "Diam's - Marine.m4a",
+  "supprimer": [
+   "Diam's - Marine.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Marine.m4a": {
+    "codec": "aac",
+    "bitrate": 264637,
+    "duree": 340.892154,
+    "hf17": -43.5,
+    "hf15": -38.3,
+    "cover": false,
+    "taille": 11276612,
+    "score": 10.5,
+    "reference_catalogue": true
+   },
+   "Diam's - Marine.mp3": {
+    "codec": "mp3",
+    "bitrate": 320088,
+    "duree": 340.822494,
+    "hf17": -43.4,
+    "hf15": -38.2,
+    "cover": false,
+    "taille": 13636668,
+    "score": 10.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Me revoilà",
+  "garder": "Diam's - Me revoilà.m4a",
+  "supprimer": [
+   "Diam's - Me revoilà.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Me revoilà.m4a": {
+    "codec": "aac",
+    "bitrate": 261730,
+    "duree": 286.418141,
+    "hf17": -44.1,
+    "hf15": -38.4,
+    "cover": false,
+    "taille": 9370563,
+    "score": 10.3,
+    "reference_catalogue": true
+   },
+   "Diam's - Me revoilà.mp3": {
+    "codec": "mp3",
+    "bitrate": 320086,
+    "duree": 286.348481,
+    "hf17": -43.9,
+    "hf15": -38.3,
+    "cover": false,
+    "taille": 11457041,
+    "score": 10.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Par amour",
+  "garder": "Diam's - Par amour.m4a",
+  "supprimer": [
+   "Diam's - Par amour.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Par amour.m4a": {
+    "codec": "aac",
+    "bitrate": 264047,
+    "duree": 403.400272,
+    "hf17": -53.4,
+    "hf15": -47.6,
+    "cover": false,
+    "taille": 13314584,
+    "score": 7.2,
+    "reference_catalogue": true
+   },
+   "Diam's - Par amour.mp3": {
+    "codec": "mp3",
+    "bitrate": 320056,
+    "duree": 403.330612,
+    "hf17": -53.3,
+    "hf15": -47.5,
+    "cover": false,
+    "taille": 16136068,
+    "score": 7.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "Petite banlieusarde",
+  "garder": "Diam's - Petite banlieusarde.m4a",
+  "supprimer": [
+   "Diam's - Petite banlieusarde.mp3"
+  ],
+  "fichiers": {
+   "Diam's - Petite banlieusarde.m4a": {
+    "codec": "aac",
+    "bitrate": 260663,
+    "duree": 413.152653,
+    "hf17": -44.1,
+    "hf15": -38.4,
+    "cover": false,
+    "taille": 13461705,
+    "score": 10.3,
+    "reference_catalogue": true
+   },
+   "Diam's - Petite banlieusarde.mp3": {
+    "codec": "mp3",
+    "bitrate": 320068,
+    "duree": 413.082993,
+    "hf17": -44.0,
+    "hf15": -38.3,
+    "cover": false,
+    "taille": 16526882,
+    "score": 10.33,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Diam's",
+  "titre": "T.S",
+  "garder": "Diam's - T.S.m4a",
+  "supprimer": [
+   "Diam's - T.S.mp3"
+  ],
+  "fichiers": {
+   "Diam's - T.S.m4a": {
+    "codec": "aac",
+    "bitrate": 264356,
+    "duree": 272.346848,
+    "hf17": -45.9,
+    "hf15": -40.2,
+    "cover": false,
+    "taille": 8999579,
+    "score": 9.7,
+    "reference_catalogue": true
+   },
+   "Diam's - T.S.mp3": {
+    "codec": "mp3",
+    "bitrate": 320111,
+    "duree": 272.277188,
+    "hf17": -45.8,
+    "hf15": -40.1,
+    "cover": false,
+    "taille": 10894866,
+    "score": 9.73,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Double Dee",
+  "titre": "Found love",
+  "garder": "Double Dee - Found love.m4a",
+  "supprimer": [
+   "Double Dee - Found love.mp3"
+  ],
+  "fichiers": {
+   "Double Dee - Found love.m4a": {
+    "codec": "aac",
+    "bitrate": 260921,
+    "duree": 177.795193,
+    "hf17": -43.1,
+    "hf15": -37.4,
+    "cover": false,
+    "taille": 5798820,
+    "score": 10.63,
+    "reference_catalogue": true
+   },
+   "Double Dee - Found love.mp3": {
+    "codec": "mp3",
+    "bitrate": 320119,
+    "duree": 180.558367,
+    "hf17": -50.7,
+    "hf15": -45.0,
+    "cover": false,
+    "taille": 7225036,
+    "score": 8.1,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Eddie Cochran",
+  "titre": "Cut accross shorty",
+  "garder": "Eddie Cochran - Cut accross shorty.m4a",
+  "supprimer": [
+   "Eddie Cochran - Cut accross shorty.mp3"
+  ],
+  "fichiers": {
+   "Eddie Cochran - Cut accross shorty.m4a": {
+    "codec": "aac",
+    "bitrate": 263979,
+    "duree": 114.265397,
+    "hf17": -60.5,
+    "hf15": -54.2,
+    "cover": false,
+    "taille": 3770459,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Eddie Cochran - Cut accross shorty.mp3": {
+    "codec": "mp3",
+    "bitrate": 320222,
+    "duree": 114.195737,
+    "hf17": -60.5,
+    "hf15": -54.1,
+    "cover": false,
+    "taille": 4571010,
+    "score": 5.0,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Eddie Cochran",
+  "titre": "Jeannie",
+  "garder": "Eddie Cochran - Jeannie.m4a",
+  "supprimer": [
+   "Eddie Cochran - Jeannie.mp3"
+  ],
+  "fichiers": {
+   "Eddie Cochran - Jeannie.m4a": {
+    "codec": "aac",
+    "bitrate": 277869,
+    "duree": 140.039546,
+    "hf17": -57.5,
+    "hf15": -51.3,
+    "cover": false,
+    "taille": 4864093,
+    "score": 5.83,
+    "reference_catalogue": true
+   },
+   "Eddie Cochran - Jeannie.mp3": {
+    "codec": "mp3",
+    "bitrate": 320201,
+    "duree": 139.969887,
+    "hf17": -57.4,
+    "hf15": -51.2,
+    "cover": false,
+    "taille": 5602325,
+    "score": 5.87,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Eddie Cochran",
+  "titre": "Something else",
+  "garder": "Eddie Cochran - Something else.m4a",
+  "supprimer": [
+   "Eddie Cochran - Something else.mp3"
+  ],
+  "fichiers": {
+   "Eddie Cochran - Something else.m4a": {
+    "codec": "aac",
+    "bitrate": 264559,
+    "duree": 126.200454,
+    "hf17": -52.9,
+    "hf15": -47.4,
+    "cover": false,
+    "taille": 4173446,
+    "score": 7.37,
+    "reference_catalogue": true
+   },
+   "Eddie Cochran - Something else.mp3": {
+    "codec": "mp3",
+    "bitrate": 320209,
+    "duree": 126.130794,
+    "hf17": -52.9,
+    "hf15": -47.3,
+    "cover": false,
+    "taille": 5048534,
+    "score": 7.37,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Eddie Cochran",
+  "titre": "Sweetie Pie",
+  "garder": "Eddie Cochran - Sweetie Pie.m4a",
+  "supprimer": [
+   "Eddie Cochran - Sweetie Pie.mp3"
+  ],
+  "fichiers": {
+   "Eddie Cochran - Sweetie Pie.m4a": {
+    "codec": "aac",
+    "bitrate": 259230,
+    "duree": 130.844444,
+    "hf17": -61.5,
+    "hf15": -55.9,
+    "cover": false,
+    "taille": 4239852,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Eddie Cochran - Sweetie Pie.mp3": {
+    "codec": "mp3",
+    "bitrate": 320216,
+    "duree": 130.774785,
+    "hf17": -61.4,
+    "hf15": -55.8,
+    "cover": false,
+    "taille": 5234524,
+    "score": 5.0,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Edith Piaf",
+  "titre": "Fais moi valser",
+  "garder": "Edith Piaf - Fais moi valser.m4a",
+  "supprimer": [
+   "Edith Piaf - Fais moi valser.mp3"
+  ],
+  "fichiers": {
+   "Edith Piaf - Fais moi valser.m4a": {
+    "codec": "aac",
+    "bitrate": 260961,
+    "duree": 204.498141,
+    "hf17": -81.9,
+    "hf15": -75.4,
+    "cover": true,
+    "taille": 6670760,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Edith Piaf - Fais moi valser.mp3": {
+    "codec": "mp3",
+    "bitrate": 320125,
+    "duree": 204.428481,
+    "hf17": -81.9,
+    "hf15": -75.4,
+    "cover": false,
+    "taille": 8180340,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Edith Piaf",
+  "titre": "L'accordéoniste",
+  "garder": "Edith Piaf - L'accordéoniste.m4a",
+  "supprimer": [
+   "Edith Piaf - L'accordéoniste.mp3"
+  ],
+  "fichiers": {
+   "Edith Piaf - L'accordéoniste.m4a": {
+    "codec": "aac",
+    "bitrate": 266767,
+    "duree": 195.303039,
+    "hf17": -68.2,
+    "hf15": -61.6,
+    "cover": true,
+    "taille": 6512560,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Edith Piaf - L'accordéoniste.mp3": {
+    "codec": "mp3",
+    "bitrate": 320132,
+    "duree": 195.233379,
+    "hf17": -68.2,
+    "hf15": -61.6,
+    "cover": false,
+    "taille": 7812568,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Edith Piaf",
+  "titre": "Mon légionnaire",
+  "garder": "Edith Piaf - Mon légionnaire.m4a",
+  "supprimer": [
+   "Edith Piaf - Mon légionnaire.mp3"
+  ],
+  "fichiers": {
+   "Edith Piaf - Mon légionnaire.m4a": {
+    "codec": "aac",
+    "bitrate": 261819,
+    "duree": 210.674649,
+    "hf17": -72.8,
+    "hf15": -66.2,
+    "cover": true,
+    "taille": 6894851,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Edith Piaf - Mon légionnaire.mp3": {
+    "codec": "mp3",
+    "bitrate": 320143,
+    "duree": 210.604989,
+    "hf17": -72.9,
+    "hf15": -66.2,
+    "cover": false,
+    "taille": 8427980,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Aidez moi",
+  "garder": "Elmer Food Beat - Aidez moi.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Aidez moi.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Aidez moi.m4a": {
+    "codec": "aac",
+    "bitrate": 262699,
+    "duree": 211.603447,
+    "hf17": -51.7,
+    "hf15": -46.1,
+    "cover": false,
+    "taille": 6948518,
+    "score": 7.77,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Aidez moi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320110,
+    "duree": 211.533787,
+    "hf17": -51.6,
+    "hf15": -45.9,
+    "cover": false,
+    "taille": 8464284,
+    "score": 7.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Cinéma",
+  "garder": "Elmer Food Beat - Cinéma.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Cinéma.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Cinéma.m4a": {
+    "codec": "aac",
+    "bitrate": 264121,
+    "duree": 197.067755,
+    "hf17": -52.8,
+    "hf15": -47.4,
+    "cover": false,
+    "taille": 6506222,
+    "score": 7.4,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Cinéma.mp3": {
+    "codec": "mp3",
+    "bitrate": 320138,
+    "duree": 196.998095,
+    "hf17": -52.7,
+    "hf15": -47.2,
+    "cover": false,
+    "taille": 7883336,
+    "score": 7.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Couroucoucou",
+  "garder": "Elmer Food Beat - Couroucoucou.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Couroucoucou.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Couroucoucou.m4a": {
+    "codec": "aac",
+    "bitrate": 265209,
+    "duree": 187.965533,
+    "hf17": -52.2,
+    "hf15": -46.8,
+    "cover": false,
+    "taille": 6231286,
+    "score": 7.6,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Couroucoucou.mp3": {
+    "codec": "mp3",
+    "bitrate": 320120,
+    "duree": 187.895873,
+    "hf17": -52.1,
+    "hf15": -46.6,
+    "cover": false,
+    "taille": 7518664,
+    "score": 7.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Daniéla",
+  "garder": "Elmer Food Beat - Daniéla.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Daniéla.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Daniéla.m4a": {
+    "codec": "aac",
+    "bitrate": 261441,
+    "duree": 150.813605,
+    "hf17": -51.9,
+    "hf15": -46.3,
+    "cover": false,
+    "taille": 4928611,
+    "score": 7.7,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Daniéla.mp3": {
+    "codec": "mp3",
+    "bitrate": 320162,
+    "duree": 150.743946,
+    "hf17": -51.8,
+    "hf15": -46.2,
+    "cover": false,
+    "taille": 6032824,
+    "score": 7.73,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Ex star d'aujourd'hui",
+  "garder": "Elmer Food Beat - Ex star d'aujourd'hui.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Ex star d'aujourd'hui.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Ex star d'aujourd'hui.m4a": {
+    "codec": "aac",
+    "bitrate": 263465,
+    "duree": 270.489252,
+    "hf17": -48.0,
+    "hf15": -42.8,
+    "cover": false,
+    "taille": 8908079,
+    "score": 9.0,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Ex star d'aujourd'hui.mp3": {
+    "codec": "mp3",
+    "bitrate": 320080,
+    "duree": 270.419592,
+    "hf17": -47.8,
+    "hf15": -42.6,
+    "cover": false,
+    "taille": 10819496,
+    "score": 9.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Hey docteur",
+  "garder": "Elmer Food Beat - Hey docteur.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Hey docteur.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Hey docteur.m4a": {
+    "codec": "aac",
+    "bitrate": 263560,
+    "duree": 222.749025,
+    "hf17": -47.1,
+    "hf15": -41.4,
+    "cover": false,
+    "taille": 7338472,
+    "score": 9.3,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Hey docteur.mp3": {
+    "codec": "mp3",
+    "bitrate": 320117,
+    "duree": 222.679365,
+    "hf17": -46.9,
+    "hf15": -41.3,
+    "cover": false,
+    "taille": 8910458,
+    "score": 9.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Je n'en peux plus",
+  "garder": "Elmer Food Beat - Je n'en peux plus.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Je n'en peux plus.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Je n'en peux plus.m4a": {
+    "codec": "aac",
+    "bitrate": 264084,
+    "duree": 223.584943,
+    "hf17": -50.6,
+    "hf15": -45.3,
+    "cover": false,
+    "taille": 7380654,
+    "score": 8.13,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Je n'en peux plus.mp3": {
+    "codec": "mp3",
+    "bitrate": 320118,
+    "duree": 223.515283,
+    "hf17": -50.4,
+    "hf15": -45.1,
+    "cover": false,
+    "taille": 8943927,
+    "score": 8.2,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Je vais encore dormir tout seul ce soir",
+  "garder": "Elmer Food Beat - Je vais encore dormir tout seul ce soir.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Je vais encore dormir tout seul ce soir.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Je vais encore dormir tout seul ce soir.m4a": {
+    "codec": "aac",
+    "bitrate": 263709,
+    "duree": 232.269206,
+    "hf17": -59.6,
+    "hf15": -53.6,
+    "cover": false,
+    "taille": 7656454,
+    "score": 5.13,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Je vais encore dormir tout seul ce soir.mp3": {
+    "codec": "mp3",
+    "bitrate": 320098,
+    "duree": 232.199546,
+    "hf17": -59.5,
+    "hf15": -53.4,
+    "cover": false,
+    "taille": 9290827,
+    "score": 5.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "L'infirmière",
+  "garder": "Elmer Food Beat - L'infirmière.m4a",
+  "supprimer": [
+   "Elmer Food Beat - L'infirmière.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - L'infirmière.m4a": {
+    "codec": "aac",
+    "bitrate": 263950,
+    "duree": 188.940771,
+    "hf17": -50.0,
+    "hf15": -44.6,
+    "cover": false,
+    "taille": 6233875,
+    "score": 8.33,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - L'infirmière.mp3": {
+    "codec": "mp3",
+    "bitrate": 320149,
+    "duree": 188.871111,
+    "hf17": -49.9,
+    "hf15": -44.5,
+    "cover": false,
+    "taille": 7558385,
+    "score": 8.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "La complainte du laboureur",
+  "garder": "Elmer Food Beat - La complainte du laboureur.m4a",
+  "supprimer": [
+   "Elmer Food Beat - La complainte du laboureur.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - La complainte du laboureur.m4a": {
+    "codec": "aac",
+    "bitrate": 264603,
+    "duree": 217.315556,
+    "hf17": -59.6,
+    "hf15": -53.6,
+    "cover": false,
+    "taille": 7187820,
+    "score": 5.13,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - La complainte du laboureur.mp3": {
+    "codec": "mp3",
+    "bitrate": 320121,
+    "duree": 217.245896,
+    "hf17": -59.5,
+    "hf15": -53.5,
+    "cover": false,
+    "taille": 8693131,
+    "score": 5.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "La goualante du pauvre Jean",
+  "garder": "Elmer Food Beat - La goualante du pauvre Jean.m4a",
+  "supprimer": [
+   "Elmer Food Beat - La goualante du pauvre Jean.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - La goualante du pauvre Jean.m4a": {
+    "codec": "aac",
+    "bitrate": 263782,
+    "duree": 160.380227,
+    "hf17": -52.8,
+    "hf15": -46.9,
+    "cover": false,
+    "taille": 5288185,
+    "score": 7.4,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - La goualante du pauvre Jean.mp3": {
+    "codec": "mp3",
+    "bitrate": 320141,
+    "duree": 160.310567,
+    "hf17": -52.7,
+    "hf15": -46.8,
+    "cover": false,
+    "taille": 6415257,
+    "score": 7.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Le plastique",
+  "garder": "Elmer Food Beat - Le plastique.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Le plastique.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Le plastique.m4a": {
+    "codec": "aac",
+    "bitrate": 264292,
+    "duree": 201.154467,
+    "hf17": -53.2,
+    "hf15": -47.6,
+    "cover": false,
+    "taille": 6645458,
+    "score": 7.27,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Le plastique.mp3": {
+    "codec": "mp3",
+    "bitrate": 320117,
+    "duree": 201.084807,
+    "hf17": -53.0,
+    "hf15": -47.4,
+    "cover": false,
+    "taille": 8046337,
+    "score": 7.33,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Les traversées sont solitaires",
+  "garder": "Elmer Food Beat - Les traversées sont solitaires.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Les traversées sont solitaires.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Les traversées sont solitaires.m4a": {
+    "codec": "aac",
+    "bitrate": 263744,
+    "duree": 224.792381,
+    "hf17": -51.2,
+    "hf15": -45.5,
+    "cover": false,
+    "taille": 7410964,
+    "score": 7.93,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Les traversées sont solitaires.mp3": {
+    "codec": "mp3",
+    "bitrate": 320111,
+    "duree": 224.722721,
+    "hf17": -51.0,
+    "hf15": -45.3,
+    "cover": false,
+    "taille": 8992039,
+    "score": 8.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Marie à la mer",
+  "garder": "Elmer Food Beat - Marie à la mer.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Marie à la mer.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Marie à la mer.m4a": {
+    "codec": "aac",
+    "bitrate": 263562,
+    "duree": 235.65932,
+    "hf17": -49.7,
+    "hf15": -44.0,
+    "cover": false,
+    "taille": 7763870,
+    "score": 8.43,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Marie à la mer.mp3": {
+    "codec": "mp3",
+    "bitrate": 320104,
+    "duree": 235.58966,
+    "hf17": -49.6,
+    "hf15": -43.9,
+    "cover": false,
+    "taille": 9426657,
+    "score": 8.47,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Méchant garçon",
+  "garder": "Elmer Food Beat - Méchant garçon.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Méchant garçon.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Méchant garçon.m4a": {
+    "codec": "aac",
+    "bitrate": 263830,
+    "duree": 188.011973,
+    "hf17": -55.4,
+    "hf15": -49.6,
+    "cover": false,
+    "taille": 6200400,
+    "score": 6.53,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Méchant garçon.mp3": {
+    "codec": "mp3",
+    "bitrate": 320130,
+    "duree": 187.942313,
+    "hf17": -55.3,
+    "hf15": -49.5,
+    "cover": false,
+    "taille": 7520763,
+    "score": 6.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Roméo sur Juliette",
+  "garder": "Elmer Food Beat - Roméo sur Juliette.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Roméo sur Juliette.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Roméo sur Juliette.m4a": {
+    "codec": "aac",
+    "bitrate": 260483,
+    "duree": 121.835102,
+    "hf17": -49.2,
+    "hf15": -44.0,
+    "cover": false,
+    "taille": 3967002,
+    "score": 8.6,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Roméo sur Juliette.mp3": {
+    "codec": "mp3",
+    "bitrate": 320225,
+    "duree": 121.765442,
+    "hf17": -49.0,
+    "hf15": -43.8,
+    "cover": false,
+    "taille": 4874054,
+    "score": 8.67,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Toutes essayées",
+  "garder": "Elmer Food Beat - Toutes essayées.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Toutes essayées.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Toutes essayées.m4a": {
+    "codec": "aac",
+    "bitrate": 264964,
+    "duree": 124.575057,
+    "hf17": -52.5,
+    "hf15": -47.1,
+    "cover": false,
+    "taille": 4125989,
+    "score": 7.5,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Toutes essayées.mp3": {
+    "codec": "mp3",
+    "bitrate": 320227,
+    "duree": 124.505397,
+    "hf17": -52.3,
+    "hf15": -46.9,
+    "cover": false,
+    "taille": 4983762,
+    "score": 7.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Elmer Food Beat",
+  "titre": "Une semaine de réflexion",
+  "garder": "Elmer Food Beat - Une semaine de réflexion.m4a",
+  "supprimer": [
+   "Elmer Food Beat - Une semaine de réflexion.mp3"
+  ],
+  "fichiers": {
+   "Elmer Food Beat - Une semaine de réflexion.m4a": {
+    "codec": "aac",
+    "bitrate": 262814,
+    "duree": 220.38059,
+    "hf17": -56.9,
+    "hf15": -50.8,
+    "cover": false,
+    "taille": 7239915,
+    "score": 6.03,
+    "reference_catalogue": true
+   },
+   "Elmer Food Beat - Une semaine de réflexion.mp3": {
+    "codec": "mp3",
+    "bitrate": 320108,
+    "duree": 220.31093,
+    "hf17": -56.8,
+    "hf15": -50.7,
+    "cover": false,
+    "taille": 8815412,
+    "score": 6.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Esquerita",
+  "titre": "Hole in my heart",
+  "garder": "Esquerita - Hole in my heart.m4a",
+  "supprimer": [
+   "Esquerita - Hole in my heart.mp3"
+  ],
+  "fichiers": {
+   "Esquerita - Hole in my heart.m4a": {
+    "codec": "aac",
+    "bitrate": 266027,
+    "duree": 111.850522,
+    "hf17": -55.2,
+    "hf15": -49.2,
+    "cover": false,
+    "taille": 3719415,
+    "score": 6.6,
+    "reference_catalogue": true
+   },
+   "Esquerita - Hole in my heart.mp3": {
+    "codec": "mp3",
+    "bitrate": 320261,
+    "duree": 111.780862,
+    "hf17": -55.1,
+    "hf15": -49.2,
+    "cover": false,
+    "taille": 4474885,
+    "score": 6.63,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "I could give you",
+  "garder": "Eurythmics - I could give you.m4a",
+  "supprimer": [
+   "Eurythmics - I could give you.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - I could give you.m4a": {
+    "codec": "aac",
+    "bitrate": 264382,
+    "duree": 231.247528,
+    "hf17": -56.7,
+    "hf15": -50.9,
+    "cover": false,
+    "taille": 7642239,
+    "score": 6.1,
+    "reference_catalogue": true
+   },
+   "Eurythmics - I could give you.mp3": {
+    "codec": "mp3",
+    "bitrate": 320108,
+    "duree": 231.177868,
+    "hf17": -56.6,
+    "hf15": -50.7,
+    "cover": false,
+    "taille": 9250240,
+    "score": 6.13,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "I've got an Angel",
+  "garder": "Eurythmics - I've got an Angel.m4a",
+  "supprimer": [
+   "Eurythmics - I've got an Angel.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - I've got an Angel.m4a": {
+    "codec": "aac",
+    "bitrate": 261445,
+    "duree": 164.792018,
+    "hf17": -54.1,
+    "hf15": -48.2,
+    "cover": false,
+    "taille": 5385509,
+    "score": 6.97,
+    "reference_catalogue": true
+   },
+   "Eurythmics - I've got an Angel.mp3": {
+    "codec": "mp3",
+    "bitrate": 320152,
+    "duree": 164.722358,
+    "hf17": -54.0,
+    "hf15": -48.1,
+    "cover": false,
+    "taille": 6592033,
+    "score": 7.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "Jennifer",
+  "garder": "Eurythmics - Jennifer.m4a",
+  "supprimer": [
+   "Eurythmics - Jennifer.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - Jennifer.m4a": {
+    "codec": "aac",
+    "bitrate": 263601,
+    "duree": 308.848617,
+    "hf17": -66.5,
+    "hf15": -60.3,
+    "cover": false,
+    "taille": 10176614,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Eurythmics - Jennifer.mp3": {
+    "codec": "mp3",
+    "bitrate": 320089,
+    "duree": 308.778957,
+    "hf17": -66.3,
+    "hf15": -60.2,
+    "cover": false,
+    "taille": 12354625,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "Love is a stranger",
+  "garder": "Eurythmics - Love is a stranger.m4a",
+  "supprimer": [
+   "Eurythmics - Love is a stranger.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - Love is a stranger.m4a": {
+    "codec": "aac",
+    "bitrate": 264598,
+    "duree": 224.420862,
+    "hf17": -58.3,
+    "hf15": -52.2,
+    "cover": false,
+    "taille": 7422686,
+    "score": 5.57,
+    "reference_catalogue": true
+   },
+   "Eurythmics - Love is a stranger.mp3": {
+    "codec": "mp3",
+    "bitrate": 320125,
+    "duree": 224.351202,
+    "hf17": -58.2,
+    "hf15": -52.1,
+    "cover": false,
+    "taille": 8977570,
+    "score": 5.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "Somebody told me",
+  "garder": "Eurythmics - Somebody told me.m4a",
+  "supprimer": [
+   "Eurythmics - Somebody told me.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - Somebody told me.m4a": {
+    "codec": "aac",
+    "bitrate": 263782,
+    "duree": 210.11737,
+    "hf17": -59.9,
+    "hf15": -54.3,
+    "cover": false,
+    "taille": 6928160,
+    "score": 5.03,
+    "reference_catalogue": true
+   },
+   "Eurythmics - Somebody told me.mp3": {
+    "codec": "mp3",
+    "bitrate": 320114,
+    "duree": 210.04771,
+    "hf17": -59.7,
+    "hf15": -54.1,
+    "cover": false,
+    "taille": 8404919,
+    "score": 5.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "Sweet dreams",
+  "garder": "Eurythmics - Sweet dreams.m4a",
+  "supprimer": [
+   "Eurythmics - Sweet dreams.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - Sweet dreams.m4a": {
+    "codec": "aac",
+    "bitrate": 264281,
+    "duree": 218.012154,
+    "hf17": -60.9,
+    "hf15": -54.7,
+    "cover": false,
+    "taille": 7202067,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Eurythmics - Sweet dreams.mp3": {
+    "codec": "mp3",
+    "bitrate": 320140,
+    "duree": 217.942494,
+    "hf17": -60.8,
+    "hf15": -54.6,
+    "cover": false,
+    "taille": 8721519,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "The walk",
+  "garder": "Eurythmics - The walk.m4a",
+  "supprimer": [
+   "Eurythmics - The walk.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - The walk.m4a": {
+    "codec": "aac",
+    "bitrate": 261858,
+    "duree": 283.910385,
+    "hf17": -59.2,
+    "hf15": -53.1,
+    "cover": false,
+    "taille": 9293053,
+    "score": 5.27,
+    "reference_catalogue": true
+   },
+   "Eurythmics - The walk.mp3": {
+    "codec": "mp3",
+    "bitrate": 320088,
+    "duree": 283.840726,
+    "hf17": -59.0,
+    "hf15": -52.9,
+    "cover": false,
+    "taille": 11356753,
+    "score": 5.33,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "This city never sleeps",
+  "garder": "Eurythmics - This city never sleeps.m4a",
+  "supprimer": [
+   "Eurythmics - This city never sleeps.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - This city never sleeps.m4a": {
+    "codec": "aac",
+    "bitrate": 262545,
+    "duree": 401.171156,
+    "hf17": -59.0,
+    "hf15": -53.1,
+    "cover": false,
+    "taille": 13165692,
+    "score": 5.33,
+    "reference_catalogue": true
+   },
+   "Eurythmics - This city never sleeps.mp3": {
+    "codec": "mp3",
+    "bitrate": 320064,
+    "duree": 401.101497,
+    "hf17": -58.9,
+    "hf15": -53.0,
+    "cover": false,
+    "taille": 16047310,
+    "score": 5.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "This is the house",
+  "garder": "Eurythmics - This is the house.m4a",
+  "supprimer": [
+   "Eurythmics - This is the house.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - This is the house.m4a": {
+    "codec": "aac",
+    "bitrate": 264061,
+    "duree": 301.046712,
+    "hf17": -55.4,
+    "hf15": -49.5,
+    "cover": false,
+    "taille": 9936842,
+    "score": 6.53,
+    "reference_catalogue": true
+   },
+   "Eurythmics - This is the house.mp3": {
+    "codec": "mp3",
+    "bitrate": 320083,
+    "duree": 300.977052,
+    "hf17": -55.2,
+    "hf15": -49.4,
+    "cover": false,
+    "taille": 12042210,
+    "score": 6.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Eurythmics",
+  "titre": "Wrap it up !",
+  "garder": "Eurythmics - Wrap it up !.m4a",
+  "supprimer": [
+   "Eurythmics - Wrap it up !.mp3"
+  ],
+  "fichiers": {
+   "Eurythmics - Wrap it up !.m4a": {
+    "codec": "aac",
+    "bitrate": 264772,
+    "duree": 214.482721,
+    "hf17": -55.0,
+    "hf15": -49.4,
+    "cover": false,
+    "taille": 7098635,
+    "score": 6.67,
+    "reference_catalogue": true
+   },
+   "Eurythmics - Wrap it up !.mp3": {
+    "codec": "mp3",
+    "bitrate": 320108,
+    "duree": 214.413061,
+    "hf17": -54.9,
+    "hf15": -49.3,
+    "cover": false,
+    "taille": 8579419,
+    "score": 6.7,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "A prayer from Fathers home",
+  "garder": "Feidman - A prayer from Fathers home.m4a",
+  "supprimer": [
+   "Feidman - A prayer from Fathers home.mp3"
+  ],
+  "fichiers": {
+   "Feidman - A prayer from Fathers home.m4a": {
+    "codec": "aac",
+    "bitrate": 260191,
+    "duree": 97.12907,
+    "hf17": -63.8,
+    "hf15": -57.8,
+    "cover": true,
+    "taille": 3159021,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - A prayer from Fathers home.mp3": {
+    "codec": "mp3",
+    "bitrate": 320266,
+    "duree": 97.05941,
+    "hf17": -63.8,
+    "hf15": -57.8,
+    "cover": false,
+    "taille": 3885608,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Bublitchki",
+  "garder": "Feidman - Bublitchki.m4a",
+  "supprimer": [
+   "Feidman - Bublitchki.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Bublitchki.m4a": {
+    "codec": "aac",
+    "bitrate": 260285,
+    "duree": 187.129615,
+    "hf17": -67.9,
+    "hf15": -61.8,
+    "cover": true,
+    "taille": 6088389,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Bublitchki.mp3": {
+    "codec": "mp3",
+    "bitrate": 320123,
+    "duree": 187.059955,
+    "hf17": -67.8,
+    "hf15": -61.8,
+    "cover": false,
+    "taille": 7485276,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "China blues",
+  "garder": "Feidman - China blues.m4a",
+  "supprimer": [
+   "Feidman - China blues.mp3"
+  ],
+  "fichiers": {
+   "Feidman - China blues.m4a": {
+    "codec": "aac",
+    "bitrate": 261998,
+    "duree": 249.126893,
+    "hf17": -90.3,
+    "hf15": -82.5,
+    "cover": true,
+    "taille": 8158858,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - China blues.mp3": {
+    "codec": "mp3",
+    "bitrate": 320115,
+    "duree": 249.057234,
+    "hf17": -90.3,
+    "hf15": -82.5,
+    "cover": false,
+    "taille": 9965871,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Dancing with the Rabbi",
+  "garder": "Feidman - Dancing with the Rabbi.m4a",
+  "supprimer": [
+   "Feidman - Dancing with the Rabbi.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Dancing with the Rabbi.m4a": {
+    "codec": "aac",
+    "bitrate": 260885,
+    "duree": 240.117551,
+    "hf17": -64.4,
+    "hf15": -58.6,
+    "cover": true,
+    "taille": 7830404,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Dancing with the Rabbi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320115,
+    "duree": 240.047891,
+    "hf17": -64.3,
+    "hf15": -58.4,
+    "cover": false,
+    "taille": 9605377,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Devekut",
+  "garder": "Feidman - Devekut.m4a",
+  "supprimer": [
+   "Feidman - Devekut.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Devekut.m4a": {
+    "codec": "aac",
+    "bitrate": 261758,
+    "duree": 261.06195,
+    "hf17": -66.7,
+    "hf15": -60.8,
+    "cover": true,
+    "taille": 8541903,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Devekut.mp3": {
+    "codec": "mp3",
+    "bitrate": 320113,
+    "duree": 260.99229,
+    "hf17": -66.6,
+    "hf15": -60.7,
+    "cover": false,
+    "taille": 10443379,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "El Choclo",
+  "garder": "Feidman - El Choclo.m4a",
+  "supprimer": [
+   "Feidman - El Choclo.mp3"
+  ],
+  "fichiers": {
+   "Feidman - El Choclo.m4a": {
+    "codec": "aac",
+    "bitrate": 260469,
+    "duree": 173.104762,
+    "hf17": -65.4,
+    "hf15": -59.5,
+    "cover": true,
+    "taille": 5636073,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - El Choclo.mp3": {
+    "codec": "mp3",
+    "bitrate": 320127,
+    "duree": 173.035102,
+    "hf17": -65.3,
+    "hf15": -59.4,
+    "cover": false,
+    "taille": 6924156,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Halaka",
+  "garder": "Feidman - Halaka.m4a",
+  "supprimer": [
+   "Feidman - Halaka.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Halaka.m4a": {
+    "codec": "aac",
+    "bitrate": 261365,
+    "duree": 317.114921,
+    "hf17": -64.2,
+    "hf15": -59.1,
+    "cover": true,
+    "taille": 10360363,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Halaka.mp3": {
+    "codec": "mp3",
+    "bitrate": 320072,
+    "duree": 317.045261,
+    "hf17": -64.0,
+    "hf15": -58.9,
+    "cover": false,
+    "taille": 12684675,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Happy nigun",
+  "garder": "Feidman - Happy nigun.m4a",
+  "supprimer": [
+   "Feidman - Happy nigun.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Happy nigun.m4a": {
+    "codec": "aac",
+    "bitrate": 258057,
+    "duree": 120.070385,
+    "hf17": -68.3,
+    "hf15": -62.3,
+    "cover": true,
+    "taille": 3873138,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Happy nigun.mp3": {
+    "codec": "mp3",
+    "bitrate": 320199,
+    "duree": 120.000726,
+    "hf17": -68.3,
+    "hf15": -62.2,
+    "cover": false,
+    "taille": 4803024,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Hopkele",
+  "garder": "Feidman - Hopkele.m4a",
+  "supprimer": [
+   "Feidman - Hopkele.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Hopkele.m4a": {
+    "codec": "aac",
+    "bitrate": 262504,
+    "duree": 250.148571,
+    "hf17": -62.0,
+    "hf15": -56.2,
+    "cover": true,
+    "taille": 8208130,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Hopkele.mp3": {
+    "codec": "mp3",
+    "bitrate": 320110,
+    "duree": 250.078912,
+    "hf17": -61.8,
+    "hf15": -56.1,
+    "cover": false,
+    "taille": 10006603,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Longing",
+  "garder": "Feidman - Longing.m4a",
+  "supprimer": [
+   "Feidman - Longing.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Longing.m4a": {
+    "codec": "aac",
+    "bitrate": 262503,
+    "duree": 219.126712,
+    "hf17": -65.4,
+    "hf15": -59.5,
+    "cover": true,
+    "taille": 7190195,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Longing.mp3": {
+    "codec": "mp3",
+    "bitrate": 320109,
+    "duree": 219.057052,
+    "hf17": -65.3,
+    "hf15": -59.5,
+    "cover": false,
+    "taille": 8765273,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Ora's Freilach",
+  "garder": "Feidman - Ora's Freilach.m4a",
+  "supprimer": [
+   "Feidman - Ora's Freilach.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Ora's Freilach.m4a": {
+    "codec": "aac",
+    "bitrate": 257192,
+    "duree": 119.884626,
+    "hf17": -65.2,
+    "hf15": -59.3,
+    "cover": true,
+    "taille": 3854182,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Ora's Freilach.mp3": {
+    "codec": "mp3",
+    "bitrate": 320207,
+    "duree": 119.814966,
+    "hf17": -65.0,
+    "hf15": -59.2,
+    "cover": false,
+    "taille": 4795703,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Rue du Bac",
+  "garder": "Feidman - Rue du Bac.m4a",
+  "supprimer": [
+   "Feidman - Rue du Bac.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Rue du Bac.m4a": {
+    "codec": "aac",
+    "bitrate": 261153,
+    "duree": 257.068118,
+    "hf17": -63.6,
+    "hf15": -58.4,
+    "cover": true,
+    "taille": 8391770,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Rue du Bac.mp3": {
+    "codec": "mp3",
+    "bitrate": 320110,
+    "duree": 256.998458,
+    "hf17": -63.4,
+    "hf15": -58.2,
+    "cover": false,
+    "taille": 10283504,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Shpiel Klezmer Shpiel",
+  "garder": "Feidman - Shpiel Klezmer Shpiel.m4a",
+  "supprimer": [
+   "Feidman - Shpiel Klezmer Shpiel.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Shpiel Klezmer Shpiel.m4a": {
+    "codec": "aac",
+    "bitrate": 259463,
+    "duree": 163.9561,
+    "hf17": -68.9,
+    "hf15": -63.0,
+    "cover": true,
+    "taille": 5317588,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Shpiel Klezmer Shpiel.mp3": {
+    "codec": "mp3",
+    "bitrate": 320146,
+    "duree": 163.88644,
+    "hf17": -68.8,
+    "hf15": -62.9,
+    "cover": false,
+    "taille": 6558462,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Varnishkes",
+  "garder": "Feidman - Varnishkes.m4a",
+  "supprimer": [
+   "Feidman - Varnishkes.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Varnishkes.m4a": {
+    "codec": "aac",
+    "bitrate": 261281,
+    "duree": 193.213243,
+    "hf17": -63.8,
+    "hf15": -57.7,
+    "cover": true,
+    "taille": 6310391,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Varnishkes.mp3": {
+    "codec": "mp3",
+    "bitrate": 320123,
+    "duree": 193.143583,
+    "hf17": -63.7,
+    "hf15": -57.6,
+    "cover": false,
+    "taille": 7728733,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Yankele",
+  "garder": "Feidman - Yankele.m4a",
+  "supprimer": [
+   "Feidman - Yankele.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Yankele.m4a": {
+    "codec": "aac",
+    "bitrate": 260457,
+    "duree": 226.139138,
+    "hf17": -60.4,
+    "hf15": -54.3,
+    "cover": true,
+    "taille": 7362467,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Yankele.mp3": {
+    "codec": "mp3",
+    "bitrate": 320126,
+    "duree": 226.069478,
+    "hf17": -60.3,
+    "hf15": -54.2,
+    "cover": false,
+    "taille": 9046357,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Feidman",
+  "titre": "Yidl Mint Fidl",
+  "garder": "Feidman - Yidl Mint Fidl.m4a",
+  "supprimer": [
+   "Feidman - Yidl Mint Fidl.mp3"
+  ],
+  "fichiers": {
+   "Feidman - Yidl Mint Fidl.m4a": {
+    "codec": "aac",
+    "bitrate": 259758,
+    "duree": 173.104762,
+    "hf17": -66.0,
+    "hf15": -60.0,
+    "cover": true,
+    "taille": 5620684,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Feidman - Yidl Mint Fidl.mp3": {
+    "codec": "mp3",
+    "bitrate": 320128,
+    "duree": 173.035102,
+    "hf17": -65.9,
+    "hf15": -59.9,
+    "cover": false,
+    "taille": 6924177,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Five Keys",
+  "titre": "She's the most",
+  "garder": "Five Keys - She's the most.m4a",
+  "supprimer": [
+   "Five Keys - She's the most.mp3"
+  ],
+  "fichiers": {
+   "Five Keys - She's the most.m4a": {
+    "codec": "aac",
+    "bitrate": 262368,
+    "duree": 129.776327,
+    "hf17": -52.9,
+    "hf15": -46.9,
+    "cover": false,
+    "taille": 4256149,
+    "score": 7.37,
+    "reference_catalogue": true
+   },
+   "Five Keys - She's the most.mp3": {
+    "codec": "mp3",
+    "bitrate": 320209,
+    "duree": 129.706667,
+    "hf17": -52.9,
+    "hf15": -46.8,
+    "cover": false,
+    "taille": 5191671,
+    "score": 7.37,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Gene Vincent",
+  "titre": "Dance to the Bop",
+  "garder": "Gene Vincent - Dance to the Bop.m4a",
+  "supprimer": [
+   "Gene Vincent - Dance to the Bop.mp3"
+  ],
+  "fichiers": {
+   "Gene Vincent - Dance to the Bop.m4a": {
+    "codec": "aac",
+    "bitrate": 261413,
+    "duree": 134.513197,
+    "hf17": -52.6,
+    "hf15": -46.7,
+    "cover": false,
+    "taille": 4395445,
+    "score": 7.47,
+    "reference_catalogue": true
+   },
+   "Gene Vincent - Dance to the Bop.mp3": {
+    "codec": "mp3",
+    "bitrate": 320182,
+    "duree": 134.443537,
+    "hf17": -52.4,
+    "hf15": -46.6,
+    "cover": false,
+    "taille": 5380812,
+    "score": 7.53,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Gene Vincent",
+  "titre": "Rockie road blues",
+  "garder": "Gene Vincent - Rockie road blues.m4a",
+  "supprimer": [
+   "Gene Vincent - Rockie road blues.mp3"
+  ],
+  "fichiers": {
+   "Gene Vincent - Rockie road blues.m4a": {
+    "codec": "aac",
+    "bitrate": 267412,
+    "duree": 129.451247,
+    "hf17": -56.7,
+    "hf15": -50.3,
+    "cover": false,
+    "taille": 4327113,
+    "score": 6.1,
+    "reference_catalogue": true
+   },
+   "Gene Vincent - Rockie road blues.mp3": {
+    "codec": "mp3",
+    "bitrate": 320175,
+    "duree": 129.381587,
+    "hf17": -56.6,
+    "hf15": -50.2,
+    "cover": false,
+    "taille": 5178105,
+    "score": 6.13,
+    "reference_catalogue": true
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Bertha",
+  "garder": "Grateful Dead - Bertha.m4a",
+  "supprimer": [
+   "Grateful Dead - Bertha.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Bertha.m4a": {
+    "codec": "aac",
+    "bitrate": 262186,
+    "duree": 342.378231,
+    "hf17": -59.9,
+    "hf15": -54.1,
+    "cover": true,
+    "taille": 11220874,
+    "score": 6.03,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Bertha.mp3": {
+    "codec": "mp3",
+    "bitrate": 320067,
+    "duree": 342.308571,
+    "hf17": -59.7,
+    "hf15": -53.9,
+    "cover": false,
+    "taille": 13695221,
+    "score": 5.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Big Railroad blues",
+  "garder": "Grateful Dead - Big Railroad blues.m4a",
+  "supprimer": [
+   "Grateful Dead - Big Railroad blues.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Big Railroad blues.m4a": {
+    "codec": "aac",
+    "bitrate": 260537,
+    "duree": 215.922358,
+    "hf17": -56.5,
+    "hf15": -51.2,
+    "cover": true,
+    "taille": 7031981,
+    "score": 7.17,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Big Railroad blues.mp3": {
+    "codec": "mp3",
+    "bitrate": 320141,
+    "duree": 215.852698,
+    "hf17": -56.4,
+    "hf15": -51.0,
+    "cover": false,
+    "taille": 8637924,
+    "score": 6.2,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Big boss man",
+  "garder": "Grateful Dead - Big boss man.m4a",
+  "supprimer": [
+   "Grateful Dead - Big boss man.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Big boss man.m4a": {
+    "codec": "aac",
+    "bitrate": 261640,
+    "duree": 314.003447,
+    "hf17": -66.2,
+    "hf15": -60.4,
+    "cover": true,
+    "taille": 10269508,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Big boss man.mp3": {
+    "codec": "mp3",
+    "bitrate": 320079,
+    "duree": 313.933787,
+    "hf17": -66.1,
+    "hf15": -60.3,
+    "cover": false,
+    "taille": 12560477,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Johny B. Good",
+  "garder": "Grateful Dead - Johny B. Good.m4a",
+  "supprimer": [
+   "Grateful Dead - Johny B. Good.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Johny B. Good.m4a": {
+    "codec": "aac",
+    "bitrate": 260934,
+    "duree": 224.049342,
+    "hf17": -59.1,
+    "hf15": -53.5,
+    "cover": true,
+    "taille": 7307784,
+    "score": 6.3,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Johny B. Good.mp3": {
+    "codec": "mp3",
+    "bitrate": 320132,
+    "duree": 223.979683,
+    "hf17": -58.9,
+    "hf15": -53.3,
+    "cover": false,
+    "taille": 8962893,
+    "score": 5.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Mama tried",
+  "garder": "Grateful Dead - Mama tried.m4a",
+  "supprimer": [
+   "Grateful Dead - Mama tried.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Mama tried.m4a": {
+    "codec": "aac",
+    "bitrate": 260622,
+    "duree": 164.00254,
+    "hf17": -61.5,
+    "hf15": -55.7,
+    "cover": true,
+    "taille": 5342854,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Mama tried.mp3": {
+    "codec": "mp3",
+    "bitrate": 320163,
+    "duree": 163.93288,
+    "hf17": -61.4,
+    "hf15": -55.6,
+    "cover": false,
+    "taille": 6560662,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Me & Boby McGee",
+  "garder": "Grateful Dead - Me & Boby McGee.m4a",
+  "supprimer": [
+   "Grateful Dead - Me & Boby McGee.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Me & Boby McGee.m4a": {
+    "codec": "aac",
+    "bitrate": 263680,
+    "duree": 341.542313,
+    "hf17": -66.3,
+    "hf15": -60.6,
+    "cover": true,
+    "taille": 11257241,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Me & Boby McGee.mp3": {
+    "codec": "mp3",
+    "bitrate": 320068,
+    "duree": 341.472653,
+    "hf17": -66.1,
+    "hf15": -60.4,
+    "cover": false,
+    "taille": 13661809,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Me & my uncle",
+  "garder": "Grateful Dead - Me & my uncle.m4a",
+  "supprimer": [
+   "Grateful Dead - Me & my uncle.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Me & my uncle.m4a": {
+    "codec": "aac",
+    "bitrate": 262528,
+    "duree": 184.48254,
+    "hf17": -60.6,
+    "hf15": -55.3,
+    "cover": true,
+    "taille": 6053989,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Me & my uncle.mp3": {
+    "codec": "mp3",
+    "bitrate": 320145,
+    "duree": 184.41288,
+    "hf17": -60.5,
+    "hf15": -55.1,
+    "cover": false,
+    "taille": 7379875,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Not fade away Goin' down the road feeling bad",
+  "garder": "Grateful Dead - Not fade away Goin' down the road feeling bad.m4a",
+  "supprimer": [
+   "Grateful Dead - Not fade away Goin' down the road feeling bad.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Not fade away Goin' down the road feeling bad.m4a": {
+    "codec": "aac",
+    "bitrate": 263620,
+    "duree": 552.193741,
+    "hf17": -67.4,
+    "hf15": -61.5,
+    "cover": true,
+    "taille": 18196199,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Not fade away Goin' down the road feeling bad.mp3": {
+    "codec": "mp3",
+    "bitrate": 320042,
+    "duree": 552.124082,
+    "hf17": -67.3,
+    "hf15": -61.4,
+    "cover": false,
+    "taille": 22087893,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Playing in the band",
+  "garder": "Grateful Dead - Playing in the band.m4a",
+  "supprimer": [
+   "Grateful Dead - Playing in the band.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Playing in the band.m4a": {
+    "codec": "aac",
+    "bitrate": 262471,
+    "duree": 280.102313,
+    "hf17": -59.6,
+    "hf15": -54.2,
+    "cover": true,
+    "taille": 9189874,
+    "score": 6.13,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Playing in the band.mp3": {
+    "codec": "mp3",
+    "bitrate": 320082,
+    "duree": 280.032653,
+    "hf17": -59.5,
+    "hf15": -54.0,
+    "cover": false,
+    "taille": 11204198,
+    "score": 5.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "The other one",
+  "garder": "Grateful Dead - The other one.m4a",
+  "supprimer": [
+   "Grateful Dead - The other one.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - The other one.m4a": {
+    "codec": "aac",
+    "bitrate": 269781,
+    "duree": 1085.045261,
+    "hf17": -77.5,
+    "hf15": -72.0,
+    "cover": true,
+    "taille": 36590688,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - The other one.mp3": {
+    "codec": "mp3",
+    "bitrate": 320027,
+    "duree": 1084.975601,
+    "hf17": -77.5,
+    "hf15": -71.9,
+    "cover": false,
+    "taille": 43402717,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Grateful Dead",
+  "titre": "Wharf rat",
+  "garder": "Grateful Dead - Wharf rat.m4a",
+  "supprimer": [
+   "Grateful Dead - Wharf rat.mp3"
+  ],
+  "fichiers": {
+   "Grateful Dead - Wharf rat.m4a": {
+    "codec": "aac",
+    "bitrate": 262602,
+    "duree": 510.583583,
+    "hf17": -64.7,
+    "hf15": -58.6,
+    "cover": true,
+    "taille": 16760092,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Grateful Dead - Wharf rat.mp3": {
+    "codec": "mp3",
+    "bitrate": 320059,
+    "duree": 510.513923,
+    "hf17": -64.6,
+    "hf15": -58.4,
+    "cover": false,
+    "taille": 20424378,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 1",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 1.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 1.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 1.m4a": {
+    "codec": "aac",
+    "bitrate": 259040,
+    "duree": 204.312381,
+    "hf17": -47.2,
+    "hf15": -41.9,
+    "cover": false,
+    "taille": 6615648,
+    "score": 9.27,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 1.mp3": {
+    "codec": "mp3",
+    "bitrate": 320124,
+    "duree": 204.242721,
+    "hf17": -47.1,
+    "hf15": -41.8,
+    "cover": false,
+    "taille": 8172898,
+    "score": 9.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 10",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 10.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 10.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 10.m4a": {
+    "codec": "aac",
+    "bitrate": 260029,
+    "duree": 203.755102,
+    "hf17": -43.4,
+    "hf15": -37.9,
+    "cover": false,
+    "taille": 6622787,
+    "score": 10.53,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 10.mp3": {
+    "codec": "mp3",
+    "bitrate": 320139,
+    "duree": 203.685442,
+    "hf17": -43.3,
+    "hf15": -37.8,
+    "cover": false,
+    "taille": 8150966,
+    "score": 10.57,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 11",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 11.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 11.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 11.m4a": {
+    "codec": "aac",
+    "bitrate": 260838,
+    "duree": 247.222857,
+    "hf17": -44.8,
+    "hf15": -39.3,
+    "cover": false,
+    "taille": 8060667,
+    "score": 10.07,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 11.mp3": {
+    "codec": "mp3",
+    "bitrate": 320114,
+    "duree": 247.153197,
+    "hf17": -44.7,
+    "hf15": -39.2,
+    "cover": false,
+    "taille": 9889677,
+    "score": 10.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 12",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 12.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 12.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 12.m4a": {
+    "codec": "aac",
+    "bitrate": 261178,
+    "duree": 239.885351,
+    "hf17": -47.2,
+    "hf15": -41.8,
+    "cover": false,
+    "taille": 7831602,
+    "score": 9.27,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 12.mp3": {
+    "codec": "mp3",
+    "bitrate": 320114,
+    "duree": 239.815692,
+    "hf17": -47.1,
+    "hf15": -41.7,
+    "cover": false,
+    "taille": 9596061,
+    "score": 9.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 13",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 13.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 13.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 13.m4a": {
+    "codec": "aac",
+    "bitrate": 261023,
+    "duree": 243.043265,
+    "hf17": -46.0,
+    "hf15": -40.7,
+    "cover": false,
+    "taille": 7930009,
+    "score": 9.67,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 13.mp3": {
+    "codec": "mp3",
+    "bitrate": 320116,
+    "duree": 242.973605,
+    "hf17": -45.9,
+    "hf15": -40.6,
+    "cover": false,
+    "taille": 9722493,
+    "score": 9.7,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 2",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 2.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 2.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 2.m4a": {
+    "codec": "aac",
+    "bitrate": 260582,
+    "duree": 206.634376,
+    "hf17": -45.7,
+    "hf15": -40.3,
+    "cover": false,
+    "taille": 6730665,
+    "score": 9.77,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 2.mp3": {
+    "codec": "mp3",
+    "bitrate": 320127,
+    "duree": 206.564717,
+    "hf17": -45.6,
+    "hf15": -40.2,
+    "cover": false,
+    "taille": 8265893,
+    "score": 9.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 3",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 3.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 3.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 3.m4a": {
+    "codec": "aac",
+    "bitrate": 262173,
+    "duree": 233.848163,
+    "hf17": -46.8,
+    "hf15": -41.3,
+    "cover": false,
+    "taille": 7663597,
+    "score": 9.4,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 3.mp3": {
+    "codec": "mp3",
+    "bitrate": 320120,
+    "duree": 233.778503,
+    "hf17": -46.7,
+    "hf15": -41.1,
+    "cover": false,
+    "taille": 9354676,
+    "score": 9.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 4",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 4.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 4.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 4.m4a": {
+    "codec": "aac",
+    "bitrate": 259988,
+    "duree": 224.745941,
+    "hf17": -49.8,
+    "hf15": -44.5,
+    "cover": false,
+    "taille": 7303919,
+    "score": 8.4,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 4.mp3": {
+    "codec": "mp3",
+    "bitrate": 320105,
+    "duree": 224.676281,
+    "hf17": -49.7,
+    "hf15": -44.4,
+    "cover": false,
+    "taille": 8990007,
+    "score": 8.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 5",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 5.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 5.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 5.m4a": {
+    "codec": "aac",
+    "bitrate": 261543,
+    "duree": 248.105215,
+    "hf17": -47.4,
+    "hf15": -41.9,
+    "cover": false,
+    "taille": 8111295,
+    "score": 9.2,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 5.mp3": {
+    "codec": "mp3",
+    "bitrate": 320121,
+    "duree": 248.035556,
+    "hf17": -47.3,
+    "hf15": -41.8,
+    "cover": false,
+    "taille": 9925191,
+    "score": 9.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 6",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 6.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 6.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 6.m4a": {
+    "codec": "aac",
+    "bitrate": 259988,
+    "duree": 200.690068,
+    "hf17": -46.4,
+    "hf15": -41.0,
+    "cover": false,
+    "taille": 6522132,
+    "score": 9.53,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 6.mp3": {
+    "codec": "mp3",
+    "bitrate": 320113,
+    "duree": 200.620408,
+    "hf17": -46.2,
+    "hf15": -40.8,
+    "cover": false,
+    "taille": 8027666,
+    "score": 9.6,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 7",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 7.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 7.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 7.m4a": {
+    "codec": "aac",
+    "bitrate": 259924,
+    "duree": 175.426757,
+    "hf17": -44.8,
+    "hf15": -39.3,
+    "cover": false,
+    "taille": 5699713,
+    "score": 10.07,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 7.mp3": {
+    "codec": "mp3",
+    "bitrate": 320135,
+    "duree": 175.357098,
+    "hf17": -44.7,
+    "hf15": -39.2,
+    "cover": false,
+    "taille": 7017249,
+    "score": 10.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 8",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 8.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 8.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 8.m4a": {
+    "codec": "aac",
+    "bitrate": 260756,
+    "duree": 217.965714,
+    "hf17": -44.9,
+    "hf15": -39.5,
+    "cover": false,
+    "taille": 7104501,
+    "score": 10.03,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 8.mp3": {
+    "codec": "mp3",
+    "bitrate": 320130,
+    "duree": 217.896054,
+    "hf17": -44.7,
+    "hf15": -39.4,
+    "cover": false,
+    "taille": 8719388,
+    "score": 10.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Hossam Ramzy",
+  "titre": "Hossam Ramzy Piste 9",
+  "garder": "Hossam Ramzy - Hossam Ramzy Piste 9.m4a",
+  "supprimer": [
+   "Hossam Ramzy - Hossam Ramzy Piste 9.mp3"
+  ],
+  "fichiers": {
+   "Hossam Ramzy - Hossam Ramzy Piste 9.m4a": {
+    "codec": "aac",
+    "bitrate": 259358,
+    "duree": 231.015329,
+    "hf17": -47.0,
+    "hf15": -41.7,
+    "cover": false,
+    "taille": 7489473,
+    "score": 9.33,
+    "reference_catalogue": true
+   },
+   "Hossam Ramzy - Hossam Ramzy Piste 9.mp3": {
+    "codec": "mp3",
+    "bitrate": 320103,
+    "duree": 230.945669,
+    "hf17": -46.9,
+    "hf15": -41.6,
+    "cover": false,
+    "taille": 9240816,
+    "score": 9.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "A vava inouva",
+  "garder": "Idir - A vava inouva.m4a",
+  "supprimer": [
+   "Idir - A vava inouva.mp3"
+  ],
+  "fichiers": {
+   "Idir - A vava inouva.m4a": {
+    "codec": "aac",
+    "bitrate": 258216,
+    "duree": 269.281814,
+    "hf17": -67.8,
+    "hf15": -61.9,
+    "cover": true,
+    "taille": 8691637,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - A vava inouva.mp3": {
+    "codec": "mp3",
+    "bitrate": 320091,
+    "duree": 269.212154,
+    "hf17": -67.7,
+    "hf15": -61.8,
+    "cover": false,
+    "taille": 10771570,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "AYrib",
+  "garder": "Idir - AYrib.m4a",
+  "supprimer": [
+   "Idir - AYrib.mp3"
+  ],
+  "fichiers": {
+   "Idir - AYrib.m4a": {
+    "codec": "aac",
+    "bitrate": 261630,
+    "duree": 198.739592,
+    "hf17": -53.6,
+    "hf15": -48.7,
+    "cover": true,
+    "taille": 6499537,
+    "score": 8.13,
+    "reference_catalogue": true
+   },
+   "Idir - AYrib.mp3": {
+    "codec": "mp3",
+    "bitrate": 320142,
+    "duree": 198.669932,
+    "hf17": -53.5,
+    "hf15": -48.7,
+    "cover": false,
+    "taille": 7950332,
+    "score": 7.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Acawi",
+  "garder": "Idir - Acawi.m4a",
+  "supprimer": [
+   "Idir - Acawi.mp3"
+  ],
+  "fichiers": {
+   "Idir - Acawi.m4a": {
+    "codec": "aac",
+    "bitrate": 260954,
+    "duree": 205.148299,
+    "hf17": -58.5,
+    "hf15": -52.8,
+    "cover": true,
+    "taille": 6691806,
+    "score": 6.5,
+    "reference_catalogue": true
+   },
+   "Idir - Acawi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320123,
+    "duree": 205.078639,
+    "hf17": -58.4,
+    "hf15": -52.6,
+    "cover": false,
+    "taille": 8206322,
+    "score": 5.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Ay arrac nneY",
+  "garder": "Idir - Ay arrac nneY.m4a",
+  "supprimer": [
+   "Idir - Ay arrac nneY.mp3"
+  ],
+  "fichiers": {
+   "Idir - Ay arrac nneY.m4a": {
+    "codec": "aac",
+    "bitrate": 261069,
+    "duree": 202.222585,
+    "hf17": -66.3,
+    "hf15": -60.2,
+    "cover": true,
+    "taille": 6599265,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - Ay arrac nneY.mp3": {
+    "codec": "mp3",
+    "bitrate": 320126,
+    "duree": 202.152925,
+    "hf17": -66.1,
+    "hf15": -60.1,
+    "cover": false,
+    "taille": 8089302,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Azger",
+  "garder": "Idir - Azger.m4a",
+  "supprimer": [
+   "Idir - Azger.mp3"
+  ],
+  "fichiers": {
+   "Idir - Azger.m4a": {
+    "codec": "aac",
+    "bitrate": 257524,
+    "duree": 148.027211,
+    "hf17": -54.1,
+    "hf15": -49.2,
+    "cover": true,
+    "taille": 4765086,
+    "score": 7.97,
+    "reference_catalogue": true
+   },
+   "Idir - Azger.mp3": {
+    "codec": "mp3",
+    "bitrate": 320152,
+    "duree": 147.957551,
+    "hf17": -54.0,
+    "hf15": -49.1,
+    "cover": false,
+    "taille": 5921129,
+    "score": 7.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Azwaw",
+  "garder": "Idir - Azwaw.m4a",
+  "supprimer": [
+   "Idir - Azwaw.mp3"
+  ],
+  "fichiers": {
+   "Idir - Azwaw.m4a": {
+    "codec": "aac",
+    "bitrate": 260146,
+    "duree": 208.538413,
+    "hf17": -51.8,
+    "hf15": -47.0,
+    "cover": true,
+    "taille": 6781321,
+    "score": 8.73,
+    "reference_catalogue": true
+   },
+   "Idir - Azwaw.mp3": {
+    "codec": "mp3",
+    "bitrate": 320131,
+    "duree": 208.468753,
+    "hf17": -51.7,
+    "hf15": -46.9,
+    "cover": false,
+    "taille": 8342175,
+    "score": 7.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "CfiY",
+  "garder": "Idir - CfiY.m4a",
+  "supprimer": [
+   "Idir - CfiY.mp3"
+  ],
+  "fichiers": {
+   "Idir - CfiY.m4a": {
+    "codec": "aac",
+    "bitrate": 256606,
+    "duree": 206.077098,
+    "hf17": -62.6,
+    "hf15": -56.9,
+    "cover": true,
+    "taille": 6610092,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - CfiY.mp3": {
+    "codec": "mp3",
+    "bitrate": 320141,
+    "duree": 206.007438,
+    "hf17": -62.5,
+    "hf15": -56.8,
+    "cover": false,
+    "taille": 8243954,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Cteduyi",
+  "garder": "Idir - Cteduyi.m4a",
+  "supprimer": [
+   "Idir - Cteduyi.mp3"
+  ],
+  "fichiers": {
+   "Idir - Cteduyi.m4a": {
+    "codec": "aac",
+    "bitrate": 258081,
+    "duree": 255.7678,
+    "hf17": -61.2,
+    "hf15": -55.3,
+    "cover": true,
+    "taille": 8251120,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - Cteduyi.mp3": {
+    "codec": "mp3",
+    "bitrate": 320106,
+    "duree": 255.698141,
+    "hf17": -61.1,
+    "hf15": -55.1,
+    "cover": false,
+    "taille": 10231337,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Isefra",
+  "garder": "Idir - Isefra.m4a",
+  "supprimer": [
+   "Idir - Isefra.mp3"
+  ],
+  "fichiers": {
+   "Idir - Isefra.m4a": {
+    "codec": "aac",
+    "bitrate": 259716,
+    "duree": 241.835828,
+    "hf17": -58.1,
+    "hf15": -53.2,
+    "cover": true,
+    "taille": 7851084,
+    "score": 6.63,
+    "reference_catalogue": true
+   },
+   "Idir - Isefra.mp3": {
+    "codec": "mp3",
+    "bitrate": 320124,
+    "duree": 241.766168,
+    "hf17": -58.0,
+    "hf15": -53.0,
+    "cover": false,
+    "taille": 9674420,
+    "score": 5.67,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Izumal",
+  "garder": "Idir - Izumal.m4a",
+  "supprimer": [
+   "Idir - Izumal.mp3"
+  ],
+  "fichiers": {
+   "Idir - Izumal.m4a": {
+    "codec": "aac",
+    "bitrate": 259355,
+    "duree": 229.761451,
+    "hf17": -55.8,
+    "hf15": -51.0,
+    "cover": true,
+    "taille": 7448731,
+    "score": 7.4,
+    "reference_catalogue": true
+   },
+   "Idir - Izumal.mp3": {
+    "codec": "mp3",
+    "bitrate": 320103,
+    "duree": 229.691791,
+    "hf17": -55.7,
+    "hf15": -50.8,
+    "cover": false,
+    "taille": 9190635,
+    "score": 6.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "L'mut",
+  "garder": "Idir - L'mut.m4a",
+  "supprimer": [
+   "Idir - L'mut.mp3"
+  ],
+  "fichiers": {
+   "Idir - L'mut.m4a": {
+    "codec": "aac",
+    "bitrate": 259590,
+    "duree": 293.337687,
+    "hf17": -72.3,
+    "hf15": -66.2,
+    "cover": true,
+    "taille": 9518463,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - L'mut.mp3": {
+    "codec": "mp3",
+    "bitrate": 320087,
+    "duree": 293.268027,
+    "hf17": -72.2,
+    "hf15": -66.1,
+    "cover": false,
+    "taille": 11733916,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "MurleY",
+  "garder": "Idir - MurleY.m4a",
+  "supprimer": [
+   "Idir - MurleY.mp3"
+  ],
+  "fichiers": {
+   "Idir - MurleY.m4a": {
+    "codec": "aac",
+    "bitrate": 259177,
+    "duree": 205.937778,
+    "hf17": -65.3,
+    "hf15": -59.5,
+    "cover": true,
+    "taille": 6671807,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - MurleY.mp3": {
+    "codec": "mp3",
+    "bitrate": 320115,
+    "duree": 205.868118,
+    "hf17": -65.2,
+    "hf15": -59.4,
+    "cover": false,
+    "taille": 8237686,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Ssendu",
+  "garder": "Idir - Ssendu.m4a",
+  "supprimer": [
+   "Idir - Ssendu.mp3"
+  ],
+  "fichiers": {
+   "Idir - Ssendu.m4a": {
+    "codec": "aac",
+    "bitrate": 258111,
+    "duree": 193.213243,
+    "hf17": -65.9,
+    "hf15": -60.2,
+    "cover": true,
+    "taille": 6233809,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - Ssendu.mp3": {
+    "codec": "mp3",
+    "bitrate": 320127,
+    "duree": 193.143583,
+    "hf17": -65.8,
+    "hf15": -60.1,
+    "cover": false,
+    "taille": 7728813,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Tagrawla",
+  "garder": "Idir - Tagrawla.m4a",
+  "supprimer": [
+   "Idir - Tagrawla.mp3"
+  ],
+  "fichiers": {
+   "Idir - Tagrawla.m4a": {
+    "codec": "aac",
+    "bitrate": 258870,
+    "duree": 170.086168,
+    "hf17": -67.7,
+    "hf15": -61.9,
+    "cover": true,
+    "taille": 5503787,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - Tagrawla.mp3": {
+    "codec": "mp3",
+    "bitrate": 320161,
+    "duree": 170.016508,
+    "hf17": -67.6,
+    "hf15": -61.8,
+    "cover": false,
+    "taille": 6804088,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "TiYri Bw gAud",
+  "garder": "Idir - TiYri Bw gAud.m4a",
+  "supprimer": [
+   "Idir - TiYri Bw gAud.mp3"
+  ],
+  "fichiers": {
+   "Idir - TiYri Bw gAud.m4a": {
+    "codec": "aac",
+    "bitrate": 258826,
+    "duree": 178.073832,
+    "hf17": -57.9,
+    "hf15": -52.9,
+    "cover": true,
+    "taille": 5761280,
+    "score": 6.7,
+    "reference_catalogue": true
+   },
+   "Idir - TiYri Bw gAud.mp3": {
+    "codec": "mp3",
+    "bitrate": 320164,
+    "duree": 178.004172,
+    "hf17": -57.7,
+    "hf15": -52.8,
+    "cover": false,
+    "taille": 7123833,
+    "score": 5.77,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "W'ibYun",
+  "garder": "Idir - W'ibYun.m4a",
+  "supprimer": [
+   "Idir - W'ibYun.mp3"
+  ],
+  "fichiers": {
+   "Idir - W'ibYun.m4a": {
+    "codec": "aac",
+    "bitrate": 261375,
+    "duree": 247.037098,
+    "hf17": -66.7,
+    "hf15": -61.1,
+    "cover": true,
+    "taille": 8071188,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Idir - W'ibYun.mp3": {
+    "codec": "mp3",
+    "bitrate": 320118,
+    "duree": 246.967438,
+    "hf17": -66.6,
+    "hf15": -60.9,
+    "cover": false,
+    "taille": 9882341,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Idir",
+  "titre": "Zwit RwiT",
+  "garder": "Idir - Zwit RwiT.m4a",
+  "supprimer": [
+   "Idir - Zwit RwiT.mp3"
+  ],
+  "fichiers": {
+   "Idir - Zwit RwiT.m4a": {
+    "codec": "aac",
+    "bitrate": 260902,
+    "duree": 219.823311,
+    "hf17": -55.8,
+    "hf15": -50.6,
+    "cover": true,
+    "taille": 7169047,
+    "score": 7.4,
+    "reference_catalogue": true
+   },
+   "Idir - Zwit RwiT.mp3": {
+    "codec": "mp3",
+    "bitrate": 320124,
+    "duree": 219.753651,
+    "hf17": -55.7,
+    "hf15": -50.4,
+    "cover": false,
+    "taille": 8793575,
+    "score": 6.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "3 nuits par semaine (2)",
+  "garder": "Indochine - 3 nuits par semaine (2).m4a",
+  "supprimer": [
+   "Indochine - 3 nuits par semaine (2).mp3"
+  ],
+  "fichiers": {
+   "Indochine - 3 nuits par semaine (2).m4a": {
+    "codec": "aac",
+    "bitrate": 263385,
+    "duree": 289.808254,
+    "hf17": -50.0,
+    "hf15": -44.2,
+    "cover": false,
+    "taille": 9541403,
+    "score": 8.33,
+    "reference_catalogue": true
+   },
+   "Indochine - 3 nuits par semaine (2).mp3": {
+    "codec": "mp3",
+    "bitrate": 320092,
+    "duree": 289.738594,
+    "hf17": -49.9,
+    "hf15": -44.1,
+    "cover": false,
+    "taille": 11592904,
+    "score": 8.37,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "3e sexe",
+  "garder": "Indochine - 3e sexe.m4a",
+  "supprimer": [
+   "Indochine - 3e sexe.mp3"
+  ],
+  "fichiers": {
+   "Indochine - 3e sexe.m4a": {
+    "codec": "aac",
+    "bitrate": 264150,
+    "duree": 281.031111,
+    "hf17": -51.6,
+    "hf15": -45.7,
+    "cover": false,
+    "taille": 9279304,
+    "score": 7.8,
+    "reference_catalogue": true
+   },
+   "Indochine - 3e sexe.mp3": {
+    "codec": "mp3",
+    "bitrate": 320094,
+    "duree": 280.961451,
+    "hf17": -51.5,
+    "hf15": -45.6,
+    "cover": false,
+    "taille": 11241772,
+    "score": 7.83,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Alertez Managua (2)",
+  "garder": "Indochine - Alertez Managua (2).m4a",
+  "supprimer": [
+   "Indochine - Alertez Managua (2).mp3"
+  ],
+  "fichiers": {
+   "Indochine - Alertez Managua (2).m4a": {
+    "codec": "aac",
+    "bitrate": 264995,
+    "duree": 234.869841,
+    "hf17": -49.5,
+    "hf15": -44.1,
+    "cover": false,
+    "taille": 7779937,
+    "score": 8.5,
+    "reference_catalogue": true
+   },
+   "Indochine - Alertez Managua (2).mp3": {
+    "codec": "mp3",
+    "bitrate": 320117,
+    "duree": 234.800181,
+    "hf17": -49.4,
+    "hf15": -44.0,
+    "cover": false,
+    "taille": 9395447,
+    "score": 8.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Canary bay",
+  "garder": "Indochine - Canary bay.m4a",
+  "supprimer": [
+   "Indochine - Canary bay.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Canary bay.m4a": {
+    "codec": "aac",
+    "bitrate": 264210,
+    "duree": 322.083991,
+    "hf17": -48.6,
+    "hf15": -43.1,
+    "cover": false,
+    "taille": 10637234,
+    "score": 8.8,
+    "reference_catalogue": true
+   },
+   "Indochine - Canary bay.mp3": {
+    "codec": "mp3",
+    "bitrate": 320093,
+    "duree": 322.014331,
+    "hf17": -48.4,
+    "hf15": -43.0,
+    "cover": false,
+    "taille": 12884355,
+    "score": 8.87,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Des fleurs pour Salinger",
+  "garder": "Indochine - Des fleurs pour Salinger.m4a",
+  "supprimer": [
+   "Indochine - Des fleurs pour Salinger.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Des fleurs pour Salinger.m4a": {
+    "codec": "aac",
+    "bitrate": 264660,
+    "duree": 192.702404,
+    "hf17": -46.9,
+    "hf15": -41.7,
+    "cover": false,
+    "taille": 6375099,
+    "score": 9.37,
+    "reference_catalogue": true
+   },
+   "Indochine - Des fleurs pour Salinger.mp3": {
+    "codec": "mp3",
+    "bitrate": 320152,
+    "duree": 192.632744,
+    "hf17": -46.7,
+    "hf15": -41.6,
+    "cover": false,
+    "taille": 7708991,
+    "score": 9.43,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Dizzidence politik",
+  "garder": "Indochine - Dizzidence politik.m4a",
+  "supprimer": [
+   "Indochine - Dizzidence politik.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Dizzidence politik.m4a": {
+    "codec": "aac",
+    "bitrate": 264784,
+    "duree": 258.414875,
+    "hf17": -47.5,
+    "hf15": -41.8,
+    "cover": false,
+    "taille": 8553021,
+    "score": 9.17,
+    "reference_catalogue": true
+   },
+   "Indochine - Dizzidence politik.mp3": {
+    "codec": "mp3",
+    "bitrate": 320095,
+    "duree": 258.345215,
+    "hf17": -47.3,
+    "hf15": -41.7,
+    "cover": false,
+    "taille": 10336901,
+    "score": 9.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Kao bang",
+  "garder": "Indochine - Kao bang.m4a",
+  "supprimer": [
+   "Indochine - Kao bang.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Kao bang.m4a": {
+    "codec": "aac",
+    "bitrate": 264357,
+    "duree": 297.1922,
+    "hf17": -46.1,
+    "hf15": -40.7,
+    "cover": false,
+    "taille": 9820619,
+    "score": 9.63,
+    "reference_catalogue": true
+   },
+   "Indochine - Kao bang.mp3": {
+    "codec": "mp3",
+    "bitrate": 320098,
+    "duree": 297.12254,
+    "hf17": -46.0,
+    "hf15": -40.6,
+    "cover": false,
+    "taille": 11888565,
+    "score": 9.67,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "L'aventurier",
+  "garder": "Indochine - L'aventurier.m4a",
+  "supprimer": [
+   "Indochine - L'aventurier.mp3"
+  ],
+  "fichiers": {
+   "Indochine - L'aventurier.m4a": {
+    "codec": "aac",
+    "bitrate": 264610,
+    "duree": 232.594286,
+    "hf17": -49.6,
+    "hf15": -43.9,
+    "cover": false,
+    "taille": 7693374,
+    "score": 8.47,
+    "reference_catalogue": true
+   },
+   "Indochine - L'aventurier.mp3": {
+    "codec": "mp3",
+    "bitrate": 320121,
+    "duree": 232.524626,
+    "hf17": -49.4,
+    "hf15": -43.7,
+    "cover": false,
+    "taille": 9304526,
+    "score": 8.53,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "La buddha affaire",
+  "garder": "Indochine - La buddha affaire.m4a",
+  "supprimer": [
+   "Indochine - La buddha affaire.mp3"
+  ],
+  "fichiers": {
+   "Indochine - La buddha affaire.m4a": {
+    "codec": "aac",
+    "bitrate": 263979,
+    "duree": 167.857052,
+    "hf17": -54.2,
+    "hf15": -48.4,
+    "cover": false,
+    "taille": 5538844,
+    "score": 6.93,
+    "reference_catalogue": true
+   },
+   "Indochine - La buddha affaire.mp3": {
+    "codec": "mp3",
+    "bitrate": 320180,
+    "duree": 167.787392,
+    "hf17": -54.0,
+    "hf15": -48.3,
+    "cover": false,
+    "taille": 6715287,
+    "score": 7.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "La chevauchée des champs de blé (2)",
+  "garder": "Indochine - La chevauchée des champs de blé (2).m4a",
+  "supprimer": [
+   "Indochine - La chevauchée des champs de blé (2).mp3"
+  ],
+  "fichiers": {
+   "Indochine - La chevauchée des champs de blé (2).m4a": {
+    "codec": "aac",
+    "bitrate": 263191,
+    "duree": 263.383946,
+    "hf17": -48.8,
+    "hf15": -43.4,
+    "cover": false,
+    "taille": 8665048,
+    "score": 8.73,
+    "reference_catalogue": true
+   },
+   "Indochine - La chevauchée des champs de blé (2).mp3": {
+    "codec": "mp3",
+    "bitrate": 320088,
+    "duree": 263.314286,
+    "hf17": -48.6,
+    "hf15": -43.3,
+    "cover": false,
+    "taille": 10535481,
+    "score": 8.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "La guerre est finie",
+  "garder": "Indochine - La guerre est finie.m4a",
+  "supprimer": [
+   "Indochine - La guerre est finie.mp3"
+  ],
+  "fichiers": {
+   "Indochine - La guerre est finie.m4a": {
+    "codec": "aac",
+    "bitrate": 262763,
+    "duree": 235.2878,
+    "hf17": -50.5,
+    "hf15": -44.9,
+    "cover": false,
+    "taille": 7728136,
+    "score": 8.17,
+    "reference_catalogue": true
+   },
+   "Indochine - La guerre est finie.mp3": {
+    "codec": "mp3",
+    "bitrate": 320117,
+    "duree": 235.218141,
+    "hf17": -50.3,
+    "hf15": -44.8,
+    "cover": false,
+    "taille": 9412190,
+    "score": 8.23,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "La machine à rattrapper le temps",
+  "garder": "Indochine - La machine à rattrapper le temps.m4a",
+  "supprimer": [
+   "Indochine - La machine à rattrapper le temps.mp3"
+  ],
+  "fichiers": {
+   "Indochine - La machine à rattrapper le temps.m4a": {
+    "codec": "aac",
+    "bitrate": 264101,
+    "duree": 273.507846,
+    "hf17": -45.9,
+    "hf15": -40.2,
+    "cover": false,
+    "taille": 9029236,
+    "score": 9.7,
+    "reference_catalogue": true
+   },
+   "Indochine - La machine à rattrapper le temps.mp3": {
+    "codec": "mp3",
+    "bitrate": 320098,
+    "duree": 273.438186,
+    "hf17": -45.8,
+    "hf15": -40.1,
+    "cover": false,
+    "taille": 10940903,
+    "score": 9.73,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Le baiser",
+  "garder": "Indochine - Le baiser.m4a",
+  "supprimer": [
+   "Indochine - Le baiser.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Le baiser.m4a": {
+    "codec": "aac",
+    "bitrate": 263920,
+    "duree": 250.334331,
+    "hf17": -53.2,
+    "hf15": -47.3,
+    "cover": false,
+    "taille": 8258534,
+    "score": 7.27,
+    "reference_catalogue": true
+   },
+   "Indochine - Le baiser.mp3": {
+    "codec": "mp3",
+    "bitrate": 320109,
+    "duree": 250.264671,
+    "hf17": -53.1,
+    "hf15": -47.2,
+    "cover": false,
+    "taille": 10014021,
+    "score": 7.3,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Le péril jaune",
+  "garder": "Indochine - Le péril jaune.m4a",
+  "supprimer": [
+   "Indochine - Le péril jaune.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Le péril jaune.m4a": {
+    "codec": "aac",
+    "bitrate": 260851,
+    "duree": 90.070204,
+    "hf17": -73.9,
+    "hf15": -67.4,
+    "cover": false,
+    "taille": 2936871,
+    "score": 5.0,
+    "reference_catalogue": true
+   },
+   "Indochine - Le péril jaune.mp3": {
+    "codec": "mp3",
+    "bitrate": 320317,
+    "duree": 90.000544,
+    "hf17": -73.8,
+    "hf15": -67.4,
+    "cover": false,
+    "taille": 3603592,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Miss paramount",
+  "garder": "Indochine - Miss paramount.m4a",
+  "supprimer": [
+   "Indochine - Miss paramount.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Miss paramount.m4a": {
+    "codec": "aac",
+    "bitrate": 264532,
+    "duree": 181.045986,
+    "hf17": -51.0,
+    "hf15": -45.1,
+    "cover": false,
+    "taille": 5986572,
+    "score": 8.0,
+    "reference_catalogue": true
+   },
+   "Indochine - Miss paramount.mp3": {
+    "codec": "mp3",
+    "bitrate": 320126,
+    "duree": 180.976327,
+    "hf17": -50.8,
+    "hf15": -45.0,
+    "cover": false,
+    "taille": 7241910,
+    "score": 8.07,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "More",
+  "garder": "Indochine - More.m4a",
+  "supprimer": [
+   "Indochine - More.mp3"
+  ],
+  "fichiers": {
+   "Indochine - More.m4a": {
+    "codec": "aac",
+    "bitrate": 262767,
+    "duree": 324.034467,
+    "hf17": -51.7,
+    "hf15": -46.0,
+    "cover": false,
+    "taille": 10643235,
+    "score": 7.77,
+    "reference_catalogue": true
+   },
+   "Indochine - More.mp3": {
+    "codec": "mp3",
+    "bitrate": 320076,
+    "duree": 323.964807,
+    "hf17": -51.5,
+    "hf15": -45.9,
+    "cover": false,
+    "taille": 12961673,
+    "score": 7.83,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Punishment park",
+  "garder": "Indochine - Punishment park.m4a",
+  "supprimer": [
+   "Indochine - Punishment park.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Punishment park.m4a": {
+    "codec": "aac",
+    "bitrate": 263384,
+    "duree": 229.807891,
+    "hf17": -46.3,
+    "hf15": -41.0,
+    "cover": false,
+    "taille": 7565985,
+    "score": 9.57,
+    "reference_catalogue": true
+   },
+   "Indochine - Punishment park.mp3": {
+    "codec": "mp3",
+    "bitrate": 320112,
+    "duree": 229.738231,
+    "hf17": -46.1,
+    "hf15": -40.9,
+    "cover": false,
+    "taille": 9192757,
+    "score": 9.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Indochine",
+  "titre": "Tes yeux noirs",
+  "garder": "Indochine - Tes yeux noirs.m4a",
+  "supprimer": [
+   "Indochine - Tes yeux noirs.mp3"
+  ],
+  "fichiers": {
+   "Indochine - Tes yeux noirs.m4a": {
+    "codec": "aac",
+    "bitrate": 263919,
+    "duree": 265.009342,
+    "hf17": -49.2,
+    "hf15": -43.3,
+    "cover": false,
+    "taille": 8742642,
+    "score": 8.6,
+    "reference_catalogue": true
+   },
+   "Indochine - Tes yeux noirs.mp3": {
+    "codec": "mp3",
+    "bitrate": 320110,
+    "duree": 264.939683,
+    "hf17": -49.1,
+    "hf15": -43.2,
+    "cover": false,
+    "taille": 10601256,
+    "score": 8.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Bailando así",
+  "garder": "Irakere - Bailando así.m4a",
+  "supprimer": [
+   "Irakere - Bailando así.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Bailando así.m4a": {
+    "codec": "aac",
+    "bitrate": 263325,
+    "duree": 373.075011,
+    "hf17": -52.2,
+    "hf15": -46.7,
+    "cover": true,
+    "taille": 12280010,
+    "score": 8.6,
+    "reference_catalogue": true
+   },
+   "Irakere - Bailando así.mp3": {
+    "codec": "mp3",
+    "bitrate": 320081,
+    "duree": 373.005351,
+    "hf17": -52.1,
+    "hf15": -46.5,
+    "cover": false,
+    "taille": 14924029,
+    "score": 7.63,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Boliviana",
+  "garder": "Irakere - Boliviana.m4a",
+  "supprimer": [
+   "Irakere - Boliviana.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Boliviana.m4a": {
+    "codec": "aac",
+    "bitrate": 263002,
+    "duree": 386.449705,
+    "hf17": -51.7,
+    "hf15": -46.0,
+    "cover": true,
+    "taille": 12704632,
+    "score": 8.77,
+    "reference_catalogue": true
+   },
+   "Irakere - Boliviana.mp3": {
+    "codec": "mp3",
+    "bitrate": 320078,
+    "duree": 386.380045,
+    "hf17": -51.6,
+    "hf15": -45.8,
+    "cover": false,
+    "taille": 15459011,
+    "score": 7.8,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Calzada del cerro",
+  "garder": "Irakere - Calzada del cerro.m4a",
+  "supprimer": [
+   "Irakere - Calzada del cerro.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Calzada del cerro.m4a": {
+    "codec": "aac",
+    "bitrate": 263329,
+    "duree": 416.728526,
+    "hf17": -65.1,
+    "hf15": -58.8,
+    "cover": true,
+    "taille": 13717126,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Irakere - Calzada del cerro.mp3": {
+    "codec": "mp3",
+    "bitrate": 320071,
+    "duree": 416.658866,
+    "hf17": -65.0,
+    "hf15": -58.7,
+    "cover": false,
+    "taille": 16670066,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "De una manera espantosa",
+  "garder": "Irakere - De una manera espantosa.m4a",
+  "supprimer": [
+   "Irakere - De una manera espantosa.mp3"
+  ],
+  "fichiers": {
+   "Irakere - De una manera espantosa.m4a": {
+    "codec": "aac",
+    "bitrate": 263566,
+    "duree": 341.495873,
+    "hf17": -57.0,
+    "hf15": -51.1,
+    "cover": true,
+    "taille": 11250856,
+    "score": 7.0,
+    "reference_catalogue": true
+   },
+   "Irakere - De una manera espantosa.mp3": {
+    "codec": "mp3",
+    "bitrate": 320087,
+    "duree": 341.426213,
+    "hf17": -56.9,
+    "hf15": -51.0,
+    "cover": false,
+    "taille": 13660774,
+    "score": 6.03,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "El tata",
+  "garder": "Irakere - El tata.m4a",
+  "supprimer": [
+   "Irakere - El tata.mp3"
+  ],
+  "fichiers": {
+   "Irakere - El tata.m4a": {
+    "codec": "aac",
+    "bitrate": 262713,
+    "duree": 516.760091,
+    "hf17": -58.1,
+    "hf15": -51.9,
+    "cover": true,
+    "taille": 16969969,
+    "score": 6.63,
+    "reference_catalogue": true
+   },
+   "Irakere - El tata.mp3": {
+    "codec": "mp3",
+    "bitrate": 320051,
+    "duree": 516.690431,
+    "hf17": -57.9,
+    "hf15": -51.7,
+    "cover": false,
+    "taille": 20670972,
+    "score": 5.7,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Homenaje al Beny",
+  "garder": "Irakere - Homenaje al Beny.m4a",
+  "supprimer": [
+   "Irakere - Homenaje al Beny.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Homenaje al Beny.m4a": {
+    "codec": "aac",
+    "bitrate": 263486,
+    "duree": 527.069751,
+    "hf17": -53.9,
+    "hf15": -48.1,
+    "cover": true,
+    "taille": 17359467,
+    "score": 8.03,
+    "reference_catalogue": true
+   },
+   "Irakere - Homenaje al Beny.mp3": {
+    "codec": "mp3",
+    "bitrate": 320055,
+    "duree": 527.000091,
+    "hf17": -53.7,
+    "hf15": -48.0,
+    "cover": false,
+    "taille": 21083678,
+    "score": 7.1,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "La vida es un sueño",
+  "garder": "Irakere - La vida es un sueño.m4a",
+  "supprimer": [
+   "Irakere - La vida es un sueño.mp3"
+  ],
+  "fichiers": {
+   "Irakere - La vida es un sueño.m4a": {
+    "codec": "aac",
+    "bitrate": 261674,
+    "duree": 277.873197,
+    "hf17": -68.1,
+    "hf15": -61.8,
+    "cover": true,
+    "taille": 9089034,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Irakere - La vida es un sueño.mp3": {
+    "codec": "mp3",
+    "bitrate": 320094,
+    "duree": 277.803537,
+    "hf17": -68.0,
+    "hf15": -61.7,
+    "cover": false,
+    "taille": 11115421,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Por culpa del Guao (2)",
+  "garder": "Irakere - Por culpa del Guao (2).m4a",
+  "supprimer": [
+   "Irakere - Por culpa del Guao (2).mp3"
+  ],
+  "fichiers": {
+   "Irakere - Por culpa del Guao (2).m4a": {
+    "codec": "aac",
+    "bitrate": 263187,
+    "duree": 357.285442,
+    "hf17": -43.0,
+    "hf15": -37.6,
+    "cover": true,
+    "taille": 11754137,
+    "score": 11.67,
+    "reference_catalogue": true
+   },
+   "Irakere - Por culpa del Guao (2).mp3": {
+    "codec": "mp3",
+    "bitrate": 320072,
+    "duree": 357.215782,
+    "hf17": -42.9,
+    "hf15": -37.4,
+    "cover": false,
+    "taille": 14291864,
+    "score": 10.7,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Preludio a Catalina",
+  "garder": "Irakere - Preludio a Catalina.m4a",
+  "supprimer": [
+   "Irakere - Preludio a Catalina.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Preludio a Catalina.m4a": {
+    "codec": "aac",
+    "bitrate": 262362,
+    "duree": 103.723537,
+    "hf17": -85.5,
+    "hf15": -79.5,
+    "cover": true,
+    "taille": 3401642,
+    "score": 6.0,
+    "reference_catalogue": true
+   },
+   "Irakere - Preludio a Catalina.mp3": {
+    "codec": "mp3",
+    "bitrate": 320224,
+    "duree": 103.653878,
+    "hf17": -85.5,
+    "hf15": -79.5,
+    "cover": false,
+    "taille": 4149058,
+    "score": 5.0,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Rucu rucu a Santa Clara (2)",
+  "garder": "Irakere - Rucu rucu a Santa Clara (2).m4a",
+  "supprimer": [
+   "Irakere - Rucu rucu a Santa Clara (2).mp3"
+  ],
+  "fichiers": {
+   "Irakere - Rucu rucu a Santa Clara (2).m4a": {
+    "codec": "aac",
+    "bitrate": 263826,
+    "duree": 466.419229,
+    "hf17": -53.7,
+    "hf15": -47.8,
+    "cover": true,
+    "taille": 15381691,
+    "score": 8.1,
+    "reference_catalogue": true
+   },
+   "Irakere - Rucu rucu a Santa Clara (2).mp3": {
+    "codec": "mp3",
+    "bitrate": 320059,
+    "duree": 466.349569,
+    "hf17": -53.5,
+    "hf15": -47.7,
+    "cover": false,
+    "taille": 18657438,
+    "score": 7.17,
+    "reference_catalogue": false
+   }
+  }
+ },
+ {
+  "artiste": "Irakere",
+  "titre": "Te toco perder",
+  "garder": "Irakere - Te toco perder.m4a",
+  "supprimer": [
+   "Irakere - Te toco perder.mp3"
+  ],
+  "fichiers": {
+   "Irakere - Te toco perder.m4a": {
+    "codec": "aac",
+    "bitrate": 262507,
+    "duree": 332.62585,
+    "hf17": -54.2,
+    "hf15": -48.7,
+    "cover": true,
+    "taille": 10914600,
+    "score": 7.93,
+    "reference_catalogue": true
+   },
+   "Irakere - Te toco perder.mp3": {
+    "codec": "mp3",
+    "bitrate": 320077,
+    "duree": 332.55619,
+    "hf17": -54.0,
+    "hf15": -48.6,
+    "cover": false,
+    "taille": 13305467,
+    "score": 7.0,
+    "reference_catalogue": false
+   }
+  }
+ }
+]

@@ -378,6 +378,8 @@ function observePlaylist(pageUrl, info, tracks, fallbackArtist) {
 // Tout contrôle de lecture (suivant, précédent, liste…) interrompt le grab (fichier marqué incomplet).
 // ================================================================
 const RECORD_DIR = process.env.RECORD_DIR || path.join(process.env.HOME || "/config", "recordings");
+// Fichiers audio locaux acceptés : mp3 + m4a (les deux lisibles par le navigateur)
+const AUDIO_RE = /\.(mp3|m4a)$/i;
 // Décalage entre Spotify et Icecast, en ms (à calibrer une fois : le flux arrive en retard)
 const GRAB_OFFSET_MS = Number(process.env.GRAB_OFFSET_MS || 0);
 const CONTROL_ACTIONS = new Set(["playpause", "next", "prev", "play", "play-href", "goto"]);
@@ -891,7 +893,7 @@ async function runAnalysis() {
   analyzeState.error = null;
   try {
     fs.mkdirSync(RECORD_DIR, { recursive: true });
-    const files = fs.readdirSync(RECORD_DIR).filter((f) => f.endsWith(".mp3"));
+    const files = fs.readdirSync(RECORD_DIR).filter((f) => AUDIO_RE.test(f));
     analyzeState.total = files.length;
     const byFile = new Map();
     for (const artist of Object.keys(catalog))
@@ -931,9 +933,10 @@ function syncRecordings() {
 
   let changed = false;
   for (const f of fs.readdirSync(RECORD_DIR)) {
-    if (!f.endsWith(".mp3") || known.has(f) || f.includes("(incomplet)")) continue;
-    const pub = / \(pub\)\.mp3$/.test(f);
-    const base = f.replace(/( \(pub\))?\.mp3$/, "");
+    const m2 = /^(.*?)( \(pub\))?\.(mp3|m4a)$/i.exec(f);
+    if (!m2 || known.has(f) || f.includes("(incomplet)")) continue;
+    const pub = !!m2[2];
+    const base = m2[1];
     const hit = index.get(base);
     if (hit) {
       if (hit.entry.fichier) continue; // déjà lié à un autre fichier
@@ -1010,7 +1013,7 @@ async function checkRecordings() {
     ? `${safeName(grabState.current.artist)} - ${safeName(grabState.current.title)}`
     : null;
   for (const name of fs.readdirSync(RECORD_DIR)) {
-    if (!name.endsWith(".mp3") || name.includes("(incomplet)")) continue;
+    if (!AUDIO_RE.test(name) || name.includes("(incomplet)")) continue;
     const file = path.join(RECORD_DIR, name);
     const st = fs.statSync(file);
     if (recording && name.startsWith(recording)) continue; // enregistrement en cours
@@ -1668,11 +1671,12 @@ const server = http.createServer(async (req, res) => {
   if (req.method === "GET" && url.pathname.startsWith("/recordings/")) {
     const name = path.basename(decodeURIComponent(url.pathname.slice("/recordings/".length)));
     const file = path.join(RECORD_DIR, name);
-    if (!name.endsWith(".mp3") || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
+    if (!AUDIO_RE.test(name) || !fs.existsSync(file)) return send(res, 404, "text/plain", "Introuvable");
     // Support des requêtes « Range » : indispensable pour avancer / reculer dans le lecteur
     const size = fs.statSync(file).size;
     const range = req.headers.range;
-    const base = { "Content-Type": "audio/mpeg", "Accept-Ranges": "bytes", "Cache-Control": "no-store" };
+    const mime = name.toLowerCase().endsWith(".m4a") ? "audio/mp4" : "audio/mpeg";
+    const base = { "Content-Type": mime, "Accept-Ranges": "bytes", "Cache-Control": "no-store" };
     const m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
     if (m && (m[1] !== "" || m[2] !== "")) {
       let start;
@@ -1828,6 +1832,7 @@ let recState = {
   volume: 1.0,
   currentTime: 0,
   duration: 0,
+  origin: null,     // { kind: "artist"|"playlist", key } : origine du titre joué
   mode: "mp3",      // mode de l'UI : "mp3" | "live"
   grabView: false   // mode Live : false = vue Spotify ; true = vue catalogue Grab
 };
@@ -1855,6 +1860,9 @@ function handleRecMessage(ws, msg) {
       recState.volume = msg.volume != null ? Number(msg.volume) : recState.volume;
       recState.currentTime = msg.currentTime != null ? Number(msg.currentTime) : 0;
       recState.duration = msg.duration != null ? Number(msg.duration) : 0;
+      recState.origin = (msg.origin && msg.origin.key)
+        ? { kind: msg.origin.kind === "playlist" ? "playlist" : "artist", key: msg.origin.key }
+        : null;
       console.log(`[ws] titre : ${recState.artist} - ${recState.title} (volume ${(recState.volume * 100).toFixed(0)}%) ${wsClients.size} connecté(s)`);
       broadcastRecState(ws, msg.type);
       break;

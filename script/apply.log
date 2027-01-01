@@ -1,0 +1,991 @@
+Analyse de /config/recordings…
+Log écrit     : /config/linuxmedia/script/analyse-tags.log
+Détail JSON   : /config/linuxmedia/script/analyse-tags-dry.json
+
+--apply : application des renommages proposés…
+renommé : Ibrahim Ferrer - Ahora No Puedo.mp3
+renommé : Omara Portuondo - Alli.mp3
+renommé : Rubén González - Ambrosio.mp3
+renommé : Company Segundo - Baja Tapa la Olla.mp3
+renommé : Omara Portuondo - Besame Mucho.mp3
+renommé : Eliades Ochoa - Caminito de Zaza.mp3
+renommé : Company Segundo - Casabe y Macho.mp3
+renommé : Rubén González - Como Siento Yo.mp3
+renommé : Omara Portuondo - Como un Milagro.mp3
+renommé : Ibrahim Ferrer - Compositor Confundido.mp3
+renommé : Eliades Ochoa - Cuando el Río Suena.mp3
+renommé : Ibrahim Ferrer - Cucuruchito de Coco.mp3
+renommé : Rubén González - Date Una Vueltecita.mp3
+renommé : Teresa Garcia Caturla - Deja Que Suba la Marea.mp3
+renommé : Omara Portuondo - Dos Gardenias.mp3
+renommé : Eliades Ochoa - El Cuarto de Tula.mp3
+renommé : Company Segundo - El Gallo E'jando.mp3
+renommé : Ibrahim Ferrer - El Platanal de Bartolo.mp3
+renommé : Ibrahim Ferrer - El Son de la Santiaguera.mp3
+renommé : Ibrahim Ferrer - En Que Parte de Cuba Nació el Son.mp3
+renommé : Rubén González - Enriqueta.mp3
+renommé : Eliades Ochoa - Entre Flores.mp3
+renommé : Ibrahim Ferrer - Esto Se Baila y Se Toca.mp3
+renommé : Eliades Ochoa - Estoy Hecho Tierra.mp3
+renommé : Ibrahim Ferrer - Estoy Seco y Me Quiero Mojar.mp3
+renommé : Rubén González - Fabiando.mp3
+renommé : Rubén González - Fantoche.mp3
+renommé : Company Segundo - Filiberto.mp3
+renommé : Company Segundo - Francisco Guaybal.mp3
+renommé : Omara Portuondo - Guajira Guantanamera.mp3
+renommé : Company Segundo - Huellas del Pasado.mp3
+renommé : Rubén González - Indestructible.mp3
+renommé : Company Segundo - La Calabaza.mp3
+renommé : Ibrahim Ferrer - La Chica del Granizado.mp3
+renommé : Eliades Ochoa - La Culebra.mp3
+renommé : Omara Portuondo - La Ultima Noche.mp3
+renommé : Eliades Ochoa - Las Mujeres de Mayari.mp3
+renommé : Omara Portuondo - Le Dije a una Rosa.mp3
+renommé : Eliades Ochoa - Llora Mi Nena.mp3
+renommé : Company Segundo - Macusa.mp3
+renommé : Eliades Ochoa - Maria Cristina.mp3
+renommé : Company Segundo - Maria en la Playa.mp3
+renommé : Ibrahim Ferrer - Mañana Me Voy a Sibanicu.mp3
+renommé : Company Segundo - Me Diras Que Sabroso.mp3
+renommé : Company Segundo - Mi Calderito.mp3
+renommé : Company Segundo - Mi Linda Guajira.mp3
+renommé : Ibrahim Ferrer - Mi Tonada Montuna.mp3
+renommé : Rubén González - Mil Congojas.mp3
+renommé : Eliades Ochoa - No Quiero Celos Contigo.mp3
+renommé : Rubén González - Nuestra Canción.mp3
+renommé : Company Segundo - Pobre Corazon.mp3
+renommé : Eliades Ochoa - Pregón Santiaguero.mp3
+renommé : Rubén González - Préstame la Bicicleta.mp3
+renommé : Rubén González - Que Infelicidad.mp3
+renommé : Eliades Ochoa - Qué Lío Compay Andrés.mp3
+renommé : Eliades Ochoa - Rita la Caimana.mp3
+renommé : Company Segundo - San Luisera.mp3
+renommé : Ibrahim Ferrer - Santa Cecilia.mp3
+renommé : Omara Portuondo - Santa Isabel de las Lajas.mp3
+renommé : Omara Portuondo - Siboney.mp3
+renommé : Omara Portuondo - Solamante una Vez.mp3
+renommé : Eliades Ochoa - Son a la Casa de la Trova.mp3
+renommé : Company Segundo - Te Apartas de Mi.mp3
+renommé : Rubén González - Todo Aquel Ayer.mp3
+renommé : Rubén González - Tu Corazón Otra Vez.mp3
+renommé : Ibrahim Ferrer - Un Son Para el Guayabero.mp3
+renommé : Ibrahim Ferrer - Una Fuerza Inmensa.mp3
+renommé : Ibrahim Ferrer - Viene de la Tierra Caliente.mp3
+renommé : Omara Portuondo - Y Has de Llegar.mp3
+renommé : Omara Portuondo - Y Tu Que Has Hecho.mp3
+renommé : Omara Portuondo - Ya No Me Quieres.mp3
+renommé : Rubén González - Yo Te Enseño Lola.mp3
+renommé : Rubén González - Zancudo.mp3
+renommé : Omara Portuondo - Échale Salsita.mp3
+renommé : Africando; Shoubou - Tiembela.mp3
+renommé : Africando feat. Amadou Balake - Betece.mp3
+renommé : Africando - Am saaxul.mp3
+renommé : Africando feat. Medoune Diallo - Mandali.mp3
+renommé : Africando - Aïcha.mp3
+renommé : Africando - Demal.mp3
+renommé : Africando - Gombo.mp3
+renommé : Africando - Sama Thiely.mp3
+renommé : Africando - Yaye Boy (2).mp3
+renommé : Africando feat. Salif Keita - Ntoman.mp3
+renommé : Africando - En Vacances.mp3
+renommé : Africando - Grog mwin.mp3
+renommé : Africando feat. Shoubou - Scandalo.mp3
+renommé : Africando - Tiembela.mp3
+renommé : Africando - Doundari.mp3
+renommé : Africando feat. Sekouba Bambino - Son Fo.mp3
+renommé : Afro Cuban Jazz Project - Campiña (feat. Maraca).mp3
+renommé : Havana D'Primera - Cuando el Río Suena - Remasterizado.mp3
+renommé : Havana D'Primera - Después de un Beso - Remasterizado.mp3
+renommé : Havana D'Primera - Historia Verdadera - Remasterizado.mp3
+renommé : Havana D'Primera - Mi Música - Remasterizado.mp3
+renommé : Havana D'Primera - Oní, Oní - Remasterizado.mp3
+renommé : Havana D'Primera - Qué Buscas - Remasterizado.mp3
+renommé : Havana D'Primera - Qué Sorpresa.mp3
+renommé : Havana D'Primera - Resumen de los 90 - Remasterizado.mp3
+renommé : Havana D'Primera - #Dprimera.mp3
+renommé : Havana D'Primera - Al Final de la Vida.mp3
+renommé : Havana D'Primera - Amor a la Roca.mp3
+renommé : Havana D'Primera - Cantor del Pueblo.mp3
+renommé : Havana D'Primera - El Paso de la Bailarina.mp3
+renommé : Havana D'Primera - El Que Sabe Está Callao.mp3
+renommé : Havana D'Primera - La Celosa.mp3
+renommé : Havana D'Primera - La Mujer Piropo.mp3
+renommé : Havana D'Primera - Manantiales.mp3
+renommé : Havana D'Primera - Me Dicen Cuba.mp3
+renommé : Havana D'Primera - Pa' mi Gente.mp3
+renommé : Havana D'Primera - Pasaporte.mp3
+renommé : Havana D'Primera - Pastilla de Menta.mp3
+renommé : config - Plato de Segunda Mesa.mp3
+renommé : Havana D'Primera - Rosa la Peligrosa.mp3
+renommé : Havana D'Primera - Se Te Olvidó Quien Soy.mp3
+renommé : Havana D'Primera - Tres Días.mp3
+renommé : Havana D'Primera - Donde Estemos Tú y Yo.mp3
+renommé : Alexander Abreu & Havana D'Primera feat. Luis Enrique - La Vuelta Al Mundo.mp3
+renommé : Alexander Abreu & Havana D'Primera feat. Mayito Rivera - El Palo Más Duro.mp3
+renommé : Anouar Brahem - Ashkabad (2).mp3
+renommé : Anouar Brahem - Astara (2).mp3
+renommé : Anouar Brahem - Astrakan café 1 (2).mp3
+renommé : Anouar Brahem - Astrakan café 2.mp3
+renommé : Anouar Brahem - Aube rouge à Grozny.mp3
+renommé : Anouar Brahem - Blue jewels.mp3
+renommé : Anouar Brahem - Dar es Salam.mp3
+renommé : Anouar Brahem - Halfaouine.mp3
+renommé : Anouar Brahem - Hijaz pechref.mp3
+renommé : Anouar Brahem - Karakoum.mp3
+renommé : Anouar Brahem - Khotan.mp3
+renommé : Anouar Brahem - Nihawend lunga.mp3
+renommé : Anouar Brahem - Parfum de gitane.mp3
+renommé : Anouar Brahem - The Mozdok's train.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 1.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 2.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 3.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 4.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 5.mp3
+renommé : Soeur Marie Keyrouz - Hymnes Piste 6.mp3
+renommé : Eliades Ochoa - Piste 1 (10).mp3
+renommé : Bibb - Piste 1 (11).mp3
+renommé : Cuba - Piste 1 (12).mp3
+renommé : The Voices of East Harlem - Piste 1 (13).mp3
+renommé : Compay Segundo - Piste 1 (14).mp3
+renommé : Raul Paz - Piste 1 (15).mp3
+renommé : Abir Nasraoui - Piste 1 (16).mp3
+renommé : Wanted men - Piste 1 (18).mp3
+renommé : Malik - Piste 1 (19).mp3
+renommé : Moriarty - Piste 1 (2) (2).mp3
+renommé : Sonny Rollins - Piste 1 (2) (3).mp3
+renommé : Renaud - Piste 1 (2).mp3
+renommé : Africando - Piste 1 (20).mp3
+renommé : Ray Charles - Piste 1 (21).mp3
+renommé : Susana Baca - Piste 1 (22).mp3
+renommé : Son del Salon - Piste 1 (23).mp3
+renommé : Roberto Fonseca - Piste 1 (24).mp3
+renommé : Ahmad Jamal - Piste 1 (25).mp3
+renommé : AMIPAGAILLE - Piste 1 (3).mp3
+renommé : Emir Kusturica - Piste 1 (4).mp3
+renommé : Jo - Piste 1 (6).mp3
+renommé : Nana - Piste 1 (8).mp3
+renommé : Brad Mehldau - Piste 1 (9).mp3
+renommé : Abir Nasraoui - Piste 10 (10).mp3
+renommé : Roberto Fonseca - Piste 10 (11).mp3
+renommé : Hermanas Ferrin - Piste 10 (12).mp3
+renommé : Telex - Piste 10 (13).mp3
+renommé : Eliades Ochoa - Piste 10 (14).mp3
+renommé : Ray Charles - Piste 10 (16).mp3
+renommé : Moriarty - Piste 10 (17).mp3
+renommé : Susana Baca - Piste 10 (18).mp3
+renommé : Son del Salon - Piste 10 (19).mp3
+renommé : Wanted men - Piste 10 (20).mp3
+renommé : Mannick et Jo - Piste 10 (3).mp3
+renommé : Dido - Piste 10 (5).mp3
+renommé : Eliades Ochoa - Piste 10 (6).mp3
+renommé : Cachao - Piste 10 (8).mp3
+renommé : Raul Paz - Piste 10 (9).mp3
+renommé : Abir Nasraoui - Piste 11 (10).mp3
+renommé : Roberto Fonseca - Piste 11 (11).mp3
+renommé : Wanted men - Piste 11 (12).mp3
+renommé : Hermanas Ferrin - Piste 11 (13).mp3
+renommé : Eliades Ochoa - Piste 11 (15).mp3
+renommé : Ray Charles - Piste 11 (17).mp3
+renommé : Moriarty - Piste 11 (18).mp3
+renommé : Son del Salon - Piste 11 (19).mp3
+renommé : Ahmad Jamal - Piste 11 (20).mp3
+renommé : Mannick et Jo - Piste 11 (3).mp3
+renommé : Nana - Piste 11 (5).mp3
+renommé : Eliades Ochoa - Piste 11 (6).mp3
+renommé : Raul Paz - Piste 11 (8).mp3
+renommé : Abir Nasraoui - Piste 12 (10).mp3
+renommé : Hermanas Ferrin - Piste 12 (11).mp3
+renommé : Cornershop - Piste 12 (12).mp3
+renommé : Eliades Ochoa - Piste 12 (13).mp3
+renommé : Ray Charles - Piste 12 (15).mp3
+renommé : Moriarty - Piste 12 (16).mp3
+renommé : Roberto Fonseca - Piste 12 (17).mp3
+renommé : Wanted men - Piste 12 (18).mp3
+renommé : Mannick et Jo - Piste 12 (3).mp3
+renommé : Nana - Piste 12 (5).mp3
+renommé : Eliades Ochoa - Piste 12 (6).mp3
+renommé : Raul Paz - Piste 12 (8).mp3
+renommé : Ray Charles - Piste 13 (11).mp3
+renommé : Roberto Fonseca - Piste 13 (12).mp3
+renommé : Wanted men - Piste 13 (13).mp3
+renommé : Eliades Ochoa - Piste 13 (4).mp3
+renommé : Hermanas Ferrin - Piste 13 (7).mp3
+renommé : Q Burns Abstract Message - Piste 13 (8).mp3
+renommé : Eliades Ochoa - Piste 13 (9).mp3
+renommé : Wanted men - Piste 14 (10).mp3
+renommé : Leningrad Cowboys - Piste 14 (6).mp3
+renommé : Ray Charles - Piste 14 (8).mp3
+renommé : Roberto Fonseca - Piste 14 (9).mp3
+renommé : Ray Charles - Piste 15 (6).mp3
+renommé : Wanted men - Piste 15 (7).mp3
+renommé : Ray Charles - Piste 16 (4).mp3
+renommé : Wanted men - Piste 16 (5).mp3
+renommé : Wanted men - Piste 17 (3).mp3
+renommé : Bibb - Piste 2 (10).mp3
+renommé : Abir Nasraoui - Piste 2 (11).mp3
+renommé : Son del Salon - Piste 2 (13).mp3
+renommé : Roberto Fonseca - Piste 2 (14).mp3
+renommé : Wanted men - Piste 2 (15).mp3
+renommé : Hermanas Ferrin - Piste 2 (16).mp3
+renommé : Eliades Ochoa - Piste 2 (18).mp3
+renommé : Ray Charles - Piste 2 (19).mp3
+renommé : Sonny Rollins - Piste 2 (2) (2).mp3
+renommé : Moriarty - Piste 2 (20).mp3
+renommé : Susana Baca - Piste 2 (21).mp3
+renommé : Ahmad Jamal - Piste 2 (22).mp3
+renommé : Mannick et Jo - Piste 2 (3).mp3
+renommé : Nana - Piste 2 (5).mp3
+renommé : Eliades Ochoa - Piste 2 (6).mp3
+renommé : Cuba - Piste 2 (7).mp3
+renommé : Carlos Puebla - Piste 2 (8).mp3
+renommé : Eliades Ochoa - Piste 2 (9).mp3
+renommé : Raul Paz - Piste 3 (10).mp3
+renommé : Abir Nasraoui - Piste 3 (11).mp3
+renommé : Wanted men - Piste 3 (13).mp3
+renommé : Hermanas Ferrin - Piste 3 (14).mp3
+renommé : Stereo Total - Piste 3 (15).mp3
+renommé : Eliades Ochoa - Piste 3 (16).mp3
+renommé : Ray Charles - Piste 3 (17).mp3
+renommé : Susana Baca - Piste 3 (18).mp3
+renommé : Son del Salon - Piste 3 (19).mp3
+renommé : Moriarty - Piste 3 (2) (2).mp3
+renommé : Roberto Fonseca - Piste 3 (20).mp3
+renommé : Sonny Rollins - Piste 3 (21).mp3
+renommé : Mannick et Jo - Piste 3 (3).mp3
+renommé : Nana - Piste 3 (5).mp3
+renommé : Eliades Ochoa - Piste 3 (6).mp3
+renommé : Cuba - Piste 3 (7).mp3
+renommé : Zbonics - Piste 3 (8).mp3
+renommé : Chapottin Cuni Migelito - Piste 3 (9).mp3
+renommé : Raul Paz - Piste 4 (10).mp3
+renommé : Abir Nasraoui - Piste 4 (11).mp3
+renommé : Roberto Fonseca - Piste 4 (13).mp3
+renommé : Wanted men - Piste 4 (14).mp3
+renommé : Hermanas Ferrin - Piste 4 (15).mp3
+renommé : The All Seeing I - Piste 4 (16).mp3
+renommé : Eliades Ochoa - Piste 4 (17).mp3
+renommé : Ray Charles - Piste 4 (18).mp3
+renommé : Moriarty - Piste 4 (19).mp3
+renommé : Susana Baca - Piste 4 (20).mp3
+renommé : Son del Salon - Piste 4 (21).mp3
+renommé : Sonny Rollins - Piste 4 (22).mp3
+renommé : Mannick et Jo - Piste 4 (3).mp3
+renommé : Nana - Piste 4 (5).mp3
+renommé : Eliades Ochoa - Piste 4 (6).mp3
+renommé : Cuba - Piste 4 (7).mp3
+renommé : David Murray Infinity Quartet - Piste 4 (8).mp3
+renommé : Maravilla de Florida - Piste 4 (9).mp3
+renommé : Abir Nasraoui - Piste 5 (11).mp3
+renommé : Roberto Fonseca - Piste 5 (12).mp3
+renommé : Wanted men - Piste 5 (13).mp3
+renommé : Hermanas Ferrin - Piste 5 (14).mp3
+renommé : Axel Boys Quartet - Piste 5 (15).mp3
+renommé : Eliades Ochoa - Piste 5 (16).mp3
+renommé : Moriarty - Piste 5 (18).mp3
+renommé : Susana Baca - Piste 5 (19).mp3
+renommé : Ray Charles - Piste 5 (2) (2).mp3
+renommé : Son del Salon - Piste 5 (20).mp3
+renommé : Sonny Rollins - Piste 5 (21).mp3
+renommé : Mannick et Jo - Piste 5 (3).mp3
+renommé : Dido - Piste 5 (5).mp3
+renommé : Eliades Ochoa - Piste 5 (6).mp3
+renommé : Cuba - Piste 5 (7).mp3
+renommé : Ignacio Piñeiro - Piste 5 (8).mp3
+renommé : Raul Paz - Piste 5 (9).mp3
+renommé : Abir Nasraoui - Piste 6 (10).mp3
+renommé : Hermanas Ferrin - Piste 6 (12).mp3
+renommé : Diego Pelaez - Piste 6 (13).mp3
+renommé : Eliades Ochoa - Piste 6 (14).mp3
+renommé : Ray Charles - Piste 6 (15).mp3
+renommé : Moriarty - Piste 6 (16).mp3
+renommé : Susana Baca - Piste 6 (17).mp3
+renommé : Roberto Fonseca - Piste 6 (18).mp3
+renommé : Sonny Rollins - Piste 6 (19).mp3
+renommé : Son del Salon - Piste 6 (2) (2).mp3
+renommé : Wanted men - Piste 6 (2) (3).mp3
+renommé : Mannick et Jo - Piste 6 (3).mp3
+renommé : Nana - Piste 6 (5).mp3
+renommé : Eliades Ochoa - Piste 6 (6).mp3
+renommé : Cuba - Piste 6 (7).mp3
+renommé : Guillermo Portabales - Piste 6 (8).mp3
+renommé : Raul Paz - Piste 6 (9).mp3
+renommé : Abir Nasraoui - Piste 7 (10).mp3
+renommé : Son del Salon - Piste 7 (11).mp3
+renommé : Roberto Fonseca - Piste 7 (12).mp3
+renommé : Wanted men - Piste 7 (13).mp3
+renommé : Hermanas Ferrin - Piste 7 (14).mp3
+renommé : Lassigue Bendthaus - Piste 7 (15).mp3
+renommé : Eliades Ochoa - Piste 7 (16).mp3
+renommé : Ray Charles - Piste 7 (18).mp3
+renommé : Moriarty - Piste 7 (19).mp3
+renommé : Susana Baca - Piste 7 (20).mp3
+renommé : Sonny Rollins - Piste 7 (21).mp3
+renommé : Mannick et Jo - Piste 7 (3).mp3
+renommé : Nana - Piste 7 (5).mp3
+renommé : Eliades Ochoa - Piste 7 (6).mp3
+renommé : Cuba - Piste 7 (7).mp3
+renommé : Sexteto Habanero - Piste 7 (8).mp3
+renommé : Raul Paz - Piste 7 (9).mp3
+renommé : Abir Nasraoui - Piste 8 (11).mp3
+renommé : Roberto Fonseca - Piste 8 (12).mp3
+renommé : Hermanas Ferrin - Piste 8 (13).mp3
+renommé : Fantastic Plastic Machine - Piste 8 (14).mp3
+renommé : Eliades Ochoa - Piste 8 (15).mp3
+renommé : Ray Charles - Piste 8 (17).mp3
+renommé : Moriarty - Piste 8 (18).mp3
+renommé : Susana Baca - Piste 8 (19).mp3
+renommé : Son del Salon - Piste 8 (20).mp3
+renommé : Wanted men - Piste 8 (21).mp3
+renommé : Mannick et Jo - Piste 8 (3).mp3
+renommé : Nana - Piste 8 (5).mp3
+renommé : Eliades Ochoa - Piste 8 (6).mp3
+renommé : Cuba - Piste 8 (7).mp3
+renommé : Septeto Nacional de Ignacio Piñeiro - Piste 8 (8).mp3
+renommé : Raul Paz - Piste 8 (9).mp3
+renommé : Abir Nasraoui - Piste 9 (10).mp3
+renommé : Roberto Fonseca - Piste 9 (11).mp3
+renommé : Hermanas Ferrin - Piste 9 (12).mp3
+renommé : Fun Lovin' Criminals - Piste 9 (13).mp3
+renommé : Eliades Ochoa - Piste 9 (14).mp3
+renommé : Ray Charles - Piste 9 (16).mp3
+renommé : Moriarty - Piste 9 (17).mp3
+renommé : Susana Baca - Piste 9 (18).mp3
+renommé : Son del Salon - Piste 9 (19).mp3
+renommé : Wanted men - Piste 9 (20).mp3
+renommé : Mannick et Jo - Piste 9 (3).mp3
+renommé : Nana - Piste 9 (5).mp3
+renommé : Eliades Ochoa - Piste 9 (6).mp3
+renommé : Cuba - Piste 9 (7).mp3
+renommé : Septeto Turquino - Piste 9 (8).mp3
+renommé : Raul Paz - Piste 9 (9).mp3
+renommé : Axel Bauer avec Zazie - À ma place.mp3
+renommé : Bad Bunny - Me Porto Bonito.mp3
+renommé : Bakuleye - Algo Mas.mp3
+renommé : Mo' Horizons - Brasil.mp3
+renommé : Tanga Chiks - Brazil Over Zurich.mp3
+renommé : Side Stepper - Chévere.mp3
+renommé : Leyanis López - Como la Mariposa.mp3
+renommé : Engelbert Humperdinck - Cuando Cuando Cuando.mp3
+renommé : Los Bandoleros del Norte - El Tiburon.mp3
+renommé : Gustavo Rodriguez - Eres Todo Para Mi.mp3
+renommé : Shazz - Hermosa Maria.mp3
+renommé : Russ Gabriel - Jelba.mp3
+renommé : Igor - La Barriolita [Carlos Campos Remix].mp3
+renommé : César del Rio - Luna Latina.mp3
+renommé : Guayacan - Mi Billette.mp3
+renommé : The Boyz from Brazil - O Nosso Amor.mp3
+renommé : Tito Rojas - Por Esa Mujer.mp3
+renommé : Los Niños de Sara - Romance Anonimo.mp3
+renommé : Carlos Campos - Salsa Tronic.mp3
+renommé : Spiritual Vibes - Salsa de Cuba.mp3
+renommé : Puerto Rican Power Orchestra - Se Acabo.mp3
+renommé : Mayombe - Solito Me Dejo.mp3
+renommé : The Goodfellas - Soul Heaven [Pasta Boyz Latino Mix].mp3
+renommé : Grupo Batuque - Taruma.mp3
+renommé : Haitiando - Ti Razé.mp3
+renommé : Awa Band - Timba.mp3
+renommé : Rapsodia - Tu Mi Amor.mp3
+renommé : Afro Cuban Jazz Project - Tu Mi Delirio.mp3
+renommé : Strunz & Farah - Twilight at the Zuq.mp3
+renommé : Fluide - Você É O Meu Amor.mp3
+renommé : De Knight Freedman - Rock around the clock (2).m4a
+renommé : Bill Haley & the Comets - Rock around the clock.m4a
+renommé : Bill Haley & the Comets - See you later Alligator.m4a
+renommé : Billy ze Kid - O C B.m4a
+renommé : Bob Marley & The Wailers - Africa Unite.mp3
+renommé : Bob Marley & The Wailers - Buffalo Soldier.mp3
+renommé : Bob Marley & the Wailers - Concrete jungle.mp3
+renommé : Bob Marley & the Wailers - Exodus.mp3
+renommé : Bob Marley & The Wailers - I Shot The Sheriff.mp3
+renommé : Bob Marley & The Wailers - Is This Love.mp3
+renommé : Bob Marley & the Wailers - Is this love.mp3
+renommé : Bob Marley & the Wailers - Jamming.mp3
+renommé : Bob Marley & the Wailers - Kinky reggae.mp3
+renommé : Bob Marley & the Wailers - Lively up yourself.mp3
+renommé : Bob Marley & The Wailers - Natural Mystic.mp3
+renommé : Bob Marley & the Wailers - Positive vibration.mp3
+renommé : Bob Marley & the Wailers - Punky reggae party.mp3
+renommé : Bob Marley & the Wailers - Rat race.mp3
+renommé : Bob Marley & the Wailers - Rebel music.mp3
+renommé : Bob Marley & The Wailers - Redemption Song.mp3
+renommé : Bob Marley & The Wailers - Roots, Rock, Reggae.mp3
+renommé : Bob Marley & The Wailers - Satisfy My Soul.mp3
+renommé : Bob Marley & The Wailers - So Much Trouble In The World.mp3
+renommé : Bob Marley & The Wailers - Stir It Up.mp3
+renommé : Bob Marley & The Wailers - Sun Is Shining.mp3
+renommé : Bob Marley & the Wailers - The heathen.mp3
+renommé : Bob Marley & The Wailers - Waiting In Vain.mp3
+renommé : Bob Marley & the Wailers - War No more trouble.mp3
+renommé : Ann Lee - 2 times.mp3
+renommé : Robert Miles - Children.mp3
+renommé : 49ers - Die Walkure.mp3
+renommé : Lady - Easy love.mp3
+renommé : Double Dee - Found love.mp3
+renommé : Gala - Free from desire.mp3
+renommé : Real Joy - La danse d'Hélène.mp3
+renommé : Juice T - Love U for life.mp3
+renommé : Los del Mar - Macarena.mp3
+renommé : Capella - Move on baby.mp3
+renommé : Bass Bumpers - Move to the rythm.mp3
+renommé : Blue Boy - Remember me.mp3
+renommé : East Side Beat - Ride like the wind.mp3
+renommé : Whigfield - Saturday night.mp3
+renommé : Cunnie Williams - Saturday.mp3
+renommé : Robin S - Show me love.mp3
+renommé : Dr ALban - Sing Hallelujah.mp3
+renommé : Playahitty - Summer is magic.mp3
+renommé : Astrud Gilberto - A felicidade.mp3
+renommé : Bob Brookmeyer - Agua de beber (2).mp3
+renommé : Sergio Mendes Trio - Agua de beber.mp3
+renommé : Oscar Peterson Trio - Aguas de marca.mp3
+renommé : Joe Pass - Ana Luiza.mp3
+renommé : Luiz Bonfá - Belem.mp3
+renommé : Elsie Bianchi - Berimbau.mp3
+renommé : Klaus Doldinger - Bonita.mp3
+renommé : Antonio Carlos Jobim - Bridges.mp3
+renommé : Bob Brookmeyer - Chega de saudade (2).mp3
+renommé : Tamba Trio - Chega de saudade.mp3
+renommé : Klaus Doldinger - Consolacao.mp3
+renommé : Tamba Trio - Corcovado.mp3
+renommé : Astrud Gilberto - Cried cried.mp3
+renommé : Edú Lobo - Demais.mp3
+renommé : Klaus Doldinger - Dindi (2).mp3
+renommé : Sylvia Telles - Ela e carioca.mp3
+renommé : Sergio Mendes Trio - Este seu olhar.mp3
+renommé : Baden Powell - Estrada do sol.mp3
+renommé : Laurindo Almeida; Stan Getz - Eu mao exito sem voce.mp3
+renommé : J.T. Meirelles - Eu sei que vou te amar.mp3
+renommé : Baden Powell - Fechada pra balanca.mp3
+renommé : J.T. Meirelles - Garota de Ipanema.mp3
+renommé : Elsie Bianchi - Hora da razao.mp3
+renommé : Elsie Bianchi - How insensitive (2).mp3
+renommé : Tamba Trio - How insensitive.mp3
+renommé : Art Van Damme - Ligia.mp3
+renommé : Coleman Hawkins - Luiza (2).mp3
+renommé : Sylvia Telles - Luiza.mp3
+renommé : Coleman Hawkins - Manha de carnaval.mp3
+renommé : Coleman Hawkins - Mas que nada.mp3
+renommé : J.T. Meirelles - Meditacao.mp3
+renommé : Astrud Gilberto - Meu juramento.mp3
+renommé : Luiz Bonfá - Miss Universo.mp3
+renommé : Oscar Peterson Trio - Modinha.mp3
+renommé : Bob Brookmeyer - Na casa do seu humberto.mp3
+renommé : Sergio Mendes Trio - O Barquinho.mp3
+renommé : Art Van Damme - O samba da minha terra.mp3
+renommé : Edú Lobo - Olha Maria.mp3
+renommé : Oscar Peterson Trio - Once I loved.mp3
+renommé : Sylvia Telles - Pra dizer adeus.mp3
+renommé : Coleman Hawkins - Praias desertas.mp3
+renommé : Art Van Damme - Primavera.mp3
+renommé : J.T. Meirelles - Que maravilha.mp3
+renommé : Edú Lobo - Que pena.mp3
+renommé : Joe Pass - Samba da volta.mp3
+renommé : Ella Fitzgerald - Samba de Orly.mp3
+renommé : Luiz Bonfá - Samba de duas notas.mp3
+renommé : Antonio Carlos Jobim - Samba de uma nota so.mp3
+renommé : Sergio Mendes Trio - Samba de una nota so.mp3
+renommé : Astrud Gilberto - Samba do aviao.mp3
+renommé : Edú Lobo - Saudade vem correndo.mp3
+renommé : Tamba Trio - So danco samba.mp3
+renommé : Ella Fitzgerald - So tinha de ser com voce.mp3
+renommé : Joe Pass - Surfboard.mp3
+renommé : Bob Brookmeyer - Tarde em itapoa.mp3
+renommé : Ella Fitzgerald - Telefone.mp3
+renommé : Oscar Peterson Trio - Tema de amor Gabriela.mp3
+renommé : Art Van Damme - Triste (2).mp3
+renommé : Luiz Bonfá - Triste (3).mp3
+renommé : Klaus Doldinger - Triste.mp3
+renommé : Ella Fitzgerald - Tristeza.mp3
+renommé : Sylvia Telles - Upa neguinho.mp3
+renommé : Baden Powell - Vivo sonhando.mp3
+renommé : Baden Powell - Vou deitar e rolar.mp3
+renommé : Laurindo Almeida; Stan Getz - Wave.mp3
+renommé : Joe Pass - Ze.mp3
+renommé : Tito Puente & His Orchestra - 3 D Mambo [Instrumental].mp3
+renommé : ORQUESTA RIVERSIDE - AHORA SI TENGO UN AMOR.mp3
+renommé : ORQUESTA RIVERSIDE - ALMA CON ALMA.mp3
+renommé : ORQUESTA RIVERSIDE - ALMA DE MUJER.mp3
+renommé : ORQUESTA RIVERSIDE - ASI TAN CIEGAMENTE.mp3
+renommé : ORQUESTA RIVERSIDE - ASIA MENOR.mp3
+renommé : Machito - Adiós.mp3
+renommé : Tito Rodriguez & His Orchestra - Agua Con Azucar.mp3
+renommé : Tito Puente & His Orchestra - Agua Limpia Todo.mp3
+renommé : Orquesta Aragón - Al Vaiven de Mi Carreta.mp3
+renommé : Machito - Amalia los Invita.mp3
+renommé : Tito Rodriguez & His Orchestra - Asi, Asi [Mambo Cha Cha Chá].mp3
+renommé : Machito - Ay Que Mate.mp3
+renommé : ORQUESTA RIVERSIDE - BANES.mp3
+renommé : ORQUESTA RIVERSIDE - BARACOA.mp3
+renommé : Tito Rodriguez & His Orchestra - Baranga [Graguancó].mp3
+renommé : Tito Rodriguez & His Orchestra - Barito.mp3
+renommé : Machito - Bee Ree Bee Kym Bee.mp3
+renommé : Machito & His Afro Cubans - Bella Mora.mp3
+renommé : Pérez Prado - Besame Mucho.mp3
+renommé : Orquesta Aragón - Bodeguero.mp3
+renommé : Machito - Bongo Fiesta.mp3
+renommé : Beny Moré - Bonito y Sabroso.mp3
+renommé : ORQUESTA RIVERSIDE - CACHITA.mp3
+renommé : ORQUESTA RIVERSIDE - CAUMBIA.mp3
+renommé : ORQUESTA RIVERSIDE - CHA CHA CHA MELODICO.mp3
+renommé : Cuarteto d'Aida - Cachita.mp3
+renommé : Orquesta Aragón - Calculadora.mp3
+renommé : Machito - Carambola [Live].mp3
+renommé : Cuarteto d'Aida - Cariñito Azucarado.mp3
+renommé : Pérez Prado - Cerezo Rosa.mp3
+renommé : Tito Rodriguez & His Orchestra - Cha Cha Cha Para Ti.mp3
+renommé : Hector Rivera - Cielito.mp3
+renommé : Tito Rodriguez & His Orchestra - Claves for Mambo (Instrumental) [Mambo Jazz].mp3
+renommé : Beny Moré - Come Fue.mp3
+renommé : Beny Moré - Compay José.mp3
+renommé : Tito Puente & His Orchestra - Complicación.mp3
+renommé : Machito - Contigo en la Distancia.mp3
+renommé : Beny Moré - Corazón Rebelde.mp3
+renommé : Cuarteto d'Aida - Cuando Me Alegro.mp3
+renommé : Tito Puente & His Orchestra - Cuando Te Vea.mp3
+renommé : Pérez Prado - Cucurrucucu Paloma.mp3
+renommé : Orquesta Aragón - Culpable Soy.mp3
+renommé : ORQUESTA RIVERSIDE - DAIQUIRI.mp3
+renommé : Machito - Donde Estabas Tú.mp3
+renommé : ORQUESTA RIVERSIDE - EMPEZO LA MOLIENDA.mp3
+renommé : Tito Puente & His Orchestra - El Cayuco.mp3
+renommé : Tito Rodriguez & His Orchestra - El Guaguanco del Caramelero.mp3
+renommé : Hector Rivera - El Regreso.mp3
+renommé : Orquesta Aragón - Enfermo.mp3
+renommé : Pérez Prado - Espérame en el Cielo.mp3
+renommé : Orquesta Aragón - Espíritu Burlón.mp3
+renommé : Tito Puente & His Orchestra - Estoy Siempre Junto a Ti.mp3
+renommé : Orquesta Aragón - Fantasmas.mp3
+renommé : Beny Moré - Francisco Guayabal.mp3
+renommé : Machito - Freezelandia.mp3
+renommé : Pérez Prado - Frenesi.mp3
+renommé : Orquesta Aragón - Gloria Eres Tú.mp3
+renommé : Pérez Prado - Granada.mp3
+renommé : Tito Rodriguez & His Orchestra - Guaguanco Bonito.mp3
+renommé : Machito - Hay Que Recordar.mp3
+renommé : Pérez Prado - Historia de un Amor.mp3
+renommé : Machito - Holiday Mambo [Live].mp3
+renommé : Tito Puente & His Orchestra - Hong Kong Mambo.mp3
+renommé : Hector Rivera - La Boa.mp3
+renommé : Beny Moré - La Culebra.mp3
+renommé : Hector Rivera - La Pachanga.mp3
+renommé : Cuarteto d'Aida - Las Mulatas del Cha Cha Cha.mp3
+renommé : Tito Puente & His Orchestra - Llego Mijan.mp3
+renommé : Tito Rodriguez & His Orchestra - Los Cacos Delamor [Son Cha Cha Chá].mp3
+renommé : Pérez Prado - Lupita.mp3
+renommé : ORQUESTA RIVERSIDE - MAMBO EN FA.mp3
+renommé : ORQUESTA RIVERSIDE - MOCAMBO.mp3
+renommé : ORQUESTA RIVERSIDE - MONDONGO.mp3
+renommé : Hector Rivera - Magic Is the Moonlight.mp3
+renommé : Tito Puente & His Orchestra - Mambo Gozón.mp3
+renommé : Machito - Mambo Inn [Live].mp3
+renommé : Machito & His Afro Cubans - Mambo Mucho Mambo.mp3
+renommé : Pérez Prado - Mambo No. 5.mp3
+renommé : Pérez Prado - Mambo No. 8.mp3
+renommé : Machito - Mambo a la Savoy.mp3
+renommé : Pérez Prado - Mambo del Politecnico.mp3
+renommé : Beny Moré - Manigua.mp3
+renommé : Beny Moré - Maracaibo Oriental.mp3
+renommé : Pérez Prado - Maria Bonita.mp3
+renommé : Cuarteto d'Aida - Matilda.mp3
+renommé : Hector Rivera - Me Voy Pa Moron.mp3
+renommé : Tito Puente & His Orchestra - Mi Chiquita Quiere Bembe.mp3
+renommé : Hector Rivera - Mi Panchaga.mp3
+renommé : Beny Moré - Mucho Corazon.mp3
+renommé : Tito Rodriguez & His Orchestra - My Tobi's Blues [Cha Cha Chá Blues].mp3
+renommé : ORQUESTA RIVERSIDE - NO LO DIGAS.mp3
+renommé : Machito - Negro Nanamboro.mp3
+renommé : Cuarteto d'Aida - No Se Que Voy a Hacer (2).mp3
+renommé : Cuarteto d'Aida - No Se Que Voy a Hacer.mp3
+renommé : Orquesta Aragón - No Te Vuelvas Loco.mp3
+renommé : Orquesta Aragón - Noche de Farra.mp3
+renommé : Cuarteto d'Aida - Nocturno Antillano.mp3
+renommé : Machito; Mitch Miller - Oboe Mambo.mp3
+renommé : Beny Moré - Oh Vida.mp3
+renommé : Cuarteto d'Aida - Oye Mi Ritmo.mp3
+renommé : ORQUESTA RIVERSIDE - PENTHOUSE MAMBO.mp3
+renommé : Beny Moré - Pachito E' Ché.mp3
+renommé : Pérez Prado - Peanut Vendor (El Manisero).mp3
+renommé : Hector Rivera - Petite.mp3
+renommé : Plusieurs - Piste 1.mp3
+renommé : Plusieurs - Piste 10.mp3
+renommé : Plusieurs - Piste 11.mp3
+renommé : Plusieurs - Piste 12.mp3
+renommé : Plusieurs - Piste 13.mp3
+renommé : Plusieurs - Piste 14.mp3
+renommé : Plusieurs - Piste 15.mp3
+renommé : Plusieurs - Piste 16.mp3
+renommé : Plusieurs - Piste 17.mp3
+renommé : Plusieurs - Piste 18.mp3
+renommé : Plusieurs - Piste 19.mp3
+renommé : Plusieurs - Piste 2.mp3
+renommé : Plusieurs - Piste 20.mp3
+renommé : Plusieurs - Piste 21.mp3
+renommé : Plusieurs - Piste 22.mp3
+renommé : Plusieurs - Piste 23.mp3
+renommé : Plusieurs - Piste 24.mp3
+renommé : Plusieurs - Piste 25.mp3
+renommé : Plusieurs - Piste 26.mp3
+renommé : Plusieurs - Piste 3.mp3
+renommé : Plusieurs - Piste 4.mp3
+renommé : Plusieurs - Piste 5.mp3
+renommé : Plusieurs - Piste 6.mp3
+renommé : Plusieurs - Piste 7.mp3
+renommé : Plusieurs - Piste 8.mp3
+renommé : Plusieurs - Piste 9.mp3
+renommé : Cuarteto d'Aida - Profecia.mp3
+renommé : ORQUESTA RIVERSIDE - QUE LIO TIO.mp3
+renommé : Beny Moré - Que Bueno Baila Usted.mp3
+renommé : Machito - Que Me Falta.mp3
+renommé : Pérez Prado - Que Rico el Mambo.mp3
+renommé : Tito Rodriguez & His Orchestra - Rico Rica Cha [Cha Cha Mambo].mp3
+renommé : Orquesta Aragón - Ritmo de Azucar.mp3
+renommé : Beny Moré - Rumberos de Ayer.mp3
+renommé : ORQUESTA RIVERSIDE - SANTIAGUERA.mp3
+renommé : ORQUESTA RIVERSIDE - SAX CANTABILE.mp3
+renommé : ORQUESTA RIVERSIDE - SIN ESPERANZAS ESTOY.mp3
+renommé : Pérez Prado - Sabor a Mi.mp3
+renommé : Tito Rodriguez & His Orchestra - Sabroso Mambo.mp3
+renommé : Orquesta Aragón - Sabrosona.mp3
+renommé : Tito Puente & His Orchestra - Saca Tu Mujer.mp3
+renommé : Machito - Sambia.mp3
+renommé : Beny Moré - Samta Isabel de Las Lajas.mp3
+renommé : Orquesta Aragón - Señor Juez.mp3
+renommé : Orquesta Aragón - Suavecito.mp3
+renommé : Hector Rivera - Sweet Pie.mp3
+renommé : Machito - Sí Sí No No.mp3
+renommé : Cuarteto d'Aida - Tabaco Verde.mp3
+renommé : Pérez Prado - The Flight of the Bumblebee.mp3
+renommé : Tito Rodriguez & His Orchestra - The Sweetness of You (Instrumental) [Bolero Cha Cha Chá].mp3
+renommé : Tito Rodriguez & His Orchestra - This Is Mambo.mp3
+renommé : Orquesta Aragón - Tiñosos.mp3
+renommé : Tito Rodriguez & His Orchestra - Todo Es Cha Cha Cha.mp3
+renommé : Cuarteto d'Aida - Totiri Mondachi.mp3
+renommé : Beny Moré - Tu Me Sabes Comprender.mp3
+renommé : Hector Rivera - Tu Pollito.mp3
+renommé : Hector Rivera - Tumba Que Tumba.mp3
+renommé : ORQUESTA RIVERSIDE - UN BESITO POR TELEFONO.mp3
+renommé : Hector Rivera - Una Pachanga.mp3
+renommé : Tito Puente & His Orchestra - Varsity Drag [Mambo].mp3
+renommé : Beny Moré - Y Hoy Como Ayer.mp3
+renommé : Cuarteto d'Aida - Ya No Me Quieres.mp3
+renommé : Tito Rodriguez & His Orchestra - Yambere [Guaguancó Ññigo].mp3
+renommé : Cuarteto d'Aida - Yenyere Cumae' El Bom Bom de Elena.mp3
+renommé : Orquesta Aragón - Yo Tengo una Muñeca.mp3
+renommé : Orlando Morais, Maria Bethania - A Montanha e a Chuva.mp3
+renommé : Willie Colon & Hector Lavoe - Abuelita.mp3
+renommé : Compay Segundo - Ahora Me Da Pena.mp3
+renommé : Sonora Del Sol - Al Vaiven de Mi Carreta.mp3
+renommé : Johnny Pacheco - Anoranzas.mp3
+renommé : Maria Bethana - Anos Dourados.mp3
+renommé : Tito Puente - Arrollando.mp3
+renommé : Tito Puente, Celia Cruz - Ay Mi Cuba.mp3
+renommé : Fania All Stars - Bamboleo.mp3
+renommé : Las Perlas del Son - Besame Mucho.mp3
+renommé : Eddie Palmieri - Bilongo.mp3
+renommé : Celia Cruz - Bongo.mp3
+renommé : Los Zafrios - Bossa Cubana.mp3
+renommé : Celia Cruz - Cachunga.mp3
+renommé : Eddie Palmieri - Cafe.mp3
+renommé : La Ritmo Oriental - Canto de Felicidad.mp3
+renommé : Adalberto Alvarez - Champu de Amor.mp3
+renommé : Cuarteto Patria - Chan Chan.mp3
+renommé : Willie Colon - Che Che Cole.mp3
+renommé : Pancho Cataneo, Los Cubaztecas - Come Candela.mp3
+renommé : Antonio Carlos Jobim, Muicha - Comigo e Assim.mp3
+renommé : Celia Cruz, Ray Barretto, Adalberto Santiago - Debes Cellar.mp3
+renommé : Los Van Van - Deja la Boberia.mp3
+renommé : Willy Deville - Demasiado Corazon (live).mp3
+renommé : Irakere - Dile A Catalina (2 3 clave, Tanz Tempo).mp3
+renommé : Fania All Stars - Dime Que Te Passa.mp3
+renommé : Orlando Morais & Caetano Veloso - Divinamento Nua, A Lua.mp3
+renommé : Sonora Del Sol - El Carretero.mp3
+renommé : Eddie Palmieri - El Cuarto.mp3
+renommé : Johnny Pacheco - El Esencia del Guaguanco.mp3
+renommé : Orchestra Harlow - El Malecon.mp3
+renommé : Hector Casanova - El Montunero.mp3
+renommé : Ismael Rivera - El Negro Bembon.mp3
+renommé : Ray Barretto - El Nuevo Barretto (cha cha cha).mp3
+renommé : Los Van Van - Eso Que Anda.mp3
+renommé : La Lupe - Fever.mp3
+renommé : Orlando Morais - Futebol.mp3
+renommé : Padre Miguel & Drums Society - Gold Banana.mp3
+renommé : Compay Segundo - Guananey.mp3
+renommé : Celia Cruz - Guantanamera.mp3
+renommé : Sonora Del Sol - Guantaque Campesino.mp3
+renommé : Carlos Puebla - Hasta Siempre.mp3
+renommé : Willy Deville - Hey Joe.mp3
+renommé : The Afro Cuban All Stars - Huellas del Pasado.mp3
+renommé : Antonio Carlos Jobim - Incerteza.mp3
+renommé : Ray Barretto - Indestructible.mp3
+renommé : Fania All Stars - Jalin Pachanga.mp3
+renommé : Compay Segundo - Juramento (2).mp3
+renommé : Compay Segundo - La Juma de Ayer.mp3
+renommé : Africando - La Vie en Rose.mp3
+renommé : Trio Matamoros - Lagrimas Negras.mp3
+renommé : Ismael Rivera - Las Caras Lindas.mp3
+renommé : Fania All Stars - Mama Guela.mp3
+renommé : Gilberto Gil - Mar de Copacabana.mp3
+renommé : Claudia - Mas Que Nada.mp3
+renommé : Hector Lavoe - Mi Gente.mp3
+renommé : Pete Rodriguez - Mi Negra Mariana.mp3
+renommé : Adalberto Alvarez - Mi Veneracion.mp3
+renommé : Ray Barretto - Mirame de Frente.mp3
+renommé : Celia Cruz & Ray Barretto - No Me Cambie Camino.mp3
+renommé : NG La Banda - No Te Compliques.mp3
+renommé : Joao Bosco - O Bedado e a Equilibrista.mp3
+renommé : Tito Puente - Oye Como Va.mp3
+renommé : Justo Betancourt - Pa Bravo Yo.mp3
+renommé : Ray De La Paz - Pan con Bacalao.mp3
+renommé : Ruben Blades - Para Ser Rumbero.mp3
+renommé : Tito Puento, La Lupe - Pata Pata.mp3
+renommé : Ruben Blades - Pedro Navaja.mp3
+renommé : Adalberto Alvarez - Por Eso Te Llaman Gil.mp3
+renommé : Gilberto Gil - Procissao.mp3
+renommé : Los Van Van - Que Palo Es Ese.mp3
+renommé : Ray Barretto - Quitate la Mascara.mp3
+renommé : Tito Puente - Ran Kan Kan.mp3
+renommé : Gilberto Gil - Roda.mp3
+renommé : Fatal Mambo - Rumbagitation.mp3
+renommé : Celia Cruz - Rumbanacoa.mp3
+renommé : Caetano Veloso - Samba Em Paz.mp3
+renommé : Rosa Passos & Emilio Santiago - Samba Sem Vocé.mp3
+renommé : Fania All Stars - Sandungera.mp3
+renommé : NG La Banda - Santa Palabra.mp3
+renommé : Orchestre Barreto - Si Te Vas.mp3
+renommé : Fania All Stars, Hector Lavoe - Siento.mp3
+renommé : La Ritmo Oriental - Sigue Siendo el Mejor.mp3
+renommé : Los Van Van - Solo Hay Un Van Van.mp3
+renommé : Mario Bauza & His Afro Cuban Orchestra - Son Cubano (Yo Soy el Son Cubano).mp3
+renommé : Johnny Colon - Son Montuno.mp3
+renommé : Cuarteto Patria, Manu Dibango - Son de la Loma.mp3
+renommé : Ritchie Ray & Bobby Cruz - Sonido Bestial.mp3
+renommé : Manu Dibango & Fania All Stars - Soul Makossa (Live).mp3
+renommé : Silvia Torres - Take Sarava.mp3
+renommé : Juan Carlos Caceres - Tango Negro.mp3
+renommé : Ng La Banda - Te Confunde.mp3
+renommé : Astrud Gilberto - The Girl from Ipanema.mp3
+renommé : Adalberto Alvarez - Uno Nunca Sabe.mp3
+renommé : Miucha Chico Buarque & Antonio Carlos Jobim - Vai Levando.mp3
+renommé : Eduardo Vals - Veinte Anos.mp3
+renommé : Gilberto Gil - Vida.mp3
+renommé : Flavio Faria - Wave.mp3
+renommé : Maria Bethania - X do Problema.mp3
+renommé : Justo Betancourt - Yo Sin Ti.mp3
+renommé : AMOR LOCO AMOR - ALEXANDRA REYES Y RICARDO NELSON.mp3
+renommé : Elis Regina - Aguas De Marco.mp3
+renommé : Gal Costa - Aquarela Do Brasil.mp3
+renommé : Stan Getz & Joao Gilberto & Astrud Gilberto - Corcovado (Quiet nights Of Quiet Stars).mp3
+renommé : SI TU VAS A RIO - DARIO MORENO.mp3
+renommé : E O TCHAN - E O TCHAN.mp3
+renommé : Los Incas - El Condor Pasa.mp3
+renommé : NO SERARAR - FRANKY VARGAS.mp3
+renommé : CHICLETE COM BANANA - GILBERTO GIL.mp3
+renommé : Los Machucambos - Guantanamera.mp3
+renommé : CARNAVALERA - HAVANA DELIRIO (2).mp3
+renommé : CASINO - HAVANA DELIRIO.mp3
+renommé : PARA LA GENTE QUE BAILAR - HAVANA MAMBO.mp3
+renommé : DROBA A LINGUA (BOTO COR DE ROSA EM RAMOS) - JOAO BOSCO.mp3
+renommé : MEDLEY - JORDE BEN.mp3
+renommé : WAHRANE - KHALED.mp3
+renommé : RAPAZ DE BEM - LALO SCHIFRIN.mp3
+renommé : PEPITO - LOS MACHUCAMBOS.mp3
+renommé : Ben Sa Tumba & son orchestre - La Banana.mp3
+renommé : ES EL AMOR - MALOU.mp3
+renommé : MI PRIMER AMOR - MAMBO CON CLASE.mp3
+renommé : ADIOS MAMA - MAMBOMANIA.mp3
+renommé : CALLE LUNA CALLE SOL - MANGU.mp3
+renommé : UMA HISTORIA DE IFA (EJIGBO) - MARGARETH MENZES.mp3
+renommé : SONHO MEU - MARIA BETHANIA & GAL COSTA.mp3
+renommé : TE QUIERO - MICHEL FEAT EL MEDICO.mp3
+renommé : Sergio Mendes & Brasil 66 - Mais Que Nada.mp3
+renommé : Astrud Gilberto - Once I Loved.mp3
+renommé : Cheo Feliciano - Oye Como Va.mp3
+renommé : CORAZON GITANO - PIMPINELA.mp3
+renommé : Celia Cruz - Ritmo De Mi Cuba.mp3
+renommé : Gilberto Gil - Roda (2).mp3
+renommé : DON'T LET ME BE MISUNDERSTOOD - SANTA ESMERALDA.mp3
+renommé : PARIS LATINO - STAR ACADEMY 2.mp3
+renommé : Tania Maria Boto & Helio - Samba De Orly.mp3
+renommé : MAS QUE NADA - TAMBA TRIO.mp3
+renommé : TOQUE DE TIMBALEIRO - TIMBLALADA.mp3
+renommé : PAPI CORAZON - TITO GARCIA.mp3
+renommé : AGUA DE BEBER - TOM JOBIM.mp3
+renommé : CONVERSA DE BOTEQUIM - TRIO ESPERANCA (2).mp3
+renommé : AQUARELA DO BRASIL - TRIO ESPERANCA.mp3
+renommé : Jimmy Smith - The Cat.mp3
+renommé : Stan Getz & Joao Gilberto - The Girl From Ipanema.mp3
+renommé : Baden Powell - Tristeza.mp3
+renommé : Tito Puente - Tumba Tumbador.mp3
+renommé : BATUCADA - WALTER WANDERLEY (2).mp3
+renommé : CRIED, CRIED - WALTER WANDERLEY.mp3
+renommé : EVIL WAYS - WILLIE BOBO.mp3
+renommé : La Lupe - A Beny Moré.mp3
+renommé : Ñico Saquito - Al Vaiven de Mi Carreta.mp3
+renommé : Amor Verdadero - Amor Verdadero.mp3
+renommé : Bola de Nieve - Ay Mama Ines.mp3
+renommé : Orquestra De Julio Cuevas - Camisa Sin Botones.mp3
+renommé : Orquesta Gigante de Chepin - Carolina.mp3
+renommé : Hermahas Ferrin - Caserita Vendo Agua.mp3
+renommé : Eliades Ochoa - Chan Chan [Live].mp3
+renommé : Beny Moré - Cienfuegos.mp3
+renommé : El Gnayabero - Como Baila Marieta.mp3
+renommé : Ibrahim Ferrer - Compositor Confundido (2).mp3
+renommé : Pespito Reyes - Descarga N. 2 [Live].mp3
+renommé : Cachao - Descarga.mp3
+renommé : De Zaza, Camino - Di Cienfuegos Camino de Zaza.mp3
+renommé : Antonio Machin - Dos Gardenias.mp3
+renommé : Sierra Maestra - Dundunbanza.mp3
+renommé : Guillermo Portabales - El Carretero.mp3
+renommé : Los Van Van - Esto Te Pone la Cabeza Mala.mp3
+renommé : Huberal Herrera - La Comparsa.mp3
+renommé : Los Guanches - La Mamaracha.mp3
+renommé : La Vieja Trova Santiaguera - Maria Cristina.mp3
+renommé : Elio Revé Matos - Mi Salsa Tiene.mp3
+renommé : La Familia Valera Miranda - Nengon Para Ti.mp3
+renommé : Compay Segundo - Orgullecida (3).mp3
+renommé : Celia Cruz - Pachito E'ché.mp3
+renommé : Charlie Musselwhite - Que Te Parece Cholita.mp3
+renommé : Carlos Puebla - Si No Fuera Por Emiliana.mp3
+renommé : Albita Rodriguez - Ta Bueno Ya (It's Enough).mp3
+renommé : Machito - Tango.mp3
+renommé : Trio Matamoros - Tuveras.mp3
+renommé : Omara Portuondo - Veinte Anos.mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (10).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (2).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (3).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (4).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (5).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (6).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (7).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (8).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet (9).mp3
+renommé : Michel Galabru et Daniel Prevost - Riquet.mp3
+renommé : David Calzado & La Charanga Habanera - Dime que te quedarás.mp3
+renommé : R.E.M - All the way to Reno.mp3
+renommé : Daniel Powter - Bad day.mp3
+renommé : Moby - Beautiful.mp3
+renommé : KT Tunstall - Blach horse and the cherry tree.mp3
+renommé : Green Day - Boulevard of broken dreams.mp3
+renommé : Linkin Park - Breaking the habit.mp3
+renommé : Raphael - Caravane.mp3
+renommé : Eddie Cochran - Cut accross shorty.mp3
+renommé : Gene Vincent - Dance to the Bop.mp3
+renommé : Ghinzu - Do you read me.mp3
+renommé : Hot Hot Heat - Elevator.mp3
+renommé : Gorillaz - Feel good inc.mp3
+renommé : Wanda Jackson - Fujiyama mama.mp3
+renommé : Carl Perkins - Good rocking tonight.mp3
+renommé : Jerry Lee Lewis - Great balls of fire.mp3
+renommé : My Chemical Romance - Helena.mp3
+renommé : 3 Doors Down - Here without you.mp3
+renommé : Chad Kroeger - Hero.mp3
+renommé : Esquerita - Hole in my heart.mp3
+renommé : Nickelback - How you remind me.mp3
+renommé : Staind - It's been a while.mp3
+renommé : Eddie Cochran - Jeannie.mp3
+renommé : Caesars - Jerk it out.mp3
+renommé : Chuck Berry - Johnny B. Goode.mp3
+renommé : Louis Prima - Just a gigolo.mp3
+renommé : Little Richard - Lang tall Sally.mp3
+renommé : Porcupine Tree - Lazarus.mp3
+renommé : The Servant - Liquefy.mp3
+renommé : Rob Thomas - Lonely no more.mp3
+renommé : Jet - Look what you've done.mp3
+renommé : Little Richard - Lucille.mp3
+renommé : Mickey 3D - Matador.mp3
+renommé : Hard Fi - Move on now.mp3
+renommé : Avril Lavigne - My happy ending.mp3
+renommé : Embrace - My weakness is none of your business.mp3
+renommé : Bill Haley & the Comets - Rock around the clock.mp3
+renommé : Gene Vincent - Rockie road blues.mp3
+renommé : Bill Haley & the Comets - See you later Alligator.mp3
+renommé : The Shadows - Shadoogie.mp3
+renommé : Johnny Kid and the Pirates - Shakin' all over.mp3
+renommé : Five Keys - She's the most.mp3
+renommé : Simple Plan - Shut Up!.mp3
+renommé : Muse - Sing for absolution.mp3
+renommé : The Killers - Somebody told me.mp3
+renommé : Eddie Cochran - Something else.mp3
+renommé : Placebo - Special K.mp3
+renommé : Ash - Starcrossed.mp3
+renommé : Eddie Cochran - Sweetie Pie.mp3
+renommé : Daft Punk - Technologic.mp3
+renommé : The Verve - The drugs don't work.mp3
+renommé : Hoobastank - The reason.mp3
+renommé : Vince TAylor - Twenty flight rock.mp3
+renommé : Ana Johnson - We are.mp3
+renommé : The Calling - Wherever you will go.mp3
+renommé : Garbage - Why do you love me.mp3
+renommé : Eskobar - You got me.mp3
+renommé : James Blunt - You're beautiful.mp3
+renommé : P.O.D - Youth of the Nation.mp3
+renommé : John Butler Trio - Zebra.mp3
+renommé : The Futureheads - hounds of love.mp3
+renommé : Dub FX feat. Mr. Woodnote & Flower Fairy - Dub FX 18_04_2009 'Flow' feat. Woodnote.mp3
+renommé : Diana Fuentes, El Micha - Canción Bonita.mp3
+renommé : Elito Reve - Agua pa' Yemaya.mp3
+renommé : Elito Reve Jr De que Estamos Hablando 2010 - Cubamemucho.mp3
+renommé : Elito Reve - El Chu Chu Chu.mp3
+renommé : Elito Revé Jr & su Charangón - El Jala Jala.mp3
+renommé : Elito Revé Jr & su Charangón - El Negocio.mp3
+renommé : Elito Revé Jr & su Charangón - El Nombrecito.mp3
+renommé : Elito Reve ft Roberton - El jonron (2).mp3
+renommé : Elito Reve ft Roberton - El jonron.mp3
+renommé : Elito Revé Jr & su Charangón - Esa soy Yo.mp3
+renommé : Elito Revé Jr & su Charangón - Intro ''La Aplanadora de Cuba''.mp3
+renommé : ELITO REVE - LA BODA EN BICICLETA.mp3
+renommé : Elito Revé Jr & su Charangón - La Pastilla.mp3
+renommé : Elito Revé Jr & su Charangón - Lo más Pegao.mp3
+renommé : Elito Revé Jr & su Charangón - Maricusa.mp3
+renommé : Elito Revé Jr & su Charangón - No me da la Gana.mp3
+renommé : Elito Revé Jr & su Charangón - Todo lo que Sube, tiene que Caer.mp3
+renommé : Elito Revé Jr & su Charangón - Ya no tiene Bala.mp3
+renommé : Emir Kusturica - Bubamara.mp3
+renommé : Emir Kusturica - Devil in the Business Class.mp3
+renommé : Emir Kusturica - Drang Nach Osten.mp3
+renommé : Emir Kusturica - Fatal Wounds.mp3
+renommé : Emir Kusturica - Introduction for Romeo.mp3
+renommé : Emir Kusturica - Introduction of the Orchestra.mp3
+renommé : Emir Kusturica - Ja Violim Te Jos.mp3
+renommé : Emir Kusturica - Judge Plays Boccherini Minuet.mp3
+renommé : Emir Kusturica - Meine Stadt.mp3
+renommé : Emir Kusturica - Pitbull Terrier.mp3
+renommé : Emir Kusturica - Upside Down.mp3
+renommé : Emir Kusturica - Vasja.mp3
+renommé : Emir Kusturica - Wanted Man.mp3
+renommé : Emir Kusturica - Was Romeo Really a Jerk.mp3
+renommé : Emir Kusturica - When Life Was a Miracle.mp3
+renommé : Various - Barbarito Diez Lagrimas negras.mp3
+renommé : Various - Benny More Bueno, bonito y sabroso.mp3
+renommé : Various - Chano Pozo Rumba con swing.mp3
+renommé : Various - Compay Segundo Macusa.mp3
+renommé : Various - Eddie Palmieri Cafe.mp3
+renommé : Various - Jovanes del hierro Son salsa.mp3
+renommé : Various - Los Cubaztecas El beso.mp3
+renommé : Various - Los Cubaztecas Ritmo de oro.mp3
+renommé : Various - Los mas famosas de Cuba Guantanamera.mp3
+renommé : Various - Miguelito Cuni y el Conjunto Chappotin La Guarapachanga.mp3
+renommé : Various - Omara Portuondo Soy Cubana.mp3
+renommé : Various - Orquesta Reve Suave suavito.mp3
+renommé : Various - Paulito F.G. Hasta Siempre.mp3
+renommé : Various - Pete El Conde Rodriguez I like it like that.mp3
+renommé : Various - Quinteto de la trova De una manera espantosa.mp3
+renommé : Various - Ray Barretto Indestructible.mp3
+renommé : Various - Septeto nacional de Ignacio Pineiro Rumba a los Embale.mp3
+renommé : Various - Tito Puente Oye como va.mp3
+renommé : Various - Tormenta tropical La colegiala.mp3
+renommé : Various - Willie Colon Abuelita.mp3
+renommé : Maikel Blanco y su Salsa Mayor - Deja La Duda.mp3
+renommé : Raúl Paz - Amor Con Amor.mp3
+renommé : Renaud - Manhattan-Kaboul.mp3
+renommé : Rufus - Ain't Nobody.mp3
+renommé : Sergent Garcia - Revolucion (feat. Rassi Hardknocks).mp3
+
+== BILAN APPLY ==
+  Fichiers renommés        : 977
+  Non concernés/skippés    : 109
+  Erreurs                  : 0
+  catalog.json synchronisé : 936 entrées
+  ! entrées catalogue orphelines (destination occupée) : 41
+  pochettes synchronisées   : 19
+  Redémarre le hub pour que l'appli recharge le catalogue.

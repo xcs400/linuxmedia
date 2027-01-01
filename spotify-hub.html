@@ -530,7 +530,7 @@ function renderMp3List() {
     artist.className = "muted";
     artist.textContent = t.artist;
     li.append(name, artist);
-    li.onclick = () => playRecording(t.artist, t.title);
+    li.onclick = () => playRecording(t.artist, t.title, grabSel);
     ul.append(li);
   });
   $("listinfo").textContent = `${grabSel.label} : ${tracks.length} titre(s)`;
@@ -569,6 +569,21 @@ function renderLibrary() {
   const ul = $("liblist");
   ul.replaceChildren();
   let items = libTab === "artists" ? library.artists : playlistItems();
+  if (libTab === "artists") {
+    // Artistes LOCAUX (fichiers importés dans recordings/) absents de la
+    // bibliothèque Spotify : on les fusionne dans la liste, sinon ils
+    // restent invisibles (ils n'ont pas de fiche Spotify).
+    const connus = new Set(items.map((it) => normTxt(it.name)));
+    const extras = [];
+    for (const artist of Object.keys(catalogCache)) {
+      if (connus.has(normTxt(artist))) continue;
+      const grabbed = Object.values(catalogCache[artist]).some((e) => e.grab && e.fichier);
+      if (!grabbed) continue;   // pas de fichier local -> pas dans la liste MP3
+      extras.push({ name: artist, subtitle: "Import local", href: null, local: true });
+      connus.add(normTxt(artist));
+    }
+    if (extras.length) items = [...items, ...extras].sort((a, b) => (a.name || "").localeCompare(b.name || "", "fr"));
+  }
   if (grabOnly) {
     // Seuls les artistes / playlists ayant au moins un titre grabbé (avec fichier MP3)
     if (libTab === "artists") {
@@ -841,7 +856,7 @@ function recWsSendState() {
     artist: recCurrent ? recCurrent.artist : null,
     title: recCurrent ? recCurrent.title : null,
     playing: !recPlayer.paused,
-    volume: recPlayer.volume,
+    volume: (mode === "live" ? player : recPlayer).volume,
     currentTime: recPlayer.currentTime,
     duration: recPlayer.duration
   }));
@@ -865,18 +880,22 @@ function recWsApply(msg) {
     // Titre : charger et jouer si différent de l'actuel
     if (msg.artist && msg.title &&
         (!recCurrent || recCurrent.artist !== msg.artist || recCurrent.title !== msg.title)) {
-      playRecording(msg.artist, msg.title);
+      playRecording(msg.artist, msg.title, msg.origin);
     }
     // Lecture / pause
     if (msg.playing !== undefined) {
       if (msg.playing && recPlayer.paused) recPlayer.play().catch(() => {});
       if (!msg.playing && !recPlayer.paused) recPlayer.pause();
     }
-    // Volume (+ mise à jour du slider et de l'affichage %)
-    if (msg.volume !== undefined && Math.abs(Number(msg.volume) - recPlayer.volume) > 0.001) {
-      recPlayer.volume = Number(msg.volume);
-      const vbox = $("recvolume");
-      if (vbox && mode === "mp3") { vbox.value = recPlayer.volume; $("recvolume-val").textContent = Math.round(recPlayer.volume * 100) + "%"; }
+    // Volume commun (mode MP3 et mode Live) : appliqué au lecteur du mode courant
+    if (msg.volume !== undefined) {
+      const el = mode === "live" ? player : recPlayer;
+      const v = Number(msg.volume);
+      if (Math.abs(v - el.volume) > 0.001) {
+        el.volume = v;
+        const vbox = $("recvolume");
+        if (vbox) { vbox.value = v; $("recvolume-val").textContent = Math.round(v * 100) + "%"; }
+      }
     }
     // Mode MP3/Live et vue Grab : appliqués sur tous les clients
     if (msg.grabView !== undefined && msg.grabView !== grabView) {
@@ -956,12 +975,17 @@ function renderRecInfo(artist, title) {
       cov.removeAttribute("src");
     }
   }
+  // Pochette cliquable : réaffiche les titres de l'origine en cours
+  cov.onclick = () => { if (mode === "mp3") selectPlaying(); };
+  cov.style.cursor = "pointer";
+  cov.title = "Réafficher les titres de l'artiste (ou playlist) en lecture";
   // Un seul placeholder 🎤 pour le mini-lecteur : réutilisé, jamais empilé.
   // Visible seulement si le titre n'a NI pochette NI image d'artiste.
   let mph = document.getElementById("ph-rec-cover");
   if (mph) mph.remove();
   if (!t.cover && !cov.getAttribute("src")) {
     mph = placeholderFor(async () => {
+      selectPlaying();              // réaffiche la liste de l'origine en cours
       failedCovers.delete(coverKey);
       await fetchTags(artist, title);
       renderRecInfo(artist, title);
@@ -987,11 +1011,19 @@ async function fetchTags(artist, title) {
   }
 }
 
-function playRecording(artist, title) {
+let recOrigin = null; // { kind: "artist"|"playlist", key } : origine du morceau EN COURS
+
+function playRecording(artist, title, origin) {
   if (mode !== "mp3") setMode("mp3"); // un enregistrement se lit dans le mode MP3
   const e = catalogCache[artist] && catalogCache[artist][title];
   if (!e || !e.fichier) return;
   recCurrent = { artist, title };
+  // Mémorise l'ORIGINE de la lecture (artiste cliqué ou playlist cliquée).
+  // Le titre suivant est cherché DANS CETTE ORIGINE, jamais dans la liste
+  // affichée à l'écran (qui peut avoir changé entre-temps).
+  recOrigin = (origin && origin.key)
+    ? { kind: origin.kind === "playlist" ? "playlist" : "artist", key: origin.key }
+    : { kind: "artist", key: artist };
   const rp = $("recplayer");
   rp.hidden = false;
   renderRecInfo(artist, title);
@@ -1004,22 +1036,32 @@ function playRecording(artist, title) {
   rp.src = `/recordings/${encodeURIComponent(e.fichier)}`;
   rp.play().catch((err) => showError("Lecture impossible : " + err.message));
   if (!recWsApplying) {
-    recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration });
+    recWsSend("track", { artist, title, volume: rp.volume, currentTime: rp.currentTime, duration: rp.duration, origin: recOrigin });
   }
   refreshUI();
 }
 
-// Enchaîne sur le grabbé suivant dans la liste ; s'arrête à la fin de la liste
+// File de lecture du morceau en cours : basée sur son ORIGINE mémorisée
+// (artiste ou playlist du morceau JOUÉ), jamais sur la liste affichée —
+// l'utilisateur a pu cliquer sur un autre artiste sans lancer de lecture.
+// La file reboucle : à la fin, on repart au premier titre.
+function recQueue() {
+  if (!recCurrent) return [];
+  let q = [];
+  if (recOrigin && recOrigin.kind === "playlist") {
+    q = grabTracksOf({ kind: "playlist", key: recOrigin.key });
+  }
+  if (!q.length) q = grabTracksOf({ kind: "artist", key: recCurrent.artist });
+  return q;
+}
+
 function playNextRecording() {
   if (!recCurrent) return;
-  const q = grabbedQueue();
-  const idx = q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title);
-  const nxt = idx >= 0 ? q[idx + 1] : null;
-  if (nxt) playRecording(nxt.artist, nxt.title);
-  else {
-    recCurrent = null;
-    refreshUI();
-  }
+  const q = recQueue();
+  if (!q.length) return;
+  const idx = Math.max(0, q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title));
+  const nxt = q[(idx + 1) % q.length];   // boucle : fin de liste -> premier titre
+  playRecording(nxt.artist, nxt.title, recOrigin);
 }
 // Barre de position pleine largeur : suit le lecteur, et déplace la lecture au relâché
 const recSeek = $("recseek");
@@ -1035,13 +1077,36 @@ recPlayer.addEventListener("timeupdate", () => {
 recPlayer.addEventListener("ended", () => { recSeek.value = 0; });
 $("recplayer").addEventListener("ended", playNextRecording);
 
-// Revient au grabbé précédent dans la liste
+// Revient au titre précédent (boucle : premier -> dernier)
 function playPrevRecording() {
   if (!recCurrent) return;
-  const q = grabbedQueue();
-  const idx = q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title);
-  const prv = idx > 0 ? q[idx - 1] : null;
-  if (prv) playRecording(prv.artist, prv.title);
+  const q = recQueue();
+  if (!q.length) return;
+  const idx = Math.max(0, q.findIndex((x) => x.artist === recCurrent.artist && x.title === recCurrent.title));
+  const prv = q[(idx - 1 + q.length) % q.length];
+  playRecording(prv.artist, prv.title, recOrigin);
+}
+
+// Clic sur la pochette / le micro du mini-lecteur : réaffiche la liste des
+// titres de l'artiste (ou de la playlist) du morceau EN COURS, même si on a
+// navigué ailleurs depuis (l'origine mémorisée ne suit pas l'affichage).
+function selectPlaying() {
+  if (!recCurrent) return;
+  const o = recOrigin || { kind: "artist", key: recCurrent.artist };
+  const wantTab = o.kind === "playlist" ? "playlists" : "artists";
+  if (libTab !== wantTab) setLibTab(wantTab);
+  let label = o.key, img = null;
+  if (o.kind === "playlist") {
+    const pl = playlistsCache[o.key];
+    label = (pl && (pl.name || pl.title)) || o.key;
+  } else {
+    img = fallbackImg({ name: o.key });
+  }
+  grabSel = { kind: o.kind, key: o.key, label, img };
+  updateSelHead();
+  lastKey = "";
+  renderLibrary();
+  renderList();
 }
 $("recprev").onclick = () => playPrevRecording();
 $("recnext").onclick = () => playNextRecording();
@@ -1065,7 +1130,12 @@ rp.addEventListener("volumechange", () => {
   showVolume(v);
   if (!recWsApplying) recWsSend("volume", { volume: v });
 });
-player.addEventListener("volumechange", () => { if (mode === "live") showVolume(player.volume); });
+player.addEventListener("volumechange", () => {
+  if (mode !== "live") return;
+  showVolume(player.volume);
+  // Volume commun en mode Live aussi : diffusé à tous les clients (comme en MP3)
+  if (!recWsApplying) recWsSend("volume", { volume: player.volume });
+});
 rp.addEventListener("timeupdate", () => {
   const t = rp.currentTime;
   const d = rp.duration;
@@ -1398,6 +1468,8 @@ function setMode(m, viaWs) {
   grabOnly = m === "mp3";
   if (m === "live") { recPlayer.pause(); liveStart(); }
   else liveStop();
+  // Le slider suit le volume du lecteur du mode courant (commun à tous les clients)
+  showVolume((m === "live" ? player : recPlayer).volume);
   applyBodyMode();
   lastKey = "";
   refreshUI();
