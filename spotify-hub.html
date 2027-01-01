@@ -621,7 +621,7 @@ function renderMp3List() {
   updateSelHead();
   const q = $("filter").value.trim().toLowerCase();
   const playingKey = recCurrent ? recCurrent.artist + "\u0000" + recCurrent.title : "";
-  const key = "mp3|" + JSON.stringify(grabSel) + "|" + q + "|" + playingKey + "|" + catVer + "|" + plVer;
+  const key = "mp3|" + JSON.stringify(grabSel) + "|" + q + "|" + playingKey + "|" + catVer + "|" + plVer + "|" + ratVer;
   if (key === lastKey) return;
   lastKey = key;
   const ul = $("list");
@@ -643,7 +643,7 @@ function renderMp3List() {
     const isPlaying = !!recCurrent && recCurrent.artist === t.artist && recCurrent.title === t.title;
     if (isPlaying) li.classList.add("current");
     const name = document.createElement("span");
-    name.textContent = (isPlaying ? "▶ " : "") + t.title;
+    name.textContent = (isPlaying ? "▶ " : "") + voteIcon(t.artist, t.title) + t.title;
     const artist = document.createElement("span");
     artist.className = "muted";
     artist.textContent = t.artist;
@@ -820,6 +820,7 @@ async function loadPlaylists() {
     playlistsCache = {};
     (j.playlists || []).forEach((p) => (playlistsCache[p.id] = p));
   } catch (e) { /* le serveur répondra au prochain appel */ }
+  rebuildLikes();
   renderPlaylistSelect();
   if (libTab === "playlists") renderLibrary();
 }
@@ -1532,7 +1533,35 @@ async function loadRatings() {
     const j = await (await fetch("/api/ratings", { cache: "no-store" })).json();
     ratingsCache = j.ratings || {};
   } catch (e) { /* le serveur répondra au prochain appel */ }
+  rebuildLikes();
   renderRatings();
+}
+
+// Playlist par défaut : tous les titres likés (❤️). Calculée côté interface, jamais enregistrée.
+function rebuildLikes() {
+  const tracks = Object.keys(ratingsCache)
+    .filter((k) => ratingsCache[k].vote === "heart")
+    .map((k) => {
+      const [artist, title] = k.split("\u0000");
+      return { artist, title };
+    })
+    .sort((a, b) => a.artist.localeCompare(b.artist, "fr") || a.title.localeCompare(b.title, "fr"));
+  playlistsCache.likes = {
+    id: "likes",
+    href: "https://open.spotify.com/playlist/likes", // identifiant interne, jamais ouvert dans Spotify
+    name: "❤️ Mes coups de cœur",
+    creator: `${tracks.length} titre(s)`,
+    cover: null,
+    tracks,
+    virtual: true,
+  };
+}
+
+// Icône de vote affichée devant un titre (❤️ ou 👎), vide sinon
+function voteIcon(artist, title) {
+  const e = ratingsCache[rateKey(artist, title)];
+  if (!e) return "";
+  return e.vote === "heart" ? "❤️ " : e.vote === "bof" ? "👎 " : "";
 }
 function renderRatings() {
   const cur = recCurrent ? ratingsCache[rateKey(recCurrent.artist, recCurrent.title)] || {} : {};
@@ -1553,6 +1582,7 @@ async function voteCurrent(v) {
     const j = await (await fetch("/api/rating/vote" + q, { method: "POST" })).json();
     if (j.ok) ratingsCache[k] = j.entry;
   } catch (e) { /* ignoré : nouvelle tentative au prochain vote */ }
+  rebuildLikes();
   renderRatings();
   if (next === "ban") playNextRecording(); // un titre banni ne se lit plus : on passe au suivant
   else { lastKey = ""; refreshUI(); }
