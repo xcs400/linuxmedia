@@ -253,6 +253,10 @@ body[data-mode="live-grab"] #grabmode { width: auto; margin: 0; flex: none; }
 #player::-webkit-media-controls-timeline { display: none !important; }
 #player::-webkit-media-controls-timeline-container { display: none !important; }
 body[data-mode^="live"] #minibox #recseek { display: block !important; }
+
+/* Séparateur entre artistes d'un même groupe (liste des titres) */
+#list li.sep { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 6px 0 4px; border-bottom: 1px solid #333; font-weight: 600; color: var(--muted); cursor: default; }
+#list li.sep img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
 </style>
 </head>
 <body>
@@ -374,11 +378,33 @@ $("memoonly").onchange = () => {
 let grabOnly = true; // true = mode MP3 (artistes / playlists avec titres grabbés)
 let mode = "mp3";    // "mp3" | "live"
 let grabView = false; // mode Live : false = recherche + liste Spotify ; true = catalogue
+// Regroupement des noms composés : « A », « A, B », « A, C » = un seul artiste principal « A »
+const firstSeg = (name) => (name || "").split(",")[0].trim();
+const groupKeyOf = (name) => normTxt(firstSeg(name));
+
 function grabbedArtistSet() {
   const set = new Set();
   for (const artist of Object.keys(catalogCache))
-    if (Object.values(catalogCache[artist]).some((e) => e.grab && e.fichier)) set.add(normTxt(artist));
+    if (Object.values(catalogCache[artist]).some((e) => e.grab && e.fichier)) set.add(groupKeyOf(artist));
   return set;
+}
+
+// Un seul représentant par artiste principal : le nom sans virgule, de préférence avec une image
+function artistRepresentatives(items, allowed) {
+  const best = new Map();
+  const score = (x) => (firstSeg(x.name) === x.name.trim() ? 2 : 0) + (x.img ? 1 : 0);
+  for (const it of items) {
+    const k = groupKeyOf(it.name);
+    if (!allowed.has(k)) continue;
+    const cur = best.get(k);
+    if (!cur || score(it) > score(cur)) best.set(k, it);
+  }
+  // Icône : celle du représentant, sinon celle d'un autre artiste du groupe
+  return [...best.entries()].map(([k, it]) => ({
+    ...it,
+    name: firstSeg(it.name),
+    img: it.img || (items.find((x) => groupKeyOf(x.name) === k && x.img) || {}).img || null,
+  }));
 }
 function grabbedPlaylistSet() {
   const set = new Set();
@@ -421,15 +447,10 @@ function playlistItems() {
 // principale montre ses titres grabbés, lus dans le mini-lecteur. Aucun appel à Spotify.
 let grabSel = null; // { kind: "artist" | "playlist", key, label }
 
-function selKeyFor(it) {
-  if (libTab === "artists") {
-    const k = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
-    return k || it.name;
-  }
-  return playlistIdOf(it.href);
-}
 function isGrabSel(it) {
-  return !!grabSel && grabSel.kind === (libTab === "artists" ? "artist" : "playlist") && grabSel.key === selKeyFor(it);
+  if (!grabSel) return false;
+  if (libTab === "artists") return grabSel.kind === "artist" && groupKeyOf(grabSel.key) === groupKeyOf(it.name);
+  return grabSel.kind === "playlist" && grabSel.key === playlistIdOf(it.href);
 }
 function updateSelHead() {
   const selimg = $("selimg");
@@ -475,7 +496,11 @@ function updateSelHead() {
   $("selname").textContent = grabSel ? grabSel.label : "";
 }
 function selectGrab(it) {
-  grabSel = { kind: libTab === "artists" ? "artist" : "playlist", key: selKeyFor(it), label: it.name, img: it.img || fallbackImg(it) };
+  if (libTab === "artists") {
+    grabSel = { kind: "artist", key: groupKeyOf(it.name), label: firstSeg(it.name), img: it.img || fallbackImg(it) };
+  } else {
+    grabSel = { kind: "playlist", key: playlistIdOf(it.href), label: it.name, img: it.img || fallbackImg(it) };
+  }
   updateSelHead();
   lastKey = "";
   renderLibrary();
@@ -487,13 +512,20 @@ function grabTracksOf(sel) {
   const out = [];
   if (!sel) return out;
   if (sel.kind === "artist") {
-    const titles = catalogCache[sel.key] || {};
-    Object.keys(titles)
-      .sort((a, b) => a.localeCompare(b, "fr"))
-      .forEach((title) => {
-        const e = titles[title];
-        if (e.grab && e.fichier) out.push({ artist: sel.key, title });
-      });
+    // sel.key : nom d'artiste (ou de groupe) — la file de lecture passe le nom du titre joué
+    const gk = groupKeyOf(sel.key);
+    const keys = Object.keys(catalogCache)
+      .filter((k) => groupKeyOf(k) === gk)
+      .sort((a, b) => a.localeCompare(b, "fr"));
+    for (const artist of keys) {
+      const titles = catalogCache[artist];
+      Object.keys(titles)
+        .sort((a, b) => a.localeCompare(b, "fr"))
+        .forEach((title) => {
+          const e = titles[title];
+          if (e.grab && e.fichier) out.push({ artist, title });
+        });
+    }
   } else {
     const pl = playlistsCache[sel.key];
     if (pl) {
@@ -504,6 +536,22 @@ function grabTracksOf(sel) {
     }
   }
   return out;
+}
+
+function separatorRow(artist) {
+  const li = document.createElement("li");
+  li.className = "sep";
+  const lib = library.artists.find((a) => normTxt(a.name) === normTxt(artist));
+  if (lib && lib.img) {
+    const img = document.createElement("img");
+    img.src = lib.img;
+    img.alt = "";
+    li.append(img);
+  }
+  const name = document.createElement("span");
+  name.textContent = artist;
+  li.append(name);
+  return li;
 }
 
 function renderMp3List() {
@@ -520,7 +568,14 @@ function renderMp3List() {
     return;
   }
   const tracks = grabTracksOf(grabSel).filter((t) => !q || (t.title + " " + t.artist).toLowerCase().includes(q));
+  // Plusieurs artistes dans le groupe : un séparateur (avec icône si elle existe) avant chaque artiste
+  const multi = new Set(tracks.map((t) => t.artist)).size > 1;
+  let lastArtist = null;
   tracks.forEach((t) => {
+    if (multi && t.artist !== lastArtist) {
+      ul.append(separatorRow(t.artist));
+      lastArtist = t.artist;
+    }
     const li = document.createElement("li");
     const isPlaying = !!recCurrent && recCurrent.artist === t.artist && recCurrent.title === t.title;
     if (isPlaying) li.classList.add("current");
@@ -540,11 +595,14 @@ function renderMp3List() {
 // artiste → pochette de son premier titre grabbé ; playlist → pochette mémorisée
 function fallbackImg(it) {
   if (libTab === "artists") {
-    const key = Object.keys(catalogCache).find((a) => normTxt(a) === normTxt(it.name));
-    const e = key && Object.values(catalogCache[key]).find((x) => x.grab && x.fichier && x.tags && x.tags.cover);
     // Pochette proposée seulement si le serveur l'a confirmée (tags.cover) :
     // sinon renderLibrary redemanderait en boucle un /covers/… inexistant (404)
-    return e ? `/covers/${encodeURIComponent(e.fichier)}.jpg` : null;
+    for (const k of Object.keys(catalogCache)) {
+      if (groupKeyOf(k) !== groupKeyOf(it.name)) continue;
+      const e = Object.values(catalogCache[k]).find((x) => x.grab && x.fichier && x.tags && x.tags.cover);
+      if (e) return `/covers/${encodeURIComponent(e.fichier)}.jpg`;
+    }
+    return null;
   }
   const pl = playlistsCache[playlistIdOf(it.href)];
   return (pl && pl.cover) || null;
@@ -587,8 +645,7 @@ function renderLibrary() {
   if (grabOnly) {
     // Seuls les artistes / playlists ayant au moins un titre grabbé (avec fichier MP3)
     if (libTab === "artists") {
-      const g = grabbedArtistSet();
-      items = items.filter((it) => g.has(normTxt(it.name)));
+      items = artistRepresentatives(items, grabbedArtistSet());
     } else {
       const g = grabbedPlaylistSet();
       items = items.filter((it) => g.has(playlistIdOf(it.href)));
