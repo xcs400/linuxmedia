@@ -8,8 +8,8 @@ Ce répertoire contient les scripts pour installer **rclone**, le configurer ver
 |--------|------|
 | `install-rclone.sh` | Installe rclone via `apt` |
 | `setup-rclone.sh` | Crée le remote SMB `nas` vers `smb://192.168.1.254/freebox/` |
-| `backup-to-nas.sh` | Sauvegarde `/config/recordings/` vers `nas:freebox/linuxmedia/recordings` |
-| `watch-recordings.sh` | Surveille `/config/recordings/` et lance le backup automatiquement |
+| `backup-to-nas.sh` | Synchronise `/config/recordings/` vers `nas:freebox/linuxmedia/recordings` en **miroir exact** (`rclone sync`) |
+| `watch-recordings.sh` | Surveille `/config/recordings/` (ajouts, modifications **et suppressions**) et lance la synchro automatiquement |
 | `start-background.sh` | Lance l'installation complète + watcher en arrière-plan |
 | `stop-background.sh` | Arrête le watcher |
 
@@ -32,6 +32,10 @@ Cela :
 bash /config/linuxmedia/installrclone/backup-to-nas.sh
 ```
 
+La synchro est un **miroir exact** : le NAS devient la copie conforme de
+`/config/recordings/`. Tout fichier en trop sur le NAS est supprimé,
+`/config/recordings/` n'est jamais modifié.
+
 ## Arrêter / redémarrer le watcher
 
 ```bash
@@ -51,5 +55,5 @@ nohup bash /config/linuxmedia/installrclone/watch-recordings.sh &
 
 - Le remote `nas` pointe vers `192.168.1.254` (user `freebox`, mot de passe chiffré par rclone).
 - Le backup ignore les fichiers de moins de 120s (`--min-age 120s`) pour éviter de copier un MP3 encore en cours d'enregistrement.
-- Les fichiers `(incomplet)` et le dossier `covers/` sont exclus.
-- Le watcher utilise `inotifywait` si disponible, sinon un polling toutes les 60 secondes.
+- La copie est exacte : les fichiers `(incomplet)` et le dossier `covers/` sont inclus. Seuls les `.log` sont exclus (et purgés du NAS via `--delete-excluded`).
+- Le watcher utilise `inotifywait` si disponible, sinon un polling toutes les 60 secondes. Le polling compare une empreinte (nom + taille de chaque fichier) : il détecte aussi bien les ajouts que les **suppressions** et les renommages.

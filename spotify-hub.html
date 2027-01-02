@@ -484,19 +484,46 @@ $("libfilter").oninput = () => {
   refreshUI();
 };
 
-// Playlists : celles du panneau Spotify + celles mémorisées (playlists.json) absentes du panneau
+// Playlists : celles du panneau Spotify + celles mémorisées (playlists.json) absentes du panneau.
+// Le panneau ramasse parfois du bruit : libellés de langue (DeutschGerman, FrançaisFrench…),
+// liens d'artistes, doublons du même lien sous des noms différents. On garde donc :
+//   - un seul item par id de playlist (les liens sans id sont ignorés) ;
+//   - si l'id est mémorisé, le nom/creator mémorisé est prioritaire sur celui du panneau.
 function playlistItems() {
-  const known = new Set(library.playlists.map((it) => playlistIdOf(it.href)));
-  const extra = Object.values(playlistsCache)
-    .filter((p) => !known.has(p.id))
-    .map((p) => ({
-      type: "playlist",
-      name: p.name,
-      subtitle: p.creator || "",
-      href: p.href,
-      img: p.cover || null,
-    }));
-  let all = [...library.playlists, ...extra];
+  const byId = new Map();
+  for (const it of library.playlists) {
+    const id = playlistIdOf(it.href);
+    if (!id) continue; // pas un lien de playlist (lien artiste, libellé sans href valide…)
+    const memo = playlistsCache[id];
+    if (byId.has(id)) {
+      // doublon : ne remplace que si celui-ci porte le nom mémorisé et pas l'actuel
+      const cur = byId.get(id);
+      if (memo && it.name === memo.name && cur.name !== memo.name) byId.set(id, { ...it });
+      continue;
+    }
+    byId.set(id, { ...it });
+  }
+  const all = [];
+  for (const [id, it] of byId) {
+    const memo = playlistsCache[id];
+    if (memo) {
+      if (memo.name) it.name = memo.name;
+      if (!it.subtitle && memo.creator) it.subtitle = memo.creator;
+      if (!it.img && memo.cover) it.img = memo.cover;
+    }
+    all.push(it);
+  }
+  // mémorisées absentes du panneau Spotify (dont « Mes coups de cœur », virtuelle)
+  for (const p of Object.values(playlistsCache)) {
+    if (!byId.has(p.id))
+      all.push({
+        type: "playlist",
+        name: p.name,
+        subtitle: p.creator || "",
+        href: p.href,
+        img: p.cover || null,
+      });
+  }
   if (memoOnly) all = all.filter((it) => playlistsCache[playlistIdOf(it.href)]);
   // « Mes coups de cœur » toujours en premier, le reste dans l'ordre d'origine
   const likes = all.filter((it) => playlistIdOf(it.href) === "likes");
@@ -1323,10 +1350,9 @@ function renderCatalog() {
   const ul = $("list");
   ul.replaceChildren();
   const artists = Object.keys(catalogCache).sort((a, b) => a.localeCompare(b, "fr"));
-  const total = artists.reduce((n, a) => n + Object.keys(catalogCache[a]).length, 0);
-  $("listinfo").textContent = total
-    ? `${artists.length} artistes · ${total} titres joués`
-    : "Catalogue vide : les titres joués apparaîtront ici.";
+  // Seuls les titres avec une fiche Spotify (id rempli) peuvent être grabbés :
+  // les imports locaux (id null) n'apparaissent pas dans la liste à cocher.
+  let shownArtists = 0;
 
   const keep = (e) => catFilter === "all" || (catFilter === "grabbed" ? !!e.grab : !e.grab);
   // Filtre playlist : ne garde que les titres mémorisés dans la playlist choisie
@@ -1339,10 +1365,11 @@ function renderCatalog() {
   artists.forEach((artist) => {
     const titles = catalogCache[artist];
     const names = Object.keys(titles)
-      .filter((n) => keep(titles[n]) && inPl(artist, n) && matchFilter(artist, n))
+      .filter((n) => titles[n].id && keep(titles[n]) && inPl(artist, n) && matchFilter(artist, n))
       .sort((a, b) => a.localeCompare(b, "fr"));
     shown += names.length;
-    if (!names.length) return; // aucun titre à afficher pour cet artiste avec ce filtre
+    if (!names.length) return; // aucun titre grabbable pour cet artiste avec ce filtre
+    shownArtists += 1;
     const li = document.createElement("li");
     li.className = "cat-artist";
 
@@ -1422,6 +1449,10 @@ function renderCatalog() {
     });
     ul.append(li);
   });
+  if (!plSet)
+    $("listinfo").textContent = shown
+      ? `${shownArtists} artiste(s) · ${shown} titre(s) grabbable(s)`
+      : "Aucun titre grabbable : seuls les titres identifiés sur Spotify (avec id) peuvent être enregistrés.";
   if (plSet) {
     const p = playlistsCache[catPlaylist];
     $("listinfo").textContent = `Playlist « ${p.name} » : ${shown} titre(s) affiché(s) sur ${p.tracks.length} mémorisé(s)`;
