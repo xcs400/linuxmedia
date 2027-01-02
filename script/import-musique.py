@@ -302,10 +302,16 @@ def scan(state):
                     "erreur": None,
                 }
                 # mémoire : un fichier déjà converti (done) reste done,
-                # les anciennes erreurs sont retentées (pending)
+                # les anciennes erreurs sont retentées (pending).
+                # On reporte AUSSI la mémoire de conversion (converti,
+                # destination_mp3…) et de publication (publie…) : sans ça,
+                # chaque scan remettait les .wma « à convertir » et les
+                # fichiers « à publier », d'où des doublons « (3) », « (4) »…
                 if typ != "autre" and eid in old and old[eid]["statut"] == "done":
                     for k in ("statut", "artiste", "titre", "nouveau_nom",
-                              "destination"):
+                              "destination", "converti", "converti_note",
+                              "destination_mp3", "nouveau_nom_mp3",
+                              "publie", "destination_pub", "publication_note"):
                         if old[eid].get(k) is not None:
                             e[k] = old[eid][k]
                 new[eid] = e
