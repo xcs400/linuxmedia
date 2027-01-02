@@ -65,6 +65,44 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 JSON_PATH = os.path.join(SCRIPT_DIR, "import-musique.json")
 TMP_DIR = os.path.join(FLAT_DIR, ".import-tmp")
 
+# ------------------------------------------------------------- confirmations
+class Confirmations:
+    """Confirmations interactives [O/n/a] — OUI par défaut (Entrée).
+      - o / Entrée : oui pour CE fichier
+      - a (« tout ») : oui pour tous les fichiers restants de la phase
+      - n           : non — le fichier restera à traiter au prochain run
+    Sans terminal (nohup, tube) ou --yes : on ne demande JAMAIS — un job
+    d'arrière-plan ne doit pas se bloquer sur une question."""
+
+    def __init__(self):
+        self.interactif = False
+        self.tout = set()          # phases confirmées en bloc (« a »)
+
+    def configurer(self, force_yes=False):
+        self.interactif = (not force_yes) and sys.stdin.isatty()
+        self.tout = set()
+
+    def demander(self, texte, phase=None):
+        if not self.interactif or phase in self.tout:
+            return True
+        while True:
+            try:
+                r = input("%s [O/n/a] : " % texte).strip().lower()
+            except EOFError:
+                return True
+            if r in ("", "o", "oui", "y", "yes"):
+                return True
+            if r in ("a", "t", "tout"):
+                if phase:
+                    self.tout.add(phase)
+                return True
+            if r in ("n", "non", "no"):
+                return False
+            print("  ? répondre O (oui), n (non) ou a (oui à tout)")
+
+
+CONFIRM = Confirmations()
+
 AUDIO_EXT = {".mp3", ".m4a", ".wma", ".flac", ".ogg", ".aac", ".opus", ".wv"}
 LS_BATCH = 40          # nb de "ls" par process smbclient (scan)
 GET_BATCH = 10         # nb de "get" par process smbclient (copie)
@@ -380,7 +418,7 @@ def process(state, limit=None):
     print("  déjà convertis (mémoire) : %d" % done_before)
 
     used = used_names_from_disk()
-    ok = fail = 0
+    ok = fail = refus = 0
     done_ids = set()
 
     # batches de téléchargement
@@ -499,6 +537,11 @@ def process(state, limit=None):
                         continue
                     nom = unique_name(base, ext, used)
                     dest = os.path.join(FLAT_DIR, nom)
+                    if not CONFIRM.demander("copier « %s » (%.1f Mo)"
+                                            % (nom, e["taille"] / 1e6), "copie"):
+                        os.remove(tmp)
+                        refus += 1
+                        continue
                     shutil.move(tmp, dest)
                     e.update({"artiste": artiste, "titre": titre,
                               "nouveau_nom": nom, "destination": dest,
@@ -522,6 +565,10 @@ def process(state, limit=None):
                         continue
                     nom = unique_name(base, ".jpg", used)
                     dest = os.path.join(FLATMEDIA_DIR, nom)
+                    if not CONFIRM.demander("copier la pochette « %s »" % nom, "copie"):
+                        os.remove(tmp)
+                        refus += 1
+                        continue
                     shutil.move(tmp, dest)
                     e.update({"artiste": art, "nouveau_nom": nom,
                               "destination": dest,
@@ -542,6 +589,8 @@ def process(state, limit=None):
         save_state(state)   # mémoire mise à jour après chaque batch
 
     save_state(state)
+    if refus:
+        print("  refusés (restent à traiter) : %d" % refus)
     bilan(state, ok=ok, fail=fail, done_before=done_before)
 
 
@@ -739,7 +788,7 @@ def convert_wma(state, limit=None, verbose=True):
     if limit:
         todo = todo[:limit]
     flat_files = set(os.listdir(FLAT_DIR))
-    conv = deja = err = 0
+    conv = deja = err = refus = 0
     t0 = time.time()
     print("== CONVERSION WMA -> MP3 320 kbps : %d fichier(s) à traiter ==" % len(todo))
     for i, e in enumerate(todo, 1):
@@ -780,6 +829,10 @@ def convert_wma(state, limit=None, verbose=True):
             nom, k = "%s (%d).mp3" % (base, k), k + 1
         dst = os.path.join(FLAT_DIR, nom)
         tmp = dst + ".part"
+        if not CONFIRM.demander("convertir « %s » → « %s » (320k)"
+                                % (os.path.basename(src), nom), "conversion"):
+            refus += 1
+            continue
         if verbose:
             print("[%d/%d] %s" % (i, len(todo), nom), flush=True)
         r = subprocess.run(
@@ -816,6 +869,7 @@ def convert_wma(state, limit=None, verbose=True):
     print("== BILAN CONVERSION ==")
     print("  Convertis cette exécution : %d" % conv)
     print("  Déjà convertis (mémoire)  : %d" % deja)
+    print("  Refusés (à retraiter)      : %d" % refus)
     print("  Erreurs                   : %d" % err)
 
 
@@ -965,20 +1019,10 @@ def main():
                     help="pas de confirmation interactive")
     args = ap.parse_args()
 
-    def confirmer(texte):
-        """O/n — OUI par défaut (Entrée). Sans terminal (nohup…)
-        ou --yes : on continue sans demander (un job en arrière-plan
-        ne doit jamais rester bloqué sur une question)."""
-        if args.yes:
-            return True
-        if not sys.stdin.isatty():
-            print("(%s — pas de terminal : continuation automatique)" % texte)
-            return True
-        try:
-            r = input("%s [O/n] : " % texte).strip().lower()
-        except EOFError:
-            return True
-        return r in ("", "o", "oui", "y", "yes")
+    CONFIRM.configurer(force_yes=args.yes)
+
+    def confirmer(texte, phase=None):
+        return CONFIRM.demander(texte, phase)
 
     state = load_state()
     if args.stats:
@@ -1045,7 +1089,8 @@ def main():
         sys.exit(1)
     # chaque phase demande confirmation [O/n] — Entrée = oui
     n_copie = sum(1 for e in state["fichiers"].values() if e["statut"] == "pending")
-    if n_copie and confirmer("Copier %d fichier(s) depuis le partage ?" % n_copie):
+    if n_copie and confirmer("Copier %d fichier(s) depuis le partage ?" % n_copie,
+                             "copie"):
         process(state, limit=args.limit)
     else:
         print("copie sautée")
@@ -1055,13 +1100,15 @@ def main():
                 and (e.get("nouveau_nom") or "").lower().endswith(".wma")
                 and not (e.get("converti") and e.get("destination_mp3")
                          and os.path.exists(e["destination_mp3"])))
-    if n_wma and confirmer("Convertir %d .wma en mp3 320k ?" % n_wma):
+    if n_wma and confirmer("Convertir %d .wma en mp3 320k ?" % n_wma,
+                           "conversion"):
         convert_wma(state, limit=args.limit)
     else:
         print("conversion sautée" if n_wma else "rien à convertir")
 
     n_pub = nb_a_publier()
-    if n_pub and confirmer("Publier %d fichier(s) vers %s ?" % (n_pub, RECORD_DIR)):
+    if n_pub and confirmer("Publier %d fichier(s) vers %s ?" % (n_pub, RECORD_DIR),
+                          "publication"):
         publish(state)
     else:
         print("publication sautée" if n_pub else "rien à publier")
