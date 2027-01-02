@@ -37,6 +37,7 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -232,15 +233,29 @@ def maj_import_json(actions):
 
 # ---------------------------------------------------------------- exécution
 def appliquer(actions):
+    """Met les perdants à l'abri puis renomme le gagnant — avec avancement.
+    shutil.move (pas os.rename) : fonctionne même si la quarantaine
+    se retrouve un jour sur un autre système de fichiers."""
     os.makedirs(QUAR_DIR, exist_ok=True)
+    total = sum(len(ps) for _, _, ps in actions)
+    fait = 0
+    octets = 0
+    t0 = time.time()
     for gagnant, survivant, perdants in actions:
         for perdant in perdants:                      # perdants mis à l'abri d'abord
-            os.rename(os.path.join(REC_DIR, perdant),
-                      os.path.join(QUAR_DIR, perdant))
+            src = os.path.join(REC_DIR, perdant)
+            octets += os.path.getsize(src)
+            shutil.move(src, os.path.join(QUAR_DIR, perdant))
+            fait += 1
+            if fait % 100 == 0 or fait == total:
+                duree = max(1.0, time.time() - t0)
+                reste = (total - fait) * duree / fait / 60
+                print("  … %d/%d mis à l'abri — %.0f/min, reste ~%.0f min, %.1f Go" %
+                      (fait, total, fait / duree * 60, reste, octets / 1e9), flush=True)
         if gagnant != survivant:
             os.rename(os.path.join(REC_DIR, gagnant),
                       os.path.join(REC_DIR, survivant))
-            print("  renommé : « %s » → « %s »" % (gagnant, survivant))
+            print("  renommé : « %s » → « %s »" % (gagnant, survivant), flush=True)
 
 
 def main():
