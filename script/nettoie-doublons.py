@@ -1,36 +1,35 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-nettoie-doublons.py — Nettoie les doublons « (2) », « (3) »… de l'appli
-( recordings + catalog.json ), en gardant le FICHIER LE PLUS GROS.
+nettoie-doublons.py — Grand ménage des doublons « (2) », « (3) »… de
+/config/recordings, du catalogue (catalog.json) et des références.
 
-Groupes : « xxx.mp3 », « xxx (2).mp3 », « xxx (3).m4a »… = même base xxx.
-Règle (demandée) : comparer les TAILLES de tous les fichiers du groupe,
-garder le plus grand et le nommer « xxx.mp3 ».
-  - si le plus grand est un .m4a, il garde l'extension .m4a : un contenu
-    AAC renommé « .mp3 » serait illisible par le navigateur.
-  - AVERTISSEMENT : la taille seule ne prouve pas que deux fichiers sont
-    le même morceau (deux pistes différentes peuvent partager un nom,
-    ex. « Piste 2 »). Relire d'abord la simulation.
+FAMILLES : tous les fichiers qui, une fois retirés les suffixes « (n) »,
+donnent la même base « xxx.ext » — donc « xxx.mp3 », « xxx (2).mp3 »,
+« xxx (2) (10).mp3 »… forment UNE seule famille (pas de chevauchement).
+On garde le FICHIER LE PLUS GROS, nommé « xxx.ext » (si le gagnant est
+un .m4a, il garde .m4a : un contenu AAC renommé « .mp3 » serait illisible).
+Les perdants partent en QUARANTAINE (/config/recordings-doublons/),
+jamais à la corbeille.
 
-Le perdant n'est PAS supprimé : déplacé vers /config/recordings-doublons/
-(à vérifier puis effacer à la main).
+REPRISE APRÈS INTERRUPTION : tout est idempotent. Un run avorté (fichiers
+déjà déplacés, catalogue non mis à jour) est réparé : le catalogue est
+raccommodé à partir de l'état RÉEL du disque —
+  - entrée pointant vers un fichier absent et la base existe → recalc sur
+    la base ; titre « xxx (2) » fondu dans l'entrée « xxx » (id Spotify
+    repris si l'entrée gardée n'en avait pas)
+  - base absente aussi → entrée supprimée (le fichier est en quarantaine)
 
-Aussi mis à jour :
-  - catalog.json        : entrées « xxx (2) » supprimées ; l'entrée « xxx »
-                          garde le fichier survivant (id Spotify repris
-                          si l'entrée de base n'en avait pas)
-  - covers/             : pochette du gagnant renommée, pochettes des
-                          perdants déplacées avec lui
-  - import-musique.json : destination_pub reprise sur le fichier survivant
-                          (sinon publish() recréerait le doublon depuis /flat)
+Aussi mis à jour : covers/ (pochette du gagnant renommée, pochettes des
+perdants déplacées) et import-musique.json (destination_pub recalé, sinon
+publish() recréerait le doublon depuis /flat).
 
-Le serveur du hub est arrêté pendant l'opération puis relancé
-(le flux Icecast 8090 continue, lui).
+Le hub est arrêté pendant l'opération puis relancé (le flux Icecast 8090
+continue, lui).
 
 Usage :
-    python3 nettoie-doublons.py          # SIMULATION : rien n'est modifié
-    python3 nettoie-doublons.py --apply  # applique réellement
+    python3 nettoie-doublons.py          # SIMULATION (rien n'est modifié)
+    python3 nettoie-doublons.py --apply  # exécute
 """
 
 import argparse
@@ -42,7 +41,6 @@ import subprocess
 import sys
 import time
 
-# ---------------------------------------------------------------- config
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 REC_DIR = os.environ.get("RECORD_DIR", "/config/recordings")
 CATALOG_PATH = os.path.join(REC_DIR, "catalog.json")
@@ -52,11 +50,27 @@ HUB_SH = os.path.join(os.path.dirname(SCRIPT_DIR), "spotify-hub.sh")
 QUAR_DIR = os.path.join(os.path.dirname(REC_DIR.rstrip("/")), "recordings-doublons")
 AUDIO_EXT = (".mp3", ".m4a")
 
-# « xxx (2).mp3 » → base « xxx », extension « .mp3 ». Ne matche ni
-# « (incomplet) » ni « (pub) », ni un « (2) » au milieu du titre, ni les
-# ANNÉES « (2014) » (4 chiffres = titre légitime, pas un doublon).
-DUP_RE = re.compile(r"^(.*) \((\d{1,3})\)(\.\w+)$")
+# Suffixes 1 à 3 chiffres ; les ANNÉES « (2014) » sont des titres légitimes.
+DUP_RE = re.compile(r"^(.*) \(\d{1,3}\)(\.\w+)$")
 SUFFIX_TITRE = re.compile(r" \(\d{1,3}\)$")
+
+
+# ---------------------------------------------------------------- utilitaires
+def canon(f):
+    """Retire TOUS les suffixes « (n) » : « x (2) (10).mp3 » → « x.mp3 »."""
+    while True:
+        m = DUP_RE.match(f)
+        if not m:
+            return f
+        f = m.group(1) + m.group(2)
+
+
+def titre_net(titre):
+    while True:
+        t = SUFFIX_TITRE.sub("", titre)
+        if t == titre:
+            return t
+        titre = t
 
 
 # ---------------------------------------------------------------- hub
@@ -70,9 +84,6 @@ def hub_running():
 
 
 def stop_hub():
-    """Arrête le serveur du hub ET sa boucle de relance (comme
-    import-musique.py) : il ne faut pas qu'il lise recordings/catalog.json
-    pendant le ménage."""
     subprocess.run(["pkill", "-f", r"bash .*spotify-hub\.sh"], capture_output=True)
     subprocess.run(["pkill", "-INT", "-f", r"node .*spotify-hub\.js"], capture_output=True)
     for _ in range(10):
@@ -92,137 +103,153 @@ def start_hub():
     print("hub relancé")
 
 
-# ---------------------------------------------------------------- analyse
-def trouver_groupes():
-    """base → [fichiers du groupe] (base + tous les « (n) » existants)."""
-    groupes = {}
+# ---------------------------------------------------------------- familles
+def familles():
+    """{base canonique → [membres]} pour les familles avec au moins un suffixé."""
+    par_base = {}
     for f in sorted(os.listdir(REC_DIR)):
         p = os.path.join(REC_DIR, f)
         if not os.path.isfile(p) or "(incomplet)" in f:
             continue
-        ext = os.path.splitext(f)[1].lower()
-        if ext not in AUDIO_EXT:
+        if os.path.splitext(f)[1].lower() not in AUDIO_EXT:
             continue
-        m = DUP_RE.match(f)
-        if not m:
-            continue                      # base ou nom légitime : clé du groupe
-        base = m.group(1)
-        groupes.setdefault(base, [])
-    # ajoute les fichiers de base existants + tous les (n)
-    for base in list(groupes):
-        membres = []
-        for cand in (base + ".mp3", base + ".m4a"):
-            if os.path.exists(os.path.join(REC_DIR, cand)):
-                membres.append(cand)
-        for f in os.listdir(REC_DIR):
-            m = DUP_RE.match(f)
-            if m and m.group(1) == base:
-                membres.append(f)
-        if len(membres) >= 2:             # un doublon au moins
-            groupes[base] = sorted(set(membres))
-        else:
-            del groupes[base]             # doublon isolé sans base : on ne touche pas
-    return groupes
+        par_base.setdefault(canon(f), []).append(f)
+    return {b: ms for b, ms in par_base.items()
+            if len(ms) >= 2 and any(DUP_RE.match(m) for m in ms)}
 
 
-def plan_groupe(base, membres):
-    """Choisit le gagnant (plus gros) et calcule les actions."""
+def plan_famille(base, membres):
     tailles = {f: os.path.getsize(os.path.join(REC_DIR, f)) for f in membres}
-    gagnant = max(tailles, key=tailles.get)
-    ext_gagnant = os.path.splitext(gagnant)[1].lower()
-    survivant = base + ext_gagnant        # .mp3 normalement ; .m4a si AAC
+    gagnant = max(tailles, key=tailles.get)          # le plus gros
+    survivant = base                                 # canonique « xxx.ext »
     perdants = [f for f in membres if f != gagnant]
-    renomme = gagnant != survivant
-    return gagnant, survivant, perdants, tailles, renomme
+    return gagnant, survivant, perdants, tailles
+
+
+# ---------------------------------------------------------------- exécution
+def appliquer(plans):
+    """Déplace les perdants, renomme le gagnant — idempotent + avancement."""
+    os.makedirs(QUAR_DIR, exist_ok=True)
+    total = sum(len(ps) for _, _, ps, _t in plans)
+    fait = deja = 0
+    octets = 0.0
+    t0 = time.time()
+    for gagnant, survivant, perdants, _t in plans:
+        for p in perdants:
+            src = os.path.join(REC_DIR, p)
+            if not os.path.exists(src):               # déjà traité (run avorté)
+                deja += 1
+                continue
+            octets += os.path.getsize(src)
+            shutil.move(src, os.path.join(QUAR_DIR, p))
+            fait += 1
+            if fait % 100 == 0:
+                duree = max(1.0, time.time() - t0)
+                reste = (total - fait - deja) * duree / fait / 60
+                print("  … %d/%d mis à l'abri — %.0f/min, reste ~%.0f min, %.1f Go"
+                      % (fait, total, fait / duree * 60, reste, octets / 1e9),
+                      flush=True)
+        if gagnant != survivant:
+            src = os.path.join(REC_DIR, gagnant)
+            if os.path.exists(src):
+                os.rename(src, os.path.join(REC_DIR, survivant))
+                print("  renommé : « %s » → « %s »" % (gagnant, survivant), flush=True)
+    print("  déplacements : %d fait(s), %d déjà traité(s) — %.1f Go"
+          % (fait, deja, octets / 1e9))
+    return fait
 
 
 # ---------------------------------------------------------------- catalogue
-def charger_catalogue():
-    with open(CATALOG_PATH, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def titre_net(titre):
-    return SUFFIX_TITRE.sub("", titre)
-
-
-def maj_catalogue(cat, actions):
-    """Supprime les entrées des perdants, ajuste celle du gagnant.
-    actions = liste de (gagnant, survivant, perdants)."""
-    suppr = {p for _, _, ps in actions for p in ps}
-    renommés = {g: s for g, s, _ in actions if g != s}
-    touches = 0
+def maj_catalogue(cat):
+    """Raccommode le catalogue selon l'état RÉEL du disque :
+    - fichier présent → rien à faire
+    - fichier absent + base canonique présente → recalc sur la base,
+      titre « (n) » fondu dans l'entrée propre (id repris si utile)
+    - fichier absent + suffixé + base absente → entrée supprimée"""
+    recales = supprimes = 0
     for artiste in list(cat):
         titres = cat[artiste]
         for titre in list(titres):
             e = titres[titre]
             f = e.get("fichier")
-            if not f:
+            if not f or os.path.exists(os.path.join(REC_DIR, f)):
                 continue
-            if f in suppr:
-                # entrée d'un perdant : son id Spotify peut intéresser l'entrée gardée
-                cle = titre_net(titre)
-                garde = titres.get(cle)
-                if garde is not None and not garde.get("id") and e.get("id"):
-                    garde["id"] = e["id"]
-                del titres[titre]
-                touches += 1
-            elif f in renommés:
-                e["fichier"] = renommés[f]
-                cle = titre_net(titre)
-                if cle != titre:
-                    if cle in titres:
-                        # l'entrée de base existe déjà : on garde la sienne,
-                        # le gagnant remplace simplement son fichier
-                        del titres[titre]
-                    else:
-                        titres[cle] = titres.pop(titre)   # promotion « X (2) » → « X »
-                touches += 1
+            c = canon(f)
+            base_presente = os.path.exists(os.path.join(REC_DIR, c))
+            if not (DUP_RE.match(f) or base_presente):
+                continue          # pas un doublon (déplacé à la main, etc.)
+            propre = titre_net(titre)
+            if base_presente:
+                if propre != titre and propre in titres:
+                    garde = titres[propre]
+                    if not garde.get("id") and e.get("id"):
+                        garde["id"] = e["id"]
+                    del titres[titre]
+                    supprimes += 1
+                else:
+                    e["fichier"] = c
+                    if propre != titre:
+                        titres[propre] = titres.pop(titre)
+                    recales += 1
+            else:
+                del titres[titre]                      # doublon fantôme
+                supprimes += 1
         if not titres:
             del cat[artiste]
-    return touches
+    return recales, supprimes
 
 
-def maj_pochettes(actions):
-    """Pochette du gagnant renommée, pochettes des perdants déplacées."""
-    deplaces = 0
-    for gagnant, survivant, perdants in actions:
-        for perdant in perdants:
-            src = os.path.join(COVERS_DIR, perdant + ".jpg")
-            if os.path.exists(src):
-                os.makedirs(os.path.join(QUAR_DIR, "covers"), exist_ok=True)
-                os.rename(src, os.path.join(QUAR_DIR, "covers", perdant + ".jpg"))
-                deplaces += 1
-        if gagnant != survivant:
-            src = os.path.join(COVERS_DIR, gagnant + ".jpg")
-            dst = os.path.join(COVERS_DIR, survivant + ".jpg")
-            if os.path.exists(src) and not os.path.exists(dst):
-                os.rename(src, dst)
-                deplaces += 1
-    return deplaces
+def maj_pochettes():
+    """Pochette d'un fichier absent : renommée si la base existe,
+    sinon déplacée en quarantaine. Piloté par le contenu de covers/."""
+    deplacees = renommees = 0
+    if not os.path.isdir(COVERS_DIR):
+        return 0, 0
+    for jpg in sorted(os.listdir(COVERS_DIR)):
+        if not jpg.endswith(".jpg"):
+            continue
+        audio = jpg[:-len(".jpg")]
+        if os.path.exists(os.path.join(REC_DIR, audio)):
+            continue                                   # pochette encore valable
+        c = canon(audio)
+        if os.path.exists(os.path.join(REC_DIR, c)):
+            os.rename(os.path.join(COVERS_DIR, jpg),
+                      os.path.join(COVERS_DIR, c + ".jpg"))
+            renommees += 1
+        else:
+            os.makedirs(os.path.join(QUAR_DIR, "covers"), exist_ok=True)
+            shutil.move(os.path.join(COVERS_DIR, jpg),
+                        os.path.join(QUAR_DIR, "covers", jpg))
+            deplacees += 1
+    return renommees, deplacees
 
 
-def maj_import_json(actions):
-    """Reprise de destination_pub sur le survivant : sans ça, publish()
-    recréerait le doublon depuis /config/flat au prochain run."""
+def maj_import():
+    """destination_pub recalé sur la base canonique (évite la résurrection
+    du doublon par publish() au prochain run d'import)."""
     if not os.path.exists(IMPORT_JSON):
         return 0
     with open(IMPORT_JSON, encoding="utf-8") as fh:
         st = json.load(fh)
-    cible = {}
-    for gagnant, survivant, perdants in actions:
-        for p in perdants:
-            cible[p] = survivant
-        if gagnant != survivant:
-            cible[gagnant] = survivant
     touches = 0
     for e in st.get("fichiers", {}).values():
         dpub = e.get("destination_pub")
-        if dpub and os.path.basename(dpub) in cible:
-            e["destination_pub"] = os.path.join(REC_DIR, cible[os.path.basename(dpub)])
+        if not dpub:
+            continue
+        b = os.path.basename(dpub)
+        c = canon(b)
+        if b == c and os.path.exists(dpub):
+            continue                                   # propre et présent
+        cible = os.path.join(REC_DIR, c)
+        if os.path.exists(cible):
+            e["destination_pub"] = cible
             e["publie"] = True
-            e["publication_note"] = "doublon nettoyé : reprise sur le survivant"
-            touches += 1
+            e["publication_note"] = "doublon nettoyé : reprise sur la base"
+        else:
+            e.pop("publie", None)
+            e.pop("destination_pub", None)
+            e.pop("publication_note", None)
+        touches += 1
     if touches:
         tmp = IMPORT_JSON + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
@@ -231,92 +258,65 @@ def maj_import_json(actions):
     return touches
 
 
-# ---------------------------------------------------------------- exécution
-def appliquer(actions):
-    """Met les perdants à l'abri puis renomme le gagnant — avec avancement.
-    shutil.move (pas os.rename) : fonctionne même si la quarantaine
-    se retrouve un jour sur un autre système de fichiers."""
-    os.makedirs(QUAR_DIR, exist_ok=True)
-    total = sum(len(ps) for _, _, ps in actions)
-    fait = 0
-    octets = 0
-    t0 = time.time()
-    for gagnant, survivant, perdants in actions:
-        for perdant in perdants:                      # perdants mis à l'abri d'abord
-            src = os.path.join(REC_DIR, perdant)
-            octets += os.path.getsize(src)
-            shutil.move(src, os.path.join(QUAR_DIR, perdant))
-            fait += 1
-            if fait % 100 == 0 or fait == total:
-                duree = max(1.0, time.time() - t0)
-                reste = (total - fait) * duree / fait / 60
-                print("  … %d/%d mis à l'abri — %.0f/min, reste ~%.0f min, %.1f Go" %
-                      (fait, total, fait / duree * 60, reste, octets / 1e9), flush=True)
-        if gagnant != survivant:
-            os.rename(os.path.join(REC_DIR, gagnant),
-                      os.path.join(REC_DIR, survivant))
-            print("  renommé : « %s » → « %s »" % (gagnant, survivant), flush=True)
-
-
+# ---------------------------------------------------------------- principal
 def main():
-    ap = argparse.ArgumentParser(description="Nettoie les doublons (2), (3)… de recordings")
+    ap = argparse.ArgumentParser(description="Nettoie les doublons (2), (3)… de recordings + catalogue")
     ap.add_argument("--apply", action="store_true",
                     help="applique réellement (défaut : simulation)")
     args = ap.parse_args()
 
-    groupes = trouver_groupes()
-    if not groupes:
-        print("Aucun doublon « (n) » détecté.")
-        return
-    print("%d groupe(s) de doublons dans %s\n" % (len(groupes), REC_DIR))
+    fam = familles()
+    plans = [plan_famille(base, fam[base]) for base in sorted(fam)]
 
-    actions = []
-    for base in sorted(groupes):
-        gagnant, survivant, perdants, tailles, renomme = plan_groupe(base, groupes[base])
-        actions.append((gagnant, survivant, perdants))
-        print("GROUPE « %s »" % base)
-        for f in groupes[base]:
-            marque = "  ← GARDÉ" if f == gagnant else ""
-            if renomme and f == gagnant:
-                marque += " (renommé « %s »)" % survivant
-            print("  %10d o  %s%s" % (tailles[f], f, marque))
-        for p in perdants:
-            print("  %10d o  %s  → %s" % (tailles[p], p, QUAR_DIR))
-        print()
-
-    total_perdants = sum(len(ps) for _, _, ps in actions)
-    espace = sum(os.path.getsize(os.path.join(REC_DIR, p))
-                 for _, _, ps in actions for p in ps)
+    print("%d famille(s) de doublons dans %s\n" % ((len(fam)), REC_DIR))
+    espace = 0.0
+    for gagnant, survivant, perdants, tailles in plans:
+        print("« %s »" % survivant)
+        for f in sorted(tailles, key=tailles.get, reverse=True):
+            marque = "  ← GARDÉ" if f == gagnant else "  → quarantaine"
+            extra = "  (renommé depuis « %s »)" % gagnant if f == gagnant and gagnant != survivant else ""
+            print("  %10.1f Mo  %s%s%s" % (tailles[f] / 1e6, f, marque, extra))
+            if f != gagnant:
+                espace += tailles[f] / 1e6
     print("=" * 60)
-    print("Groupes : %d | fichiers mis à l'abri : %d (%.1f Mo)"
-          % (len(actions), total_perdants, espace / 1e6))
-    print("Les perdants sont DÉPLACÉS (pas supprimés) vers : %s" % QUAR_DIR)
+    print("Familles : %d | perdants : %d | espace en quarantaine : %.1f Mo"
+          % (len(plans), sum(len(ps) for _, _, ps, _t in plans), espace))
+
+    # catalogue : combien d'entrées à raccommoder (état du disque, run avorté compris)
+    with open(CATALOG_PATH, encoding="utf-8") as fh:
+        cat = json.load(fh)
+    a_recaler = 0
+    for ts in cat.values():
+        for t, e in ts.items():
+            f = e.get("fichier")
+            if f and not os.path.exists(os.path.join(REC_DIR, f)) \
+                    and (DUP_RE.match(f) or os.path.exists(os.path.join(REC_DIR, canon(f)))):
+                a_recaler += 1
+    print("Catalogue : %d entrée(s) à raccommoder (dont run avorté)" % a_recaler)
 
     if not args.apply:
         print("\nSIMULATION — relance avec --apply pour exécuter.")
         return
 
     print("\n--apply : arrêt du hub…")
-    arrete = stop_hub() if hub_running() else True
-    if hub_running() and not arrete:
+    if hub_running() and not stop_hub():
         print("! le hub ne s'arrête pas : abandon (rien n'est modifié)")
         return
     try:
-        appliquer(actions)
-        cat = charger_catalogue()
-        n_cat = maj_catalogue(cat, actions)
+        n_fichiers = appliquer(plans)
+        recales, supprimes = maj_catalogue(cat)
         tmp = CATALOG_PATH + ".tmp"
         with open(tmp, "w", encoding="utf-8") as fh:
             json.dump(cat, fh, ensure_ascii=False, indent=2)
         os.replace(tmp, CATALOG_PATH)
-        n_covers = maj_pochettes(actions)
-        n_import = maj_import_json(actions)
-        print("catalogue : %d entrée(s) ajustée(s)" % n_cat)
-        print("pochettes  : %d déplacée(s)/renommée(s)" % n_covers)
-        print("import JSON: %d destination(s) reprise(s)" % n_import)
+        renommees, deplacees = maj_pochettes()
+        n_import = maj_import()
+        print("catalogue    : %d recalc(s), %d entrée(s) doublon fondues/supprimées"
+              % (recales, supprimes))
+        print("pochettes    : %d renommée(s), %d en quarantaine" % (renommees, deplacees))
+        print("import JSON  : %d destination_pub recalé(s)" % n_import)
     finally:
-        if arrete and os.path.exists(HUB_SH):
-            start_hub()
+        start_hub()
     print("Terminé. Vérifie %s puis supprime-le quand tu es sûr." % QUAR_DIR)
 
 
