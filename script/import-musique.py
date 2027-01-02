@@ -465,6 +465,38 @@ def process(state, limit=None):
                         done_ids.add(e["id"])
                         ok += 1
                         continue
+                    # DÉJÀ PRÉSENT DANS RECORDINGS ? (morceau importé et publié,
+                    # /flat nettoyé depuis) : on ne recrée RIEN — ni copie, ni,
+                    # pour un .wma, conversion ultérieure.
+                    # mp3/m4a : même nom ET même taille (copie d'octets identiques) ;
+                    # wma : un mp3/m4a publié du même nom suffit (tailles incomparables).
+                    pub_hit = None
+                    if ext in PUBLISH_EXTS:
+                        pub = os.path.join(RECORD_DIR, base + ext)
+                        if os.path.exists(pub) and (not e["taille"] or os.path.getsize(pub) == e["taille"]):
+                            pub_hit = pub
+                    else:
+                        for ext_eq in (".mp3", ".m4a"):
+                            pub = os.path.join(RECORD_DIR, base + ext_eq)
+                            if os.path.exists(pub):
+                                pub_hit = pub
+                                break
+                    if pub_hit:
+                        os.remove(tmp)
+                        e.update({"artiste": artiste, "titre": titre,
+                                  "nouveau_nom": base + ext, "destination": None,
+                                  "statut": "done", "erreur": None,
+                                  "publie": True,
+                                  "destination_pub": pub_hit,
+                                  "note": "déjà publié : pas de recopie"})
+                        if ext == ".wma":
+                            e.update({"converti": True,
+                                      "destination_mp3": pub_hit,
+                                      "nouveau_nom_mp3": os.path.basename(pub_hit)})
+                        used.add(base + ext)
+                        done_ids.add(e["id"])
+                        ok += 1
+                        continue
                     nom = unique_name(base, ext, used)
                     dest = os.path.join(FLAT_DIR, nom)
                     shutil.move(tmp, dest)
@@ -719,6 +751,30 @@ def convert_wma(state, limit=None, verbose=True):
         if not src or not os.path.exists(src):
             continue
         base = os.path.splitext(e["nouveau_nom"])[0]
+        # ÉQUIVALENT DÉJÀ PRÉSENT ? Un mp3/m4a du même nom dans flat, ou
+        # déjà publié dans recordings : la conversion serait un doublon.
+        skip = None
+        for ext_eq in (".mp3", ".m4a"):
+            eq = os.path.join(FLAT_DIR, base + ext_eq)
+            if os.path.exists(eq):
+                e.update({"converti": True,
+                          "destination_mp3": eq,
+                          "nouveau_nom_mp3": base + ext_eq,
+                          "converti_note": "équivalent %s déjà présent : conversion inutile" % ext_eq})
+                skip = eq
+                break
+            pub = os.path.join(RECORD_DIR, base + ext_eq)
+            if os.path.exists(pub):
+                e.update({"converti": True,
+                          "destination_mp3": pub,
+                          "nouveau_nom_mp3": base + ext_eq,
+                          "converti_note": "déjà publié : conversion inutile",
+                          "publie": True, "destination_pub": pub})
+                skip = pub
+                break
+        if skip:
+            deja += 1
+            continue
         nom, k = base + ".mp3", 2
         while nom in flat_files:
             nom, k = "%s (%d).mp3" % (base, k), k + 1
@@ -905,7 +961,24 @@ def main():
     ap.add_argument("--fix-names", action="store_true",
                     help="corrige les noms déjà copiés (retire les numéros "
                          "de piste laissés par erreur) puis sort")
+    ap.add_argument("-y", "--yes", action="store_true",
+                    help="pas de confirmation interactive")
     args = ap.parse_args()
+
+    def confirmer(texte):
+        """O/n — OUI par défaut (Entrée). Sans terminal (nohup…)
+        ou --yes : on continue sans demander (un job en arrière-plan
+        ne doit jamais rester bloqué sur une question)."""
+        if args.yes:
+            return True
+        if not sys.stdin.isatty():
+            print("(%s — pas de terminal : continuation automatique)" % texte)
+            return True
+        try:
+            r = input("%s [O/n] : " % texte).strip().lower()
+        except EOFError:
+            return True
+        return r in ("", "o", "oui", "y", "yes")
 
     state = load_state()
     if args.stats:
@@ -945,6 +1018,23 @@ def main():
         bilan(state, title="INVENTAIRE (aucune copie)")
         return
 
+    def nb_a_publier():
+        n = 0
+        for e in state["fichiers"].values():
+            if e["statut"] != "done" or e["type"] != "audio" or not e.get("nouveau_nom"):
+                continue
+            conv = bool(e.get("converti") and e.get("destination_mp3")
+                        and os.path.exists(e["destination_mp3"]))
+            pub_nom = e["nouveau_nom_mp3"] if conv else e["nouveau_nom"]
+            pub_src = e["destination_mp3"] if conv else e.get("destination")
+            if os.path.splitext(pub_nom)[1].lower() not in PUBLISH_EXTS:
+                continue
+            dst = os.path.join(RECORD_DIR, pub_nom)
+            if os.path.exists(dst) or not pub_src or not os.path.exists(pub_src):
+                continue
+            n += 1
+        return n
+
     pending_size = sum(e["taille"] for e in state["fichiers"].values()
                        if e["statut"] == "pending")
     free = shutil.disk_usage(FLAT_DIR).free
@@ -953,11 +1043,28 @@ def main():
     if pending_size > free * 0.95:
         print("! ATTENTION : espace libre insuffisant, copie annulée")
         sys.exit(1)
-    process(state, limit=args.limit)
-    # conversion des .wma en mp3 320k (idempotent, mémoire JSON)
-    convert_wma(state, limit=args.limit)
-    # publication vers l'appli (mp3 + m4a, sans écrasement)
-    publish(state)
+    # chaque phase demande confirmation [O/n] — Entrée = oui
+    n_copie = sum(1 for e in state["fichiers"].values() if e["statut"] == "pending")
+    if n_copie and confirmer("Copier %d fichier(s) depuis le partage ?" % n_copie):
+        process(state, limit=args.limit)
+    else:
+        print("copie sautée")
+
+    n_wma = sum(1 for e in state["fichiers"].values()
+                if e["statut"] == "done" and e["type"] == "audio"
+                and (e.get("nouveau_nom") or "").lower().endswith(".wma")
+                and not (e.get("converti") and e.get("destination_mp3")
+                         and os.path.exists(e["destination_mp3"])))
+    if n_wma and confirmer("Convertir %d .wma en mp3 320k ?" % n_wma):
+        convert_wma(state, limit=args.limit)
+    else:
+        print("conversion sautée" if n_wma else "rien à convertir")
+
+    n_pub = nb_a_publier()
+    if n_pub and confirmer("Publier %d fichier(s) vers %s ?" % (n_pub, RECORD_DIR)):
+        publish(state)
+    else:
+        print("publication sautée" if n_pub else "rien à publier")
 
 
 if __name__ == "__main__":
